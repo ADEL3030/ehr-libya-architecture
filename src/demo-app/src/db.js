@@ -1,0 +1,97 @@
+import Dexie from 'dexie';
+import { normalizeArabicName } from './clinical.js';
+
+export const db = new Dexie('sijil_demo');
+db.version(1).stores({
+  patients: 'id, healthNumber, normalizedName, familyFile',
+  encounters: 'id, patientId, date',
+  observations: 'id, patientId, encounterId, kind',
+  prescriptions: 'id, patientId, encounterId',
+  immunizations: 'id, patientId, vaccineKey',
+  outbox: '++seq, entity, entityId, status',
+});
+
+const uid = () => crypto.randomUUID();
+const daysAgo = n => new Date(Date.now() - n * 86400000).toISOString().slice(0, 10);
+
+// 100% synthetic demo identities (never real people) — عائلات تخيلية بالكامل
+const FAM = [
+  ['المنتصر', 'طرابلس — تاجوراء'], ['الأزرق', 'بنغازي — الكيش'], ['بن موسى', 'سبها — الجديد'],
+  ['الفلاح', 'مصراتة — الزروق'], ['التاورغي', 'الزاوية — الحرشة'], ['أبو زيد', 'غريان — الأصابعة'],
+];
+const MALE = ['محمد', 'أحمد', 'علي', 'عمر', 'خالد', 'يوسف', 'إبراهيم', 'سالم'];
+const FEMALE = ['فاطمة', 'عائشة', 'مريم', 'خديجة', 'آمنة', 'سعاد', 'هدى', 'نورا'];
+
+function mkPatient(i) {
+  const fam = FAM[i % FAM.length];
+  const female = i % 2 === 1;
+  const pool = female ? FEMALE : MALE;
+  const given = pool[i % pool.length];
+  const father = MALE[(i + 3) % MALE.length];
+  const grand = MALE[(i + 5) % MALE.length];
+  // age mix: kids, adults, elderly
+  const ageDaysArr = [45, 100, 200, 400, 700, 1500, 3200, 7300, 9500, 12000, 15000, 20000, 23000, 26000];
+  const aDays = ageDaysArr[i % ageDaysArr.length];
+  const birthDate = daysAgo(aDays);
+  const fullName = `${given} ${father} ${grand} ${fam[0]}`;
+  return {
+    id: uid(),
+    healthNumber: `LY-2026-${String(100200 + i * 37)}`,
+    given, father, grand, family: fam[0],
+    fullName,
+    normalizedName: normalizeArabicName(fullName),
+    sex: female ? 'F' : 'M',
+    birthDate,
+    municipality: fam[1],
+    phone: `09${(21000000 + i * 12345).toString().slice(0, 8)}`,
+    familyFile: `FF-${fam[0]}-${(i % FAM.length) + 1}`,
+    bloodGroup: ['O+', 'A+', 'B+', 'AB+', 'O-'][i % 5],
+    allergies: i % 7 === 0 ? [{ substance: 'penicillin', ar: 'البنسلين', severity: 'شديدة' }] : [],
+    chronic: aDays > 14000 ? (i % 3 === 0 ? ['T90'] : i % 3 === 1 ? ['K86'] : []) : [],
+    sensitivityNote: false,
+  };
+}
+
+export async function seedIfEmpty() {
+  const n = await db.patients.count();
+  if (n > 0) return false;
+  const patients = Array.from({ length: 24 }, (_, i) => mkPatient(i));
+  await db.patients.bulkAdd(patients);
+
+  const imms = [];
+  const encs = [];
+  const obs = [];
+  for (const p of patients) {
+    const aDays = Math.floor((Date.now() - new Date(p.birthDate)) / 86400000);
+    if (aDays < 2000) {
+      // child: give some doses, leave some overdue for the defaulter list demo
+      const dosesByAge = [
+        ['bcg', 0], ['hepb0', 0], ['penta1', 60], ['opv1', 60], ['pcv1', 60],
+        ['penta2', 120], ['opv2', 120], ['ipv', 120], ['penta3', 180], ['opv3', 180], ['mcv1', 270], ['mcv2', 540],
+      ];
+      const completeness = p.id.charCodeAt(1) % 3; // 0 full-for-age, 1 missing last, 2 missing two
+      const eligible = dosesByAge.filter(([, d]) => aDays >= d + 10);
+      const toGive = completeness === 0 ? eligible : eligible.slice(0, Math.max(0, eligible.length - completeness));
+      for (const [key, d] of toGive) {
+        imms.push({ id: uid(), patientId: p.id, vaccineKey: key, date: daysAgo(aDays - d - 5), lot: `LOT-${key.toUpperCase()}-24`, origin: 'point_of_care' });
+      }
+    }
+    if (p.chronic.length) {
+      const e = { id: uid(), patientId: p.id, date: daysAgo(40), reason: p.chronic[0] === 'T90' ? 'متابعة سكري' : 'متابعة ضغط', dx: p.chronic[0], soap: { s: 'متابعة دورية، لا شكاوى جديدة.', o: '', a: '', p: 'الاستمرار على العلاج، مراجعة بعد شهرين.' }, provider: 'د. النموذجي', status: 'synced' };
+      encs.push(e);
+      obs.push({ id: uid(), patientId: p.id, encounterId: e.id, kind: 'sbp', value: p.chronic[0] === 'K86' ? 152 : 128, unit: 'mmHg', date: e.date });
+      obs.push({ id: uid(), patientId: p.id, encounterId: e.id, kind: 'weight', value: 78, unit: 'kg', date: e.date });
+    }
+  }
+  await db.immunizations.bulkAdd(imms);
+  if (encs.length) await db.encounters.bulkAdd(encs);
+  if (obs.length) await db.observations.bulkAdd(obs);
+  return true;
+}
+
+// Outbox simulation: write locally → mark synced shortly after (visible chip)
+export async function queueOutbox(entity, entityId) {
+  const seq = await db.outbox.add({ entity, entityId, status: 'local', at: Date.now() });
+  setTimeout(() => db.outbox.update(seq, { status: 'synced' }), 1400 + Math.random() * 1200);
+  return seq;
+}

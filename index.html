@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<title>الملف الصحي الإلكتروني الوطني — ليبيا | National PHC EHR — Libya</title>
+<meta name="description" content="System architecture and interactive demo of the Libyan national PHC Electronic Health Record (MERN edition)">
+<style>
+  :root{--green-900:#14532d;--green-700:#15803d;--green-600:#16a34a;--green-50:#f0fdf4;
+        --sand-50:#faf9f6;--sand-100:#f3f1ea;--line:#d6d3c8;--ink:#1c2321;--ink-soft:#4b5563;
+        --amber-100:#fef3c7;--amber-700:#92400e;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--sand-50);color:var(--ink);
+       font-family:"IBM Plex Sans Arabic","Noto Naskh Arabic","Segoe UI",Tahoma,Arial,sans-serif}
+  .hero{background:linear-gradient(140deg,var(--green-900) 0%,var(--green-700) 70%,#1e995b 100%);
+        color:#fff;padding:64px 24px 72px;text-align:center}
+  .hero .kicker{font-size:14px;letter-spacing:.5px;opacity:.8;margin-bottom:14px}
+  .hero h1{font-size:clamp(26px,4.5vw,44px);margin:0 0 10px;font-weight:800}
+  .hero .en{direction:ltr;font-size:clamp(16px,2.4vw,22px);opacity:.92;font-weight:600}
+  .hero .stack{margin-top:22px;display:inline-flex;flex-wrap:wrap;gap:8px;justify-content:center}
+  .hero .stack span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);
+        border-radius:999px;padding:6px 14px;font-size:13px}
+  main{max-width:1080px;margin:-36px auto 0;padding:0 20px 40px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+  a.card{display:block;background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px 24px;
+         text-decoration:none;color:var(--ink);box-shadow:0 6px 18px rgba(15,50,30,.08);
+         transition:transform .15s,box-shadow .15s}
+  a.card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(15,50,30,.14)}
+  .card .icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+              margin-bottom:14px;font-size:26px;background:var(--green-50);border:1px solid #bbe7c9}
+  .card h2{margin:0 0 6px;font-size:19px;color:var(--green-900)}
+  .card .en{direction:ltr;text-align:end;color:var(--green-700);font-size:13px;font-weight:600;margin-bottom:10px}
+  .card p{margin:0;font-size:13.5px;color:var(--ink-soft);line-height:1.9}
+  .note{margin-top:26px;background:var(--amber-100);border:1px solid #f0d9a0;border-radius:14px;
+        padding:14px 18px;font-size:13px;color:var(--amber-700);line-height:1.9}
+  .meta{margin-top:26px;text-align:center;font-size:12.5px;color:var(--ink-soft);line-height:2}
+  footer{text-align:center;padding:18px;font-size:12px;color:var(--ink-soft)}
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="kicker">دولة ليبيا — وزارة الصحة · Ministry of Health, State of Libya</div>
+  <h1>الملف الصحي الإلكتروني الوطني للرعاية الصحية الأولية</h1>
+  <div class="en">National PHC Electronic Health Record — System Architecture &amp; Demo</div>
+  <div class="stack">
+    <span>React PWA</span><span>Node.js · Express</span><span>MongoDB</span><span>HL7 FHIR R4</span>
+    <span>Offline-first</span><span>عربي أولاً · RTL</span>
+  </div>
+</div>
+
+<main>
+  <div class="cards">
+    <a class="card" href="demo/">
+      <div class="icon">🩺</div>
+      <h2>التطبيق التجريبي الحي</h2>
+      <div class="en">Live Demo App</div>
+      <p>جرّب النظام: تسجيل مريض بالاسم الرباعي، بحث عربي متسامح مع الأخطاء، لقاء سريري SOAP، علامات حيوية، وصفة، وجدول تطعيم — يعمل كاملاً داخل متصفحك ببيانات تخيلية.</p>
+    </a>
+    <a class="card" href="diagrams.html">
+      <div class="icon">🗺️</div>
+      <h2>مخططات البنية التفاعلية</h2>
+      <div class="en">Interactive Architecture Diagrams</div>
+      <p>ست لوحات ثنائية اللغة: الطبقات الأربع، عقدة المرفق، محرك المزامنة دون اتصال، نموذج بيانات MongoDB، نموذج الأمن، وخريطة الوحدات والمراحل العشرين.</p>
+    </a>
+    <a class="card" href="blueprint.html">
+      <div class="icon">📘</div>
+      <h2>المخطط المعماري الكامل</h2>
+      <div class="en">Full Architecture Blueprint (EN/AR)</div>
+      <p>الوثيقة الكاملة بالإنجليزية والعربية: القيود العشرة، بنية الواجهة والخلفية، مخططات المجموعات، المزامنة، الأمن، التشغيل البيني، النشر، والمخاطر.</p>
+    </a>
+  </div>
+
+  <div class="note">
+    ⚠️ هذا عرض معماري وتجريبي فقط. كل البيانات في التطبيق التجريبي <b>تخيلية بالكامل</b> وتُخزَّن داخل متصفحك أنت فقط — لا يوجد خادم ولا تُرسل أي بيانات إلى أي جهة. النظام الفعلي يعمل على خوادم داخل ليبيا حصراً وفق متطلبات إقامة البيانات.
+    <span style="direction:ltr;display:block;text-align:end;margin-top:4px">Demo only — all data is synthetic and stays in your browser. The production system is self-hosted inside Libya (data-residency constraint C4).</span>
+  </div>
+
+  <div class="meta">
+    📄 <a href="downloads/EHR_Libya_System_Architecture_MERN_Bilingual.docx" style="color:var(--green-900);font-weight:700">تحميل الوثيقة الكاملة (Word، ثنائية اللغة) · Download the full blueprint (.docx)</a><br>
+    مُشتقّ من مقترح برنامج وزارة الصحة (يوليو 2026، د. بلاك) وسلسلة أوامر البناء العشرين مرحلة · الإصدار 1.0 — يوليو 2026<br>
+    Derived from the MoH Programme Proposal (July 2026) &amp; the 20-phase build-prompt series · Architecture v1.0 — MERN Edition
+  </div>
+</main>
+
+<footer>«سِجِلّ» — sijil · National PHC EHR, Libya</footer>
+</body>
+</html>
