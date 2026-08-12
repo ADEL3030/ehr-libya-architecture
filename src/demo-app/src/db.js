@@ -69,6 +69,12 @@ db.version(5).stores({
   misV2ApprovalEvents: '++seq, entityType, entityId, at, action',
   misV2Metadata: 'key',
 });
+// v6 — governed facility-location capture. Observations live in their own
+// table and never overwrite a directory record; a coordinate becomes a
+// facility's active position only after a named human review.
+db.version(6).stores({
+  facilityLocationObservations: 'id, facilityId, status, capturedAt, [facilityId+status]',
+});
 
 const uid = () => crypto.randomUUID();
 const daysAgo = n => new Date(Date.now() - n * 86400000).toISOString().slice(0, 10);

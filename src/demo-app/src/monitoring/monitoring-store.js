@@ -10,6 +10,7 @@ import {
   computeFacilityScorecard, runDataQuality, actionFlags, evaluateMonitoringGates,
 } from './monitoring-engine.js';
 import { proposeFacilityMapping, MAPPING_STATUS } from './monitoring-data.js';
+import { makeVerification, readVerification, verificationMirror, VERIFICATION } from './verification.js';
 import schema from './data/monitoring-schema.json';
 import baseConfig from './data/monitoring-config.json';
 import dictionary from './data/monitoring-dictionary.json';
@@ -17,6 +18,7 @@ import manifest from './data/monitoring-manifest.json';
 
 export { schema as monitoringSchema, dictionary as monitoringDictionary, manifest as monitoringManifest };
 export { MAPPING_STATUS, proposeFacilityMapping };
+export { makeVerification, readVerification, VERIFICATION };
 
 const uid = () => (globalThis.crypto?.randomUUID ? globalThis.crypto.randomUUID()
   : 'mon-' + Date.now().toString(36) + '-' + (seq++));
@@ -230,10 +232,18 @@ export const getMonthlyReport = id => db.monthlyServiceReports.get(id);
 export async function saveMonthlyReport({ id, facility, reportingMonth, values, attestation = {}, status = 'draft' }) {
   const { clean, removed } = stripPatientIdentifiers(values || {});
   const existing = id ? await db.monthlyServiceReports.get(id) : null;
+  // One canonical verification state; the workbook string is only a mirror.
+  const verification = makeVerification({
+    state: attestation.verificationState ?? clean.Data_Verified ?? existing?.verification?.state ?? null,
+    by: attestation.verifiedBy ?? existing?.verification?.by ?? null,
+    at: existing?.verification?.at ?? null,
+    method: 'facility_entry',
+  });
   const rec = {
-    ...envelope({ id, facility, status, existing, dataSource: 'facility_report', verificationStatus: clean.Data_Verified ?? null }),
+    ...envelope({ id, facility, status, existing, dataSource: 'facility_report', verificationStatus: verification?.state ?? null }),
     reportingMonth,
-    values: clean,
+    verification,
+    values: { ...clean, Data_Verified: verificationMirror(verification) },
     attestation: stripPatientIdentifiers(attestation).clean,
     submittedDate: status === 'draft' ? (existing?.submittedDate ?? null) : (existing?.submittedDate ?? today()),
   };
@@ -260,7 +270,13 @@ export async function setReportStatus(id, status, { by = null, reason = null } =
   await db.monthlyServiceReports.update(id, {
     status, updatedAt: now(),
     ...(status === 'submitted' ? { submittedDate: rec.submittedDate ?? today() } : {}),
-    ...(status === 'verified' ? { verifiedBy: by, verifiedAt: now() } : {}),
+    ...(status === 'verified' ? (() => {
+      const v = makeVerification({ state: VERIFICATION.VERIFIED, by, method: 'district_review' });
+      return {
+        verification: v, verifiedBy: v.by, verifiedAt: v.at,
+        values: { ...(rec.values || {}), Data_Verified: verificationMirror(v) },
+      };
+    })() : {}),
     ...(status === 'rejected' ? { rejectedBy: by, rejectedAt: now(), rejectReason: reason } : {}),
   });
   await audit('monthlyServiceReport', id, status, { by, reason });
@@ -418,6 +434,97 @@ export async function recordImportBatch({ entity, dryRun, committedRows = 0, com
   return rec;
 }
 export const listImportBatches = () => db.monitoringImportBatches.reverse().sortBy('createdAt');
+
+export const DUPLICATE_POLICY = { SKIP: 'skip', SUPERSEDE: 'supersede' };
+
+/**
+ * Commit a previously dry-run import. Refuses unless the dry run is clean and
+ * every facility mapping it touched has been CONFIRMED by a named reviewer —
+ * a suggestion is not a confirmation.
+ *
+ * `duplicatePolicy` decides what happens to an existing active report for the
+ * same facility-month: skip the incoming row (default), or supersede the
+ * existing report and insert the new one. Nothing is ever silently merged.
+ */
+export async function commitImport({ entity, rows, dryRun, facilities, duplicatePolicy = DUPLICATE_POLICY.SKIP, by }) {
+  if (!String(by ?? '').trim()) throw new Error('Committing an import requires the name of the officer performing it.');
+  if (dryRun.rejected > 0) {
+    throw new Error(`Cannot commit: ${dryRun.rejected} row(s) still have errors. Resolve them and re-run the dry run.`);
+  }
+  const mappings = await listMappings();
+  const confirmedFor = code => mappings.find(m =>
+    m.workbookFacilityId === code && m.status === MAPPING_STATUS.CONFIRMED && m.facilityId);
+
+  // Gate: every distinct facility in the accepted rows must be confirmed.
+  const needed = [...new Set(dryRun.results.filter(r => r.accepted).map(r => r.workbookFacilityId))];
+  const unconfirmed = needed.filter(code => !confirmedFor(code));
+  if (unconfirmed.length) {
+    throw new Error(`Confirm the facility mapping for ${unconfirmed.join(', ')} before committing.`);
+  }
+
+  const outcomes = [];
+  let written = 0;
+  for (const result of dryRun.results) {
+    if (!result.accepted) {
+      outcomes.push({ rowNumber: result.rowNumber, outcome: result.action, reason: result.issues[0]?.message ?? null });
+      continue;
+    }
+    const row = rows[result.rowNumber - 2];
+    const mapping = confirmedFor(result.workbookFacilityId);
+    const facility = facilities.find(f => f.id === mapping.facilityId);
+    if (!facility) {
+      outcomes.push({ rowNumber: result.rowNumber, outcome: 'skipped', reason: 'mapped directory record not found' });
+      continue;
+    }
+
+    if (entity === 'Monthly_Service_Data') {
+      const reportingMonth = String(row.Reporting_Month ?? '').trim();
+      const existing = (await db.monthlyServiceReports
+        .where('[facilityId+reportingMonth]').equals([facility.id, reportingMonth]).toArray())
+        .filter(r => r.status !== 'superseded');
+      if (existing.length && duplicatePolicy === DUPLICATE_POLICY.SKIP) {
+        outcomes.push({ rowNumber: result.rowNumber, outcome: 'skipped_duplicate',
+          reason: `an active report already exists for ${reportingMonth}` });
+        continue;
+      }
+      for (const e of existing) {
+        await db.monthlyServiceReports.update(e.id, { status: 'superseded', updatedAt: now() });
+        await audit('monthlyServiceReport', e.id, 'superseded', { by, via: 'import' });
+      }
+      const { Facility_ID, Reporting_Month, Row_Key, Data_Verified, ...values } = row;
+      const rec = await saveMonthlyReport({
+        facility, reportingMonth, values,
+        attestation: { verificationState: Data_Verified ?? null, verifiedBy: Data_Verified ? by : null },
+        status: 'submitted',
+      });
+      await db.monthlyServiceReports.update(rec.id, {
+        importedFrom: { batchEntity: entity, workbookFacilityId: result.workbookFacilityId, rowNumber: result.rowNumber, by, at: now() },
+      });
+      outcomes.push({ rowNumber: result.rowNumber, outcome: existing.length ? 'inserted_superseding' : 'inserted', recordId: rec.id });
+      written++;
+    } else {
+      const kind = { Workforce: 'workforce', Medicines_Commodities: 'medicines',
+        Equipment_Diagnostics: 'equipment', Service_Readiness: 'readiness' }[entity];
+      const keyColumn = { workforce: 'Cadre', medicines: 'Tracer_Item',
+        equipment: 'Equipment_Item', readiness: 'Service' }[kind];
+      const keyField = { workforce: 'cadre', medicines: 'tracerItem',
+        equipment: 'equipmentItem', readiness: 'service' }[kind];
+      const keyValue = String(row[keyColumn] ?? '').trim();
+      if (!keyValue) {
+        outcomes.push({ rowNumber: result.rowNumber, outcome: 'skipped', reason: `${keyColumn} is blank` });
+        continue;
+      }
+      await saveGridRows(kind, { facility, rows: [{ [keyField]: keyValue, values: row, status: 'submitted' }] });
+      outcomes.push({ rowNumber: result.rowNumber, outcome: 'upserted' });
+      written++;
+    }
+  }
+
+  const batch = await recordImportBatch({ entity, dryRun, committedRows: written, committed: true, by });
+  await db.monitoringImportBatches.update(batch.id, { duplicatePolicy, outcomes });
+  await audit('importBatch', batch.id, 'committed', { entity, written, duplicatePolicy, by });
+  return { batchId: batch.id, written, outcomes, duplicatePolicy };
+}
 
 // ---------------------------------------------------------------------------
 // Scorecard assembly

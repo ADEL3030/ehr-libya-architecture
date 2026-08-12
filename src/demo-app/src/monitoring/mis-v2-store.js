@@ -3,9 +3,11 @@ import { db } from '../db.js';
 import v2Schema from './data/mis-v2-schema.json';
 import v2Manifest from './data/mis-v2-manifest.json';
 import { isCleanMonthlyReport, partitionByCleanliness, isVerifiedValue } from './mis-v2-rules.js';
+import { makeVerification, readVerification, VERIFICATION } from './verification.js';
 
 export { v2Schema, v2Manifest };
 export { isCleanMonthlyReport, partitionByCleanliness, isVerifiedValue };
+export { makeVerification, readVerification, VERIFICATION };
 const now = () => new Date().toISOString();
 const id = prefix => `${prefix}-${crypto.randomUUID()}`;
 const patientKey = /patient|health.?number|national.?id|phone|mobile|email|address|diagnos|clinical.?note/i;
@@ -41,7 +43,12 @@ export async function savePdsaCycle(record) {
 export async function verifyMonthlyReport(reportId, reviewer) {
   if (!String(reviewer || '').trim()) throw new Error('District reviewer name is required to verify a report.');
   const report = await db.monthlyServiceReports.get(reportId); if (!report) throw new Error('Monthly report not found.');
-  await db.monthlyServiceReports.update(reportId, { status: 'verified', verifiedBy: reviewer.trim(), verifiedAt: now(), updatedAt: now() });
+  const verification = makeVerification({ state: VERIFICATION.VERIFIED, by: reviewer, method: 'district_review' });
+  await db.monthlyServiceReports.update(reportId, {
+    status: 'verified', verification,
+    values: { ...(report.values || {}), Data_Verified: 'Verified' },   // workbook mirror
+    verifiedBy: verification.by, verifiedAt: verification.at, updatedAt: now(),
+  });
   await audit('monthlyReport', reportId, 'verified', { reviewer: reviewer.trim() });
   return db.monthlyServiceReports.get(reportId);
 }

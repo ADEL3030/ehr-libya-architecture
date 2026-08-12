@@ -5,6 +5,9 @@ import {
 } from './directory-utils.js';
 import { loadIndexedFacilities, getDirectoryOverview, directoryManifest, setSelectedFacility } from './directory-store.js';
 import FacilityMap from './FacilityMap.jsx';
+import { FacilityLocationPanel, LocationCoveragePanel, LocationFilterSelect, LocationBadge } from './LocationCapture.jsx';
+import { listObservations } from './location-store.js';
+import { matchesLocationFilter, resolveFacilityLocation } from './facility-location.js';
 
 // "verified" here means the row imported cleanly — the workbook itself is a
 // working document, so the label deliberately says "imported", not "verified".
@@ -29,6 +32,10 @@ export default function FacilityDirectory({ t, onFacilityContextChanged }) {
   const [filters, setFilters] = useState({ healthZoneId: '', region: '', municipalityId: '', facilityType: '', category: '', dataQuality: '' });
   const [detailId, setDetailId] = useState(null);
   const [mode, setMode] = useState('list'); // list | map
+  const [observations, setObservations] = useState([]);
+  const [locFilter, setLocFilter] = useState('');
+  const [showCoverage, setShowCoverage] = useState(false);
+  const refreshObservations = () => listObservations().then(setObservations);
 
   useEffect(() => {
     (async () => {
@@ -36,6 +43,7 @@ export default function FacilityDirectory({ t, onFacilityContextChanged }) {
       setMunicipalities(await db.municipalities.orderBy('id').toArray());
       setZones(await db.healthZones.toArray());
       setOverview(await getDirectoryOverview());
+      setObservations(await listObservations());
     })();
   }, []);
 
@@ -45,10 +53,15 @@ export default function FacilityDirectory({ t, onFacilityContextChanged }) {
 
   // One full pass over the filtered set: the map plots everything, the list
   // renders the first 150.
+  const munById = useMemo(() => new Map(municipalities.map(m => [m.id, m])), [municipalities]);
   const results = useMemo(() => {
     const active = Object.fromEntries(Object.entries(filters).filter(([, v]) => v));
-    return searchFacilities(facilities, q, active, 100000);
-  }, [facilities, q, filters]);
+    const base = searchFacilities(facilities, q, active, 100000);
+    if (!locFilter) return base;
+    const items = base.items.filter(f =>
+      matchesLocationFilter(locFilter, f, observations, munById.get(f.municipalityId)));
+    return { total: items.length, items };
+  }, [facilities, q, filters, locFilter, observations, munById]);
   const listItems = results.items.slice(0, 150);
 
   const detail = detailId ? facilities.find(f => f.id === detailId) : null;
@@ -75,6 +88,12 @@ export default function FacilityDirectory({ t, onFacilityContextChanged }) {
               </button>
             ))}
           </div>
+          <div className="mon-actions" style={{ marginBottom: 8 }}>
+            <button className="btn ghost" style={{ padding: '5px 12px', fontSize: 12.5 }}
+              onClick={() => setShowCoverage(v => !v)}>
+              📍 {showCoverage ? t('إخفاء تغطية الإحداثيات', 'Hide location coverage') : t('تغطية الإحداثيات والمراجعة', 'Location coverage & review')}
+            </button>
+          </div>
           <div className="muted">
             📄 {t('بيانات مرجعية مستوردة من المصدر:', 'Source-imported reference data:')} <bdi>{directoryManifest.sourceFile}</bdi>
             {' · '}{t('نسخة الاستيراد', 'import version')} <bdi>{directoryManifest.directoryVersion}</bdi>
@@ -83,6 +102,11 @@ export default function FacilityDirectory({ t, onFacilityContextChanged }) {
             {' '}({t('ورقة', 'sheet')} TOTAL POPULATION)
           </div>
         </div>
+      )}
+
+      {showCoverage && (
+        <LocationCoveragePanel t={t} facilities={facilities} municipalities={municipalities}
+          regionBounds={[]} onChanged={refreshObservations} />
       )}
 
       <div className="card">
@@ -119,6 +143,9 @@ export default function FacilityDirectory({ t, onFacilityContextChanged }) {
               <option value="">{t('الكل', 'All')}</option>
               {Object.entries(CATEGORY_LABELS).map(([k, v]) => <option key={k} value={k}>{t(v.ar, v.en)}</option>)}
             </select></div>
+          <div><label>{t('حالة الموقع', 'Location state')}</label>
+            <LocationFilterSelect t={t} value={locFilter} onChange={setLocFilter} />
+          </div>
           <div><label>{t('جودة البيانات', 'Data quality')}</label>
             <select value={filters.dataQuality} onChange={setFilter('dataQuality')}>
               <option value="">{t('الكل', 'All')}</option>
@@ -162,7 +189,8 @@ export default function FacilityDirectory({ t, onFacilityContextChanged }) {
                 <td data-label={t('النوع', 'Type')}>{t(FACILITY_TYPES[f.facilityType]?.ar, FACILITY_TYPES[f.facilityType]?.en)}</td>
                 <td data-label={t('البلدية', 'Municipality')}>{f.municipalityAr || munName(f.municipalityId) || '—'}</td>
                 <td data-label={t('المنطقة الصحية', 'Zone')}>{zoneName(f.healthZoneId) || '—'}</td>
-                <td data-label={t('الجودة', 'Quality')}><QualityTag f={f} t={t} /></td>
+                <td data-label={t('الجودة', 'Quality')}><QualityTag f={f} t={t} />
+                  <LocationBadge t={t} resolved={resolveFacilityLocation(f, observations, munById.get(f.municipalityId))} /></td>
               </tr>
             ))}
           </tbody>
@@ -172,6 +200,7 @@ export default function FacilityDirectory({ t, onFacilityContextChanged }) {
 
       {detail && (
         <FacilityDetail key={detail.id} f={detail} t={t} facilities={facilities}
+          municipalities={municipalities} observations={observations} onLocationChanged={refreshObservations}
           munName={munName} zoneName={zoneName}
           onClose={() => setDetailId(null)}
           onUseAsContext={async () => {
@@ -184,7 +213,7 @@ export default function FacilityDirectory({ t, onFacilityContextChanged }) {
   );
 }
 
-function FacilityDetail({ f, t, facilities, munName, zoneName, onClose, onUseAsContext }) {
+function FacilityDetail({ f, t, facilities, munName, zoneName, onClose, onUseAsContext, municipalities = [], observations = [], onLocationChanged }) {
   const [pop, setPop] = useState(null);
   useEffect(() => {
     (async () => {
@@ -223,6 +252,10 @@ function FacilityDetail({ f, t, facilities, munName, zoneName, onClose, onUseAsC
         </button>
         <button className="btn ghost" style={{ padding: '6px 14px' }} onClick={onClose}>✕ {t('إغلاق', 'Close')}</button>
       </div>
+
+      <FacilityLocationPanel t={t} facility={f} facilities={facilities} regionBounds={[]}
+        municipality={municipalities.find(m => m.id === f.municipalityId) || null}
+        onChanged={onLocationChanged} />
 
       {dupes.length > 0 && (
         <div style={{ background: 'var(--red-100)', border: '1px solid var(--red-600)', borderRadius: 10, padding: '9px 13px', margin: '8px 0', fontSize: 13 }}>

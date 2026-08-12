@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { validateMonthlyReport } from './monitoring-data.js';
 import { toNum, ratio, NA } from './monitoring-engine.js';
 import { StatusTag, Score } from './MonitoringShared.jsx';
+import { VERIFICATION, VERIFICATION_STATES, verificationLabel, readVerification } from './verification.js';
 import { monitoringSchema, saveMonthlyReport, setReportStatus, monitoringManifest } from './monitoring-store.js';
 
 // Bilingual monthly facility report. Section order, labels and sequence follow
@@ -29,7 +30,10 @@ export default function MonthlyReportForm({
   const [reportingMonth, setReportingMonth] = useState(
     existing?.reportingMonth || config?.currentReportingMonth || new Date().toISOString().slice(0, 7));
   const [values, setValues] = useState(existing?.values || {});
-  const [attestation, setAttestation] = useState(existing?.attestation || {});
+  const [attestation, setAttestation] = useState(() => {
+    const v = readVerification(existing);
+    return { ...(existing?.attestation || {}), verificationState: v.state ?? '', verifiedBy: v.by ?? '' };
+  });
   const [showErrors, setShowErrors] = useState(false);
   const [busy, setBusy] = useState(false);
   const [printing, setPrinting] = useState(false);
@@ -45,6 +49,8 @@ export default function MonthlyReportForm({
     monthList: config?.lists?.L_Month,
   }), [reportingMonth, values, allReports, config]);
 
+  const verifierMissing = attestation.verificationState === VERIFICATION.VERIFIED
+    && !String(attestation.verifiedBy || '').trim();
   const errFor = col => (showErrors ? check.errors.find(e => e.field === col) : null);
   const warnFor = col => (showErrors ? check.warnings.find(e => e.field === col) : null);
   const set = (col, raw) => setValues(v => ({ ...v, [col]: raw === '' ? undefined : raw }));
@@ -55,6 +61,12 @@ export default function MonthlyReportForm({
 
   async function persist(status) {
     setErr(null);
+    if (verifierMissing) {
+      setShowErrors(true);
+      setErr(t('أدخل اسم المُتحقِّق أو غيّر حالة التحقق.', 'Enter the reviewer name, or change the verification status.'));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
     if (status !== 'draft' && !check.valid) {
       setShowErrors(true);
       setErr(t(`لا يمكن الإرسال: ${check.errors.length} خطأ يحتاج تصحيحاً.`, `Cannot submit: ${check.errors.length} error(s) need correcting.`));
@@ -143,16 +155,35 @@ export default function MonthlyReportForm({
           </div>
           <div>
             <label>{t('حالة التحقق', 'Verification status')}</label>
-            <select value={values.Data_Verified || ''} onChange={e => set('Data_Verified', e.target.value)}>
+            <select value={attestation.verificationState || ''}
+              onChange={e => setAttestation({ ...attestation, verificationState: e.target.value })}>
               <option value="">{t('— اختر —', '— select —')}</option>
-              {(config?.lists?.L_Verify || ['Verified', 'Reported only']).map(v => <option key={v} value={v}>{v}</option>)}
+              {VERIFICATION_STATES.map(v => (
+                <option key={v} value={v}>{verificationLabel(v, t)}</option>
+              ))}
             </select>
             {warnFor('Data_Verified') && <div className="mon-warn">⚠ {warnFor('Data_Verified').message}</div>}
           </div>
         </div>
+        {attestation.verificationState === VERIFICATION.VERIFIED && (
+          <div className="grid2" style={{ marginTop: 8 }}>
+            <div>
+              <label>{t('اسم المُتحقِّق', 'Verified by (reviewer name)')} *</label>
+              <input value={attestation.verifiedBy || ''}
+                className={verifierMissing ? 'mon-input-err' : ''}
+                onChange={e => setAttestation({ ...attestation, verifiedBy: e.target.value })} />
+              {verifierMissing && (
+                <div className="mon-err">⚠ {t('التحقق يتطلب اسم المُتحقِّق — بدونه لا يدخل التقرير طبقة البيانات النظيفة.',
+                  'Verification requires a named reviewer — without one the report cannot enter the clean-data layer.')}</div>
+              )}
+            </div>
+          </div>
+        )}
         <div className="muted" style={{ marginTop: 8, fontSize: 11.5 }}>
           {t('الحقول المذكورة في النموذج الورقي فقط تُطبع؛ حالة التحقق حقل رقمي إضافي لا يوجد على الورق.',
             'Only the paper-form fields print; verification status is a digital-only field with no paper counterpart.')}
+          {' '}{t('تُخزَّن الحالة كقيمة واحدة معيارية، وتُترجَم إلى مفردات المصنف عند التصدير فقط.',
+            'The state is stored as one canonical value and translated to the workbook vocabulary only on export.')}
         </div>
       </div>
 

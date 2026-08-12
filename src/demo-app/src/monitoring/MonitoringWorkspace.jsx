@@ -16,6 +16,7 @@ import {
   listRoundsForFacility, listActions, listMappings, upsertMapping, confirmMapping, rejectMapping,
   hasAnyMonitoringData, countSynthetic, resetSyntheticData, getTrainingMode, setTrainingMode,
   recordImportBatch, listImportBatches, downloadCsv, today, computeAndStoreScorecard,
+  commitImport, DUPLICATE_POLICY,
 } from './monitoring-store.js';
 import { loadTrainingData, SEEDED_ERRORS, TRAINING_LABEL } from './monitoring-training.js';
 import { v2Manifest, v2Schema, getCleanMonthlyReports, logCorrection, savePdsaCycle, saveQuarterlyQuality, verifyMonthlyReport } from './mis-v2-store.js';
@@ -501,12 +502,32 @@ function ImportExport({ t, lang, facilities, config }) {
   const [csv, setCsv] = useState('');
   const [entity, setEntity] = useState('Monthly_Service_Data');
   const [dry, setDry] = useState(null);
+  const [parsedRows, setParsedRows] = useState([]);
   const [batches, setBatches] = useState([]);
   const [mappings, setMappings] = useState([]);
   const [busy, setBusy] = useState(false);
+  const [officer, setOfficer] = useState('');
+  const [policy, setPolicy] = useState(DUPLICATE_POLICY.SKIP);
+  const [commitResult, setCommitResult] = useState(null);
+  const [commitErr, setCommitErr] = useState(null);
 
   const refresh = () => { listImportBatches().then(setBatches); listMappings().then(setMappings); };
   useEffect(() => { refresh(); }, []);
+
+  // The commit gate: a clean dry run, a named officer, and every touched
+  // facility mapping CONFIRMED by a reviewer. A suggestion is not enough.
+  const neededCodes = dry ? [...new Set(dry.results.filter(r => r.accepted).map(r => r.workbookFacilityId))] : [];
+  const unconfirmed = neededCodes.filter(code => !mappings.some(m =>
+    m.workbookFacilityId === code && m.status === MAPPING_STATUS.CONFIRMED && m.facilityId));
+  const blockers = [];
+  if (!dry) blockers.push(t('شغّل التحقق الجاف أولاً.', 'Run the dry run first.'));
+  else {
+    if (dry.rejected > 0) blockers.push(t(`${dry.rejected} صف به أخطاء يجب حلها.`, `${dry.rejected} row(s) still have errors.`));
+    if (dry.accepted === 0) blockers.push(t('لا صفوف مقبولة للاستيراد.', 'No rows are accepted for import.'));
+    if (unconfirmed.length) blockers.push(t(`أكّد ربط المرفق: ${unconfirmed.join('، ')}`, `Confirm the facility mapping for: ${unconfirmed.join(', ')}`));
+  }
+  if (!officer.trim()) blockers.push(t('أدخل اسم الموظف المنفِّذ.', 'Enter the name of the officer performing the import.'));
+  const canCommit = blockers.length === 0;
 
   function parseCsv(text) {
     const lines = text.trim().split(/\r?\n/);
@@ -530,6 +551,7 @@ function ImportExport({ t, lang, facilities, config }) {
   async function runDry() {
     setBusy(true);
     const rows = parseCsv(csv);
+    setParsedRows(rows); setCommitResult(null); setCommitErr(null);
     const reports = await listMonthlyReports();
     const result = dryRunImport({
       entity, rows, directoryFacilities: facilities, existingMappings: mappings,
@@ -572,12 +594,49 @@ function ImportExport({ t, lang, facilities, config }) {
           <button className="btn secondary" disabled={!csv.trim() || busy} onClick={runDry}>
             🔍 {t('تحقق جاف (لا يكتب شيئاً)', 'Dry run (writes nothing)')}
           </button>
-          <button className="btn" disabled title={t('التأكيد متاح بعد حل كل الأخطاء وتأكيد الربط', 'Confirmation unlocks once every error is resolved and mappings are confirmed')}>
-            ✓ {t('تأكيد الاستيراد', 'Confirm import')}
+          <button className="btn" disabled={!canCommit || busy}
+            title={blockers.length ? blockers.join(' · ') : t('جاهز للتأكيد', 'Ready to commit')}
+            onClick={async () => {
+              setBusy(true); setCommitErr(null);
+              try {
+                const res = await commitImport({
+                  entity, rows: parsedRows, dryRun: dry, facilities,
+                  duplicatePolicy: policy, by: officer,
+                });
+                setCommitResult(res); setDry(null); setCsv(''); refresh();
+              } catch (e) { setCommitErr(e.message); }
+              setBusy(false);
+            }}>
+            ✓ {t('تأكيد الاستيراد', 'Confirm import')}{dry ? ` (${dry.accepted})` : ''}
           </button>
-          <span className="muted">{t('التأكيد معطّل حتى يُحل كل خطأ ويُؤكَّد ربط كل مرفق.',
-            'Confirmation stays disabled until every error is resolved and each facility mapping is confirmed.')}</span>
+          <div style={{ minWidth: 180 }}>
+            <input placeholder={t('اسم الموظف المنفِّذ', 'Officer performing the import')}
+              value={officer} onChange={e => setOfficer(e.target.value)} />
+          </div>
+          <div style={{ minWidth: 210 }}>
+            <select value={policy} onChange={e => setPolicy(e.target.value)}>
+              <option value={DUPLICATE_POLICY.SKIP}>{t('التكرار: تخطٍّ', 'Duplicates: skip')}</option>
+              <option value={DUPLICATE_POLICY.SUPERSEDE}>{t('التكرار: استبدال القديم', 'Duplicates: supersede existing')}</option>
+            </select>
+          </div>
         </div>
+        {blockers.length > 0 && (
+          <ul className="mon-blockers">
+            {blockers.map((b, i) => <li key={i}>{b}</li>)}
+          </ul>
+        )}
+        {commitErr && <div className="mon-err" style={{ marginTop: 8 }}>⚠ {commitErr}</div>}
+        {commitResult && (
+          <div className="mon-commit-ok">
+            ✓ {t(`تم الاستيراد: ${commitResult.written} سجل مكتوب.`, `Import committed: ${commitResult.written} record(s) written.`)}
+            {' '}{t('دفعة', 'Batch')} <span className="mono">{commitResult.batchId.slice(0, 8)}</span>
+            <ul>
+              {commitResult.outcomes.filter(o => o.outcome !== 'inserted' && o.outcome !== 'upserted').map((o, i) => (
+                <li key={i}>{t('صف', 'Row')} {o.rowNumber}: <b>{o.outcome}</b>{o.reason ? ` — ${o.reason}` : ''}</li>
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
 
       {dry && (

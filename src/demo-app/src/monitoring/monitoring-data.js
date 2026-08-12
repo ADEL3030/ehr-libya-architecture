@@ -2,6 +2,7 @@
 // shaping, import dry-run validation, and CSV/workbook-compatible export.
 // No Dexie, no React, no JSON imports — unit-testable directly.
 import { toNum, NA, isNumeric, actionFlags } from './monitoring-engine.js';
+import { readVerification, toWorkbookVerification } from './verification.js';
 
 export const MONITORING_STATUSES = ['draft', 'submitted', 'verified', 'rejected', 'superseded'];
 
@@ -241,6 +242,8 @@ export function monthlyReportsToWorkbookRows(reports, schema, workbookIdFor = ()
       if (c === 'Reporting_Month') out[c] = r.reportingMonth ?? '';
       else if (c === 'Facility_ID') out[c] = workbookIdFor(r.facilityId) || '';
       else if (c === 'Row_Key') out[c] = r.reportingMonth && r.facilityId ? `${r.reportingMonth}|${workbookIdFor(r.facilityId) || r.facilityId}` : '';
+      // The workbook vocabulary is produced here, at the boundary — never stored.
+      else if (c === 'Data_Verified') out[c] = toWorkbookVerification(readVerification(r).state);
       else out[c] = r.values?.[c] ?? '';
     }
     return out;
