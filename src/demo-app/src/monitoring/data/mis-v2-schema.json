@@ -1,0 +1,7529 @@
+{
+ "workbookVersion": "2.0",
+ "sheets": [
+  "01_Cover",
+  "02_User_Guide",
+  "03_Version_Control",
+  "04_Facility_Master_List",
+  "05_Reference_Lists",
+  "06_Assessment_Configuration",
+  "07_Facility_Profile",
+  "08_Workforce",
+  "09_Infrastructure_Utilities",
+  "10_Medicines_Commodities",
+  "11_Equipment_Diagnostics",
+  "12_Service_Availability",
+  "13_Service_Readiness",
+  "14_Maternal_Newborn_Child",
+  "15_Immunization",
+  "16_NCD_Mental_Health",
+  "17_Communicable_Diseases",
+  "18_Community_Outreach",
+  "19_Referral_Continuity",
+  "20_IPC_Patient_Safety",
+  "21_Patient_Experience",
+  "22_Community_Experience",
+  "23_Health_Information_System",
+  "24_Emergency_Resilience",
+  "25_Monthly_Service_Data",
+  "26_Quarterly_Quality_Data",
+  "27_Annual_Indicators",
+  "28_Quality_Improvement",
+  "29_Action_Plan",
+  "30_Supervision_Visits",
+  "31_Indicator_Dictionary",
+  "32_Targets_Benchmarks",
+  "33_Data_Dictionary",
+  "34_Raw_Data",
+  "35_Clean_Data",
+  "36_Calculations",
+  "37_Chart_Data",
+  "38_Data_Quality",
+  "39_National_Dashboard",
+  "40_Regional_Dashboard",
+  "41_District_Dashboard",
+  "42_Facility_Dashboard",
+  "43_Infographic_National",
+  "44_Infographic_Regional",
+  "45_Infographic_Facility",
+  "46_Facility_Feedback",
+  "47_Printable_Report",
+  "48_Export_Data"
+ ],
+ "tables": {
+  "04_Facility_Master_List": {
+   "sheet": "04_Facility_Master_List",
+   "headerRow": 6,
+   "columns": [
+    {
+     "name": "Facility_ID",
+     "index": 0,
+     "type": "facility_code"
+    },
+    {
+     "name": "Facility_Name",
+     "index": 1,
+     "type": "value"
+    },
+    {
+     "name": "Facility_Level",
+     "index": 2,
+     "type": "value"
+    },
+    {
+     "name": "Ownership",
+     "index": 3,
+     "type": "value"
+    },
+    {
+     "name": "Region",
+     "index": 4,
+     "type": "value"
+    },
+    {
+     "name": "District",
+     "index": 5,
+     "type": "value"
+    },
+    {
+     "name": "Municipality",
+     "index": 6,
+     "type": "value"
+    },
+    {
+     "name": "Urban_Rural",
+     "index": 7,
+     "type": "value"
+    },
+    {
+     "name": "Latitude",
+     "index": 8,
+     "type": "percent_or_decimal"
+    },
+    {
+     "name": "Longitude",
+     "index": 9,
+     "type": "percent_or_decimal"
+    },
+    {
+     "name": "Catchment_Population",
+     "index": 10,
+     "type": "value"
+    },
+    {
+     "name": "Population_Under_5",
+     "index": 11,
+     "type": "value"
+    },
+    {
+     "name": "Women_of_Reproductive_Age",
+     "index": 12,
+     "type": "value"
+    },
+    {
+     "name": "Opening_Days",
+     "index": 13,
+     "type": "value"
+    },
+    {
+     "name": "Opening_Hours",
+     "index": 14,
+     "type": "value"
+    },
+    {
+     "name": "Facility_Manager",
+     "index": 15,
+     "type": "value"
+    },
+    {
+     "name": "Contact_Email_or_Official_Code",
+     "index": 16,
+     "type": "value"
+    },
+    {
+     "name": "Referral_Hospital",
+     "index": 17,
+     "type": "value"
+    },
+    {
+     "name": "Facility_Status",
+     "index": 18,
+     "type": "value"
+    },
+    {
+     "name": "Accessibility_Category",
+     "index": 19,
+     "type": "value"
+    },
+    {
+     "name": "Conflict_or_Emergency_Category",
+     "index": 20,
+     "type": "value"
+    },
+    {
+     "name": "Date_Opened",
+     "index": 21,
+     "type": "value"
+    },
+    {
+     "name": "Last_Verified_Date",
+     "index": 22,
+     "type": "date"
+    },
+    {
+     "name": "Data_Entry_Status",
+     "index": 23,
+     "type": "value"
+    }
+   ],
+   "grain": "facility assessment"
+  },
+  "07_Facility_Profile": {
+   "sheet": "07_Facility_Profile",
+   "headerRow": 6,
+   "columns": [
+    {
+     "name": "Record_ID",
+     "index": 0,
+     "type": "id"
+    },
+    {
+     "name": "Facility_ID",
+     "index": 1,
+     "type": "facility_code"
+    },
+    {
+     "name": "Assessment_Date",
+     "index": 2,
+     "type": "date"
+    },
+    {
+     "name": "Assessment_Type",
+     "index": 3,
+     "type": "value"
+    },
+    {
+     "name": "OperationalPlan",
+     "index": 4,
+     "type": "value"
+    },
+    {
+     "name": "BudgetKnown",
+     "index": 5,
+     "type": "value"
+    },
+    {
+     "name": "MgmtCommittee",
+     "index": 6,
+     "type": "value"
+    },
+    {
+     "name": "StaffMeetings",
+     "index": 7,
+     "type": "value"
+    },
+    {
+     "name": "QI_Committee",
+     "index": 8,
+     "type": "value"
+    },
+    {
+     "name": "IPC_Committee",
+     "index": 9,
+     "type": "value"
+    },
+    {
+     "name": "ClinicalAudit",
+     "index": 10,
+     "type": "value"
+    },
+    {
+     "name": "MM_Review",
+     "index": 11,
+     "type": "value"
+    },
+    {
+     "name": "ComplaintMech",
+     "index": 12,
+     "type": "value"
+    },
+    {
+     "name": "CommunityRep",
+     "index": 13,
+     "type": "value"
+    },
+    {
+     "name": "SupervisionVisit",
+     "index": 14,
+     "type": "value"
+    },
+    {
+     "name": "EmergencyPlanGov",
+     "index": 15,
+     "type": "value"
+    },
+    {
+     "name": "CorrectiveFollowup",
+     "index": 16,
+     "type": "value"
+    },
+    {
+     "name": "Data_Collector",
+     "index": 17,
+     "type": "value"
+    },
+    {
+     "name": "Data_Source",
+     "index": 18,
+     "type": "value"
+    },
+    {
+     "name": "Verification_Status",
+     "index": 19,
+     "type": "value"
+    },
+    {
+     "name": "Notes",
+     "index": 20,
+     "type": "text"
+    },
+    {
+     "name": "Last_Updated",
+     "index": 21,
+     "type": "date"
+    },
+    {
+     "name": "Management_Score",
+     "index": 22,
+     "type": "computed"
+    }
+   ],
+   "grain": "facility assessment"
+  },
+  "08_Workforce": {
+   "sheet": "08_Workforce",
+   "headerRow": 6,
+   "columns": [
+    {
+     "name": "Record_ID",
+     "index": 0,
+     "type": "id"
+    },
+    {
+     "name": "Facility_ID",
+     "index": 1,
+     "type": "facility_code"
+    },
+    {
+     "name": "Assessment_Date",
+     "index": 2,
+     "type": "date"
+    },
+    {
+     "name": "Assessment_Type",
+     "index": 3,
+     "type": "value"
+    },
+    {
+     "name": "Approved_Physicians",
+     "index": 4,
+     "type": "value"
+    },
+    {
+     "name": "Filled_Physicians",
+     "index": 5,
+     "type": "value"
+    },
+    {
+     "name": "Present_Physicians",
+     "index": 6,
+     "type": "value"
+    },
+    {
+     "name": "Approved_Nurses",
+     "index": 7,
+     "type": "value"
+    },
+    {
+     "name": "Filled_Nurses",
+     "index": 8,
+     "type": "value"
+    },
+    {
+     "name": "Present_Nurses",
+     "index": 9,
+     "type": "value"
+    },
+    {
+     "name": "Approved_Midwives",
+     "index": 10,
+     "type": "value"
+    },
+    {
+     "name": "Filled_Midwives",
+     "index": 11,
+     "type": "value"
+    },
+    {
+     "name": "Present_Midwives",
+     "index": 12,
+     "type": "value"
+    },
+    {
+     "name": "Approved_Other",
+     "index": 13,
+     "type": "value"
+    },
+    {
+     "name": "Filled_Other",
+     "index": 14,
+     "type": "value"
+    },
+    {
+     "name": "Present_Other",
+     "index": 15,
+     "type": "value"
+    },
+    {
+     "name": "Pct_Registered",
+     "index": 16,
+     "type": "percent_or_decimal"
+    },
+    {
+     "name": "Trained_IMCI",
+     "index": 17,
+     "type": "value"
+    },
+    {
+     "name": "Trained_EPI",
+     "index": 18,
+     "type": "value"
+    },
+    {
+     "name": "Trained_NCD_PEN",
+     "index": 19,
+     "type": "value"
+    },
+    {
+     "name": "Trained_mhGAP",
+     "index": 20,
+     "type": "value"
+    },
+    {
+     "name": "Trained_IPC",
+     "index": 21,
+     "type": "value"
+    },
+    {
+     "name": "Turnover_Pct_Yr",
+     "index": 22,
+     "type": "value"
+    },
+    {
+     "name": "Workload_ConsultsPerClinicianDay",
+     "index": 23,
+     "type": "value"
+    },
+    {
+     "name": "StaffSafety",
+     "index": 24,
+     "type": "value"
+    },
+    {
+     "name": "GenderLangOk",
+     "index": 25,
+     "type": "value"
+    },
+    {
+     "name": "HoursCovered",
+     "index": 26,
+     "type": "value"
+    },
+    {
+     "name": "OnCall",
+     "index": 27,
+     "type": "value"
+    },
+    {
+     "name": "Data_Collector",
+     "index": 28,
+     "type": "value"
+    },
+    {
+     "name": "Data_Source",
+     "index": 29,
+     "type": "value"
+    },
+    {
+     "name": "Verification_Status",
+     "index": 30,
+     "type": "value"
+    },
+    {
+     "name": "Notes",
+     "index": 31,
+     "type": "text"
+    },
+    {
+     "name": "Last_Updated",
+     "index": 32,
+     "type": "date"
+    },
+    {
+     "name": "Vacancy_Pct",
+     "index": 33,
+     "type": "percent_or_decimal"
+    },
+    {
+     "name": "Presence_Pct",
+     "index": 34,
+     "type": "percent_or_decimal"
+    },
+    {
+     "name": "Workforce_Score",
+     "index": 35,
+     "type": "computed"
+    }
+   ],
+   "grain": "facility assessment"
+  },
+  "09_Infrastructure_Utilities": {
+   "sheet": "09_Infrastructure_Utilities",
+   "headerRow": 6,
+   "columns": [
+    {
+     "name": "Record_ID",
+     "index": 0,
+     "type": "id"
+    },
+    {
+     "name": "Facility_ID",
+     "index": 1,
+     "type": "facility_code"
+    },
+    {
+     "name": "Assessment_Date",
+     "index": 2,
+     "type": "date"
+    },
+    {
+     "name": "Assessment_Type",
+     "index": 3,
+     "type": "value"
+    },
+    {
+     "name": "WaterImproved",
+     "index": 4,
+     "type": "value"
+    },
+    {
+     "name": "WaterToday",
+     "index": 5,
+     "type": "value"
+    },
+    {
+     "name": "ElectricityGrid",
+     "index": 6,
+     "type": "value"
+    },
+    {
+     "name": "BackupPower",
+     "index": 7,
+     "type": "value"
+    },
+    {
+     "name": "Internet",
+     "index": 8,
+     "type": "value"
+    },
+    {
+     "name": "CommsFunctional",
+     "index": 9,
+     "type": "value"
+    },
+    {
+     "name": "SanitationUsable",
+     "index": 10,
+     "type": "value"
+    },
+    {
+     "name": "WasteSafe",
+     "index": 11,
+     "type": "value"
+    },
+    {
+     "name": "ConsultRooms",
+     "index": 12,
+     "type": "value"
+    },
+    {
+     "name": "Privacy",
+     "index": 13,
+     "type": "value"
+    },
+    {
+     "name": "DisabilityAccess",
+     "index": 14,
+     "type": "value"
+    },
+    {
+     "name": "WaitingArea",
+     "index": 15,
+     "type": "value"
+    },
+    {
+     "name": "ColdChainEquip",
+     "index": 16,
+     "type": "value"
+    },
+    {
+     "name": "OxygenAvailable",
+     "index": 17,
+     "type": "value"
+    },
+    {
+     "name": "FireSafety",
+     "index": 18,
+     "type": "value"
+    },
+    {
+     "name": "Security",
+     "index": 19,
+     "type": "value"
+    },
+    {
+     "name": "StaffAccommodation",
+     "index": 20,
+     "type": "value"
+    },
+    {
+     "name": "TransportAccess",
+     "index": 21,
+     "type": "value"
+    },
+    {
+     "name": "Data_Collector",
+     "index": 22,
+     "type": "value"
+    },
+    {
+     "name": "Data_Source",
+     "index": 23,
+     "type": "value"
+    },
+    {
+     "name": "Verification_Status",
+     "index": 24,
+     "type": "value"
+    },
+    {
+     "name": "Notes",
+     "index": 25,
+     "type": "text"
+    },
+    {
+     "name": "Last_Updated",
+     "index": 26,
+     "type": "date"
+    },
+    {
+     "name": "Infrastructure_Score",
+     "index": 27,
+     "type": "computed"
+    },
+    {
+     "name": "Utilities_Score",
+     "index": 28,
+     "type": "computed"
+    }
+   ],
+   "grain": "facility assessment"
+  },
+  "10_Medicines_Commodities": {
+   "sheet": "10_Medicines_Commodities",
+   "headerRow": 6,
+   "columns": [
+    {
+     "name": "Record_ID",
+     "index": 0,
+     "type": "id"
+    },
+    {
+     "name": "Facility_ID",
+     "index": 1,
+     "type": "facility_code"
+    },
+    {
+     "name": "Assessment_Date",
+     "index": 2,
+     "type": "date"
+    },
+    {
+     "name": "Assessment_Type",
+     "index": 3,
+     "type": "value"
+    },
+    {
+     "name": "Amoxicillin",
+     "index": 4,
+     "type": "value"
+    },
+    {
+     "name": "ORS_Zinc",
+     "index": 5,
+     "type": "value"
+    },
+    {
+     "name": "Paracetamol",
+     "index": 6,
+     "type": "value"
+    },
+    {
+     "name": "Metformin",
+     "index": 7,
+     "type": "value"
+    },
+    {
+     "name": "Amlodipine",
+     "index": 8,
+     "type": "value"
+    },
+    {
+     "name": "Statin",
+     "index": 9,
+     "type": "value"
+    },
+    {
+     "name": "Salbutamol",
+     "index": 10,
+     "type": "value"
+    },
+    {
+     "name": "Insulin",
+     "index": 11,
+     "type": "value"
+    },
+    {
+     "name": "Oxytocin",
+     "index": 12,
+     "type": "value"
+    },
+    {
+     "name": "MgSO4",
+     "index": 13,
+     "type": "value"
+    },
+    {
+     "name": "Adrenaline",
+     "index": 14,
+     "type": "value"
+    },
+    {
+     "name": "Diazepam",
+     "index": 15,
+     "type": "value"
+    },
+    {
+     "name": "SSRI",
+     "index": 16,
+     "type": "value"
+    },
+    {
+     "name": "Contraceptives",
+     "index": 17,
+     "type": "value"
+    },
+    {
+     "name": "Vaccines_Td",
+     "index": 18,
+     "type": "value"
+    },
+    {
+     "name": "TestStrips",
+     "index": 19,
+     "type": "value"
+    },
+    {
+     "name": "PPE_Set",
+     "index": 20,
+     "type": "value"
+    },
+    {
+     "name": "StockCards",
+     "index": 21,
+     "type": "value"
+    },
+    {
+     "name": "NoExpired",
+     "index": 22,
+     "type": "value"
+    },
+    {
+     "name": "StorageOk",
+     "index": 23,
+     "type": "value"
+    },
+    {
+     "name": "FEFO",
+     "index": 24,
+     "type": "value"
+    },
+    {
+     "name": "Forecasting",
+     "index": 25,
+     "type": "value"
+    },
+    {
+     "name": "StockoutDays_Key4",
+     "index": 26,
+     "type": "value"
+    },
+    {
+     "name": "Data_Collector",
+     "index": 27,
+     "type": "value"
+    },
+    {
+     "name": "Data_Source",
+     "index": 28,
+     "type": "value"
+    },
+    {
+     "name": "Verification_Status",
+     "index": 29,
+     "type": "value"
+    },
+    {
+     "name": "Notes",
+     "index": 30,
+     "type": "text"
+    },
+    {
+     "name": "Last_Updated",
+     "index": 31,
+     "type": "date"
+    },
+    {
+     "name": "Medicines_Score",
+     "index": 32,
+     "type": "computed"
+    }
+   ],
+   "grain": "facility assessment"
+  },
+  "11_Equipment_Diagnostics": {
+   "sheet": "11_Equipment_Diagnostics",
+   "headerRow": 6,
+   "columns": [
+    {
+     "name": "Record_ID",
+     "index": 0,
+     "type": "id"
+    },
+    {
+     "name": "Facility_ID",
+     "index": 1,
+     "type": "facility_code"
+    },
+    {
+     "name": "Assessment_Date",
+     "index": 2,
+     "type": "date"
+    },
+    {
+     "name": "Assessment_Type",
+     "index": 3,
+     "type": "value"
+    },
+    {
+     "name": "BP_Apparatus",
+     "index": 4,
+     "type": "value"
+    },
+    {
+     "name": "Glucometer",
+     "index": 5,
+     "type": "value"
+    },
+    {
+     "name": "Thermometer",
+     "index": 6,
+     "type": "value"
+    },
+    {
+     "name": "PulseOximeter",
+     "index": 7,
+     "type": "value"
+    },
+    {
+     "name": "AdultScale",
+     "index": 8,
+     "type": "value"
+    },
+    {
+     "name": "InfantScale",
+     "index": 9,
+     "type": "value"
+    },
+    {
+     "name": "HeightBoard",
+     "index": 10,
+     "type": "value"
+    },
+    {
+     "name": "ExamLight",
+     "index": 11,
+     "type": "value"
+    },
+    {
+     "name": "Sterilizer",
+     "index": 12,
+     "type": "value"
+    },
+    {
+     "name": "ResusBagMask",
+     "index": 13,
+     "type": "value"
+    },
+    {
+     "name": "OxygenEquip",
+     "index": 14,
+     "type": "value"
+    },
+    {
+     "name": "Hb_Test",
+     "index": 15,
+     "type": "value"
+    },
+    {
+     "name": "GlucoseTest",
+     "index": 16,
+     "type": "value"
+    },
+    {
+     "name": "UrineDipstick",
+     "index": 17,
+     "type": "value"
+    },
+    {
+     "name": "MalariaRDT",
+     "index": 18,
+     "type": "value"
+    },
+    {
+     "name": "HIV_RDT",
+     "index": 19,
+     "type": "value"
+    },
+    {
+     "name": "PregnancyTest",
+     "index": 20,
+     "type": "value"
+    },
+    {
+     "name": "Calibration",
+     "index": 21,
+     "type": "value"
+    },
+    {
+     "name": "MaintenancePlan",
+     "index": 22,
+     "type": "value"
+    },
+    {
+     "name": "StaffCompetent",
+     "index": 23,
+     "type": "value"
+    },
+    {
+     "name": "Data_Collector",
+     "index": 24,
+     "type": "value"
+    },
+    {
+     "name": "Data_Source",
+     "index": 25,
+     "type": "value"
+    },
+    {
+     "name": "Verification_Status",
+     "index": 26,
+     "type": "value"
+    },
+    {
+     "name": "Notes",
+     "index": 27,
+     "type": "text"
+    },
+    {
+     "name": "Last_Updated",
+     "index": 28,
+     "type": "date"
+    },
+    {
+     "name": "Equipment_Score",
+     "index": 29,
+     "type": "computed"
+    }
+   ],
+   "grain": "facility assessment"
+  },
+  "12_Service_Availability": {
+   "sheet": "12_Service_Availability",
+   "headerRow": 6,
+   "columns": [
+    {
+     "name": "Record_ID",
+     "index": 0,
+     "type": "id"
+    },
+    {
+     "name": "Facility_ID",
+     "index": 1,
+     "type": "facility_code"
+    },
+    {
+     "name": "Assessment_Date",
+     "index": 2,
+     "type": "date"
+    },
+    {
+     "name": "Assessment_Type",
+     "index": 3,
+     "type": "value"
+    },
+    {
+     "name": "GeneralOPD",
+     "index": 4,
+     "type": "value"
+    },
+    {
+     "name": "HealthPromotion",
+     "index": 5,
+     "type": "value"
+    },
+    {
+     "name": "Immunization",
+     "index": 6,
+     "type": "value"
+    },
+    {
+     "name": "ANC",
+     "index": 7,
+     "type": "value"
+    },
+    {
+     "name": "Delivery",
+     "index": 8,
+     "type": "value"
+    },
+    {
+     "name": "PNC",
+     "index": 9,
+     "type": "value"
+    },
+    {
+     "name": "NewbornCare",
+     "index": 10,
+     "type": "value"
+    },
+    {
+     "name": "FamilyPlanning",
+     "index": 11,
+     "type": "value"
+    },
+    {
+     "name": "ChildHealth",
+     "index": 12,
+     "type": "value"
+    },
+    {
+     "name": "Nutrition",
+     "index": 13,
+     "type": "value"
+    },
+    {
+     "name": "AdolescentHealth",
+     "index": 14,
+     "type": "value"
+    },
+    {
+     "name": "Hypertension",
+     "index": 15,
+     "type": "value"
+    },
+    {
+     "name": "Diabetes",
+     "index": 16,
+     "type": "value"
+    },
+    {
+     "name": "CVD_Risk",
+     "index": 17,
+     "type": "value"
+    },
+    {
+     "name": "CancerScreening",
+     "index": 18,
+     "type": "value"
+    },
+    {
+     "name": "MentalHealth",
+     "index": 19,
+     "type": "value"
+    },
+    {
+     "name": "Rehabilitation",
+     "index": 20,
+     "type": "value"
+    },
+    {
+     "name": "PalliativeCare",
+     "index": 21,
+     "type": "value"
+    },
+    {
+     "name": "HIV_Services",
+     "index": 22,
+     "type": "value"
+    },
+    {
+     "name": "TB_Services",
+     "index": 23,
+     "type": "value"
+    },
+    {
+     "name": "Hepatitis",
+     "index": 24,
+     "type": "value"
+    },
+    {
+     "name": "STI_Services",
+     "index": 25,
+     "type": "value"
+    },
+    {
+     "name": "EmergencyCare",
+     "index": 26,
+     "type": "value"
+    },
+    {
+     "name": "Outreach",
+     "index": 27,
+     "type": "value"
+    },
+    {
+     "name": "Data_Collector",
+     "index": 28,
+     "type": "value"
+    },
+    {
+     "name": "Data_Source",
+     "index": 29,
+     "type": "value"
+    },
+    {
+     "name": "Verification_Status",
+     "index": 30,
+     "type": "value"
+    },
+    {
+     "name": "Notes",
+     "index": 31,
+     "type": "text"
+    },
+    {
+     "name": "Last_Updated",
+     "index": 32,
+     "type": "date"
+    },
+    {
+     "name": "Service_Availability_Score",
+     "index": 33,
+     "type": "computed"
+    }
+   ],
+   "grain": "facility assessment"
+  },
+  "13_Service_Readiness": {
+   "sheet": "13_Service_Readiness",
+   "headerRow": 6,
+   "columns": [
+    {
+     "name": "Record_ID",
+     "index": 0,
+     "type": "id"
+    },
+    {
+     "name": "Facility_ID",
+     "index": 1,
+     "type": "facility_code"
+    },
+    {
+     "name": "Assessment_Date",
+     "index": 2,
+     "type": "date"
+    },
+    {
+     "name": "Assessment_Type",
+     "index": 3,
+     "type": "value"
+    },
+    {
+     "name": "GL_IMCI",
+     "index": 4,
+     "type": "value"
+    },
+    {
+     "name": "GL_ANC",
+     "index": 5,
+     "type": "value"
+    },
+    {
+     "name": "GL_NCD",
+     "index": 6,
+     "type": "value"
+    },
+    {
+     "name": "GL_MH",
+     "index": 7,
+     "type": "value"
+    },
+    {
+     "name": "GL_IPC",
+     "index": 8,
+     "type": "value"
+    },
+    {
+     "name": "GL_EPI",
+     "index": 9,
+     "type": "value"
+    },
+    {
+     "name": "PrivacySpace",
+     "index": 10,
+     "type": "value"
+    },
+    {
+     "name": "EmergencyTray",
+     "index": 11,
+     "type": "value"
+    },
+    {
+     "name": "TriageSystem",
+     "index": 12,
+     "type": "value"
+    },
+    {
+     "name": "ReferralReady",
+     "index": 13,
+     "type": "value"
+    },
+    {
+     "name": "Data_Collector",
+     "index": 14,
+     "type": "value"
+    },
+    {
+     "name": "Data_Source",
+     "index": 15,
+     "type": "value"
+    },
+    {
+     "name": "Verification_Status",
+     "index": 16,
+     "type": "value"
+    },
+    {
+     "name": "Notes",
+     "index": 17,
+     "type": "text"
+    },
+    {
+     "name": "Last_Updated",
+     "index": 18,
+     "type": "date"
+    },
+    {
+     "name": "Service_Readiness_Score",
+     "index": 19,
+     "type": "computed"
+    }
+   ],
+   "grain": "facility assessment"
+  },
+  "14_Maternal_Newborn_Child": {
+   "sheet": "14_Maternal_Newborn_Child",
+   "headerRow": 6,
+   "columns": [
+    {
+     "name": "Record_ID",
+     "index": 0,
+     "type": "id"
+    },
+    {
+     "name": "Facility_ID",
+     "index": 1,
+     "type": "facility_code"
+    },
+    {
+     "name": "Assessment_Date",
+     "index": 2,
+     "type": "date"
+    },
+    {
+     "name": "Assessment_Type",
+     "index": 3,
+     "type": "value"
+    },
+    {
+     "name": "ANC_BP",
+     "index": 4,
+     "type": "value"
+    },
+    {
+     "name": "ANC_UrineProtein",
+     "index": 5,
+     "type": "value"
+    },
+    {
+     "name": "ANC_IronFolate",
+     "index": 6,
+     "type": "value"
+    },
+    {
+     "name": "ANC_Td",
+     "index": 7,
+     "type": "value"
+    },
+    {
+     "name": "ANC_DangerSigns",
+     "index": 8,
+     "type": "value"
+    },
+    {
+     "name": "Partograph",
+     "index": 9,
+     "type": "value"
+    },
+    {
+     "name": "NewbornResus",
+     "index": 10,
+     "type": "value"
+    },
+    {
+     "name": "PNC_48h",
+     "index": 11,
+     "type": "value"
+    },
+    {
+     "name": "GrowthMonitoring",
+     "index": 12,
+     "type": "value"
+    },
+    {
+     "name": "ORT_Corner",
+     "index": 13,
+     "type": "value"
+    },
+    {
+     "name": "VitaminA",
+     "index": 14,
+     "type": "value"
+    },
+    {
+     "name": "IMCI_Practice",
+     "index": 15,
+     "type": "value"
+    },
+    {
+     "name": "Data_Collector",
+     "index": 16,
+     "type": "value"
+    },
+    {
+     "name": "Data_Source",
+     "index": 17,
+     "type": "value"
+    },
+    {
+     "name": "Verification_Status",
+     "index": 18,
+     "type": "value"
+    },
+    {
+     "name": "Notes",
+     "index": 19,
+     "type": "text"
+    },
+    {
+     "name": "Last_Updated",
+     "index": 20,
+     "type": "date"
+    },
+    {
+     "name": "MNCH_Score",
+     "index": 21,
+     "type": "computed"
+    }
+   ],
+   "grain": "facility assessment"
+  },
+  "15_Immunization": {
+   "sheet": "15_Immunization",
+   "headerRow": 6,
+   "columns": [
+    {
+     "name": "Record_ID",
+     "index": 0,
+     "type": "id"
+    },
+    {
+     "name": "Facility_ID",
+     "index": 1,
+     "type": "facility_code"
+    },
+    {
+     "name": "Assessment_Date",
+     "index": 2,
+     "type": "date"
+    },
+    {
+     "name": "Assessment_Type",
+     "index": 3,
+     "type": "value"
+    },
+    {
+     "name": "EPI_Offered",
+     "index": 4,
+     "type": "value"
+    },
+    {
+     "name": "ColdChainFunctional",
+     "index": 5,
+     "type": "value"
+    },
+    {
+     "name": "TempLog",
+     "index": 6,
+     "type": "value"
+    },
+    {
+     "name": "Stock_Penta",
+     "index": 7,
+     "type": "value"
+    },
+    {
+     "name": "Stock_Measles",
+     "index": 8,
+     "type": "value"
+    },
+    {
+     "name": "Stock_Polio",
+     "index": 9,
+     "type": "value"
+    },
+    {
+     "name": "Stock_BCG",
+     "index": 10,
+     "type": "value"
+    },
+    {
+     "name": "SharpsSafety",
+     "index": 11,
+     "type": "value"
+    },
+    {
+     "name": "Microplan",
+     "index": 12,
+     "type": "value"
+    },
+    {
+     "name": "DefaulterTracing",
+     "index": 13,
+     "type": "value"
+    },
+    {
+     "name": "CoverageChart",
+     "index": 14,
+     "type": "value"
+    },
+    {
+     "name": "OutreachSessions",
+     "index": 15,
+     "type": "value"
+    },
+    {
+     "name": "Data_Collector",
+     "index": 16,
+     "type": "value"
+    },
+    {
+     "name": "Data_Source",
+     "index": 17,
+     "type": "value"
+    },
+    {
+     "name": "Verification_Status",
+     "index": 18,
+     "type": "value"
+    },
+    {
+     "name": "Notes",
+     "index": 19,
+     "type": "text"
+    },
+    {
+     "name": "Last_Updated",
+     "index": 20,
+     "type": "date"
+    },
+    {
+     "name": "Immunization_Score",
+     "index": 21,
+     "type": "computed"
+    }
+   ],
+   "grain": "facility assessment"
+  },
+  "16_NCD_Mental_Health": {
+   "sheet": "16_NCD_Mental_Health",
+   "headerRow": 6,
+   "columns": [
+    {
+     "name": "Record_ID",
+     "index": 0,
+     "type": "id"
+    },
+    {
+     "name": "Facility_ID",
+     "index": 1,
+     "type": "facility_code"
+    },
+    {
+     "name": "Assessment_Date",
+     "index": 2,
+     "type": "date"
+    },
+    {
+     "name": "Assessment_Type",
+     "index": 3,
+     "type": "value"
+    },
+    {
+     "name": "HTN_Protocol",
+     "index": 4,
+     "type": "value"
+    },
+    {
+     "name": "DM_Protocol",
+     "index": 5,
+     "type": "value"
+    },
+    {
+     "name": "CVD_Charts",
+     "index": 6,
+     "type": "value"
+    },
+    {
+     "name": "NCD_Register",
+     "index": 7,
+     "type": "value"
+    },
+    {
+     "name": "NCD_Meds1mo",
+     "index": 8,
+     "type": "value"
+    },
+    {
+     "name": "FootExam",
+     "index": 9,
+     "type": "value"
+    },
+    {
+     "name": "MH_Services",
+     "index": 10,
+     "type": "value"
+    },
+    {
+     "name": "Psychotropics",
+     "index": 11,
+     "type": "value"
+    },
+    {
+     "name": "MH_ReferralPath",
+     "index": 12,
+     "type": "value"
+    },
+    {
+     "name": "DepressionTool",
+     "index": 13,
+     "type": "value"
+    },
+    {
+     "name": "Data_Collector",
+     "index": 14,
+     "type": "value"
+    },
+    {
+     "name": "Data_Source",
+     "index": 15,
+     "type": "value"
+    },
+    {
+     "name": "Verification_Status",
+     "index": 16,
+     "type": "value"
+    },
+    {
+     "name": "Notes",
+     "index": 17,
+     "type": "text"
+    },
+    {
+     "name": "Last_Updated",
+     "index": 18,
+     "type": "date"
+    },
+    {
+     "name": "NCD_and_Mental_Health_Score",
+     "index": 19,
+     "type": "computed"
+    }
+   ],
+   "grain": "facility assessment"
+  },
+  "17_Communicable_Diseases": {
+   "sheet": "17_Communicable_Diseases",
+   "headerRow": 6,
+   "columns": [
+    {
+     "name": "Record_ID",
+     "index": 0,
+     "type": "id"
+    },
+    {
+     "name": "Facility_ID",
+     "index": 1,
+     "type": "facility_code"
+    },
+    {
+     "name": "Assessment_Date",
+     "index": 2,
+     "type": "date"
+    },
+    {
+     "name": "Assessment_Type",
+     "index": 3,
+     "type": "value"
+    },
+    {
+     "name": "TB_Screening",
+     "index": 4,
+     "type": "value"
+    },
+    {
+     "name": "TB_SputumReferral",
+     "index": 5,
+     "type": "value"
+    },
+    {
+     "name": "HIV_Testing",
+     "index": 6,
+     "type": "value"
+    },
+    {
+     "name": "STI_Syndromic",
+     "index": 7,
+     "type": "value"
+    },
+    {
+     "name": "HepB_StaffVax",
+     "index": 8,
+     "type": "value"
+    },
+    {
+     "name": "NotifiableReporting",
+     "index": 9,
+     "type": "value"
+    },
+    {
+     "name": "WeeklyZeroReport",
+     "index": 10,
+     "type": "value"
+    },
+    {
+     "name": "IsolationSpace",
+     "index": 11,
+     "type": "value"
+    },
+    {
+     "name": "OutbreakLineList",
+     "index": 12,
+     "type": "value"
+    },
+    {
+     "name": "Data_Collector",
+     "index": 13,
+     "type": "value"
+    },
+    {
+     "name": "Data_Source",
+     "index": 14,
+     "type": "value"
+    },
+    {
+     "name": "Verification_Status",
+     "index": 15,
+     "type": "value"
+    },
+    {
+     "name": "Notes",
+     "index": 16,
+     "type": "text"
+    },
+    {
+     "name": "Last_Updated",
+     "index": 17,
+     "type": "date"
+    },
+    {
+     "name": "Communicable_Diseases_Score",
+     "index": 18,
+     "type": "computed"
+    }
+   ],
+   "grain": "facility assessment"
+  },
+  "18_Community_Outreach": {
+   "sheet": "18_Community_Outreach",
+   "headerRow": 6,
+   "columns": [
+    {
+     "name": "Record_ID",
+     "index": 0,
+     "type": "id"
+    },
+    {
+     "name": "Facility_ID",
+     "index": 1,
+     "type": "facility_code"
+    },
+    {
+     "name": "Assessment_Date",
+     "index": 2,
+     "type": "date"
+    },
+    {
+     "name": "Assessment_Type",
+     "index": 3,
+     "type": "value"
+    },
+    {
+     "name": "CHW_Linked",
+     "index": 4,
+     "type": "value"
+    },
+    {
+     "name": "OutreachPlan",
+     "index": 5,
+     "type": "value"
+    },
+    {
+     "name": "HomeVisits",
+     "index": 6,
+     "type": "value"
+    },
+    {
+     "name": "HealthEducation",
+     "index": 7,
+     "type": "value"
+    },
+    {
+     "name": "SchoolHealth",
+     "index": 8,
+     "type": "value"
+    },
+    {
+     "name": "CatchmentMap",
+     "index": 9,
+     "type": "value"
+    },
+    {
+     "name": "VulnerableRegister",
+     "index": 10,
+     "type": "value"
+    },
+    {
+     "name": "Data_Collector",
+     "index": 11,
+     "type": "value"
+    },
+    {
+     "name": "Data_Source",
+     "index": 12,
+     "type": "value"
+    },
+    {
+     "name": "Verification_Status",
+     "index": 13,
+     "type": "value"
+    },
+    {
+     "name": "Notes",
+     "index": 14,
+     "type": "text"
+    },
+    {
+     "name": "Last_Updated",
+     "index": 15,
+     "type": "date"
+    },
+    {
+     "name": "Community_Outreach_Score",
+     "index": 16,
+     "type": "computed"
+    }
+   ],
+   "grain": "facility assessment"
+  },
+  "19_Referral_Continuity": {
+   "sheet": "19_Referral_Continuity",
+   "headerRow": 6,
+   "columns": [
+    {
+     "name": "Record_ID",
+     "index": 0,
+     "type": "id"
+    },
+    {
+     "name": "Facility_ID",
+     "index": 1,
+     "type": "facility_code"
+    },
+    {
+     "name": "Assessment_Date",
+     "index": 2,
+     "type": "date"
+    },
+    {
+     "name": "Assessment_Type",
+     "index": 3,
+     "type": "value"
+    },
+    {
+     "name": "ReferralProtocol",
+     "index": 4,
+     "type": "value"
+    },
+    {
+     "name": "ReferralForms",
+     "index": 5,
+     "type": "value"
+    },
+    {
+     "name": "PreReferralCare",
+     "index": 6,
+     "type": "value"
+    },
+    {
+     "name": "HospitalComms",
+     "index": 7,
+     "type": "value"
+    },
+    {
+     "name": "AmbulanceAccess",
+     "index": 8,
+     "type": "value"
+    },
+    {
+     "name": "ReferralRegister",
+     "index": 9,
+     "type": "value"
+    },
+    {
+     "name": "CompletionTracking",
+     "index": 10,
+     "type": "value"
+    },
+    {
+     "name": "CounterReferral",
+     "index": 11,
+     "type": "value"
+    },
+    {
+     "name": "DischargeFollowup",
+     "index": 12,
+     "type": "value"
+    },
+    {
+     "name": "EscalationList",
+     "index": 13,
+     "type": "value"
+    },
+    {
+     "name": "Data_Collector",
+     "index": 14,
+     "type": "value"
+    },
+    {
+     "name": "Data_Source",
+     "index": 15,
+     "type": "value"
+    },
+    {
+     "name": "Verification_Status",
+     "index": 16,
+     "type": "value"
+    },
+    {
+     "name": "Notes",
+     "index": 17,
+     "type": "text"
+    },
+    {
+     "name": "Last_Updated",
+     "index": 18,
+     "type": "date"
+    },
+    {
+     "name": "Referral_Score",
+     "index": 19,
+     "type": "computed"
+    }
+   ],
+   "grain": "facility assessment"
+  },
+  "20_IPC_Patient_Safety": {
+   "sheet": "20_IPC_Patient_Safety",
+   "headerRow": 6,
+   "columns": [
+    {
+     "name": "Record_ID",
+     "index": 0,
+     "type": "id"
+    },
+    {
+     "name": "Facility_ID",
+     "index": 1,
+     "type": "facility_code"
+    },
+    {
+     "name": "Assessment_Date",
+     "index": 2,
+     "type": "date"
+    },
+    {
+     "name": "Assessment_Type",
+     "index": 3,
+     "type": "value"
+    },
+    {
+     "name": "HH_Stations",
+     "index": 4,
+     "type": "value"
+    },
+    {
+     "name": "SoapWaterABHR",
+     "index": 5,
+     "type": "value"
+    },
+    {
+     "name": "Gloves",
+     "index": 6,
+     "type": "value"
+    },
+    {
+     "name": "SharpsBoxes",
+     "index": 7,
+     "type": "value"
+    },
+    {
+     "name": "WasteSegregation",
+     "index": 8,
+     "type": "value"
+    },
+    {
+     "name": "SterilizationSOP",
+     "index": 9,
+     "type": "value"
+    },
+    {
+     "name": "SafeInjection",
+     "index": 10,
+     "type": "value"
+    },
+    {
+     "name": "PEP_Available",
+     "index": 11,
+     "type": "value"
+    },
+    {
+     "name": "PatientID",
+     "index": 12,
+     "type": "value"
+    },
+    {
+     "name": "AllergyDoc",
+     "index": 13,
+     "type": "value"
+    },
+    {
+     "name": "AdverseEventForm",
+     "index": 14,
+     "type": "value"
+    },
+    {
+     "name": "ConsentPractice",
+     "index": 15,
+     "type": "value"
+    },
+    {
+     "name": "Data_Collector",
+     "index": 16,
+     "type": "value"
+    },
+    {
+     "name": "Data_Source",
+     "index": 17,
+     "type": "value"
+    },
+    {
+     "name": "Verification_Status",
+     "index": 18,
+     "type": "value"
+    },
+    {
+     "name": "Notes",
+     "index": 19,
+     "type": "text"
+    },
+    {
+     "name": "Last_Updated",
+     "index": 20,
+     "type": "date"
+    },
+    {
+     "name": "IPC_Score",
+     "index": 21,
+     "type": "computed"
+    },
+    {
+     "name": "Patient_Safety_Score",
+     "index": 22,
+     "type": "computed"
+    }
+   ],
+   "grain": "facility assessment"
+  },
+  "21_Patient_Experience": {
+   "sheet": "21_Patient_Experience",
+   "headerRow": 6,
+   "columns": [
+    {
+     "name": "Record_ID",
+     "index": 0,
+     "type": "id"
+    },
+    {
+     "name": "Facility_ID",
+     "index": 1,
+     "type": "facility_code"
+    },
+    {
+     "name": "Assessment_Date",
+     "index": 2,
+     "type": "date"
+    },
+    {
+     "name": "Assessment_Type",
+     "index": 3,
+     "type": "value"
+    },
+    {
+     "name": "N_Interviewed",
+     "index": 4,
+     "type": "value"
+    },
+    {
+     "name": "Pct_SatisfiedOverall",
+     "index": 5,
+     "type": "percent_or_decimal"
+    },
+    {
+     "name": "Pct_WaitUnder60",
+     "index": 6,
+     "type": "percent_or_decimal"
+    },
+    {
+     "name": "Pct_StaffRespectful",
+     "index": 7,
+     "type": "percent_or_decimal"
+    },
+    {
+     "name": "Pct_PrivacyRespected",
+     "index": 8,
+     "type": "percent_or_decimal"
+    },
+    {
+     "name": "Pct_UnderstoodAdvice",
+     "index": 9,
+     "type": "percent_or_decimal"
+    },
+    {
+     "name": "Pct_MedsObtained",
+     "index": 10,
+     "type": "percent_or_decimal"
+    },
+    {
+     "name": "Pct_PaidOOP",
+     "index": 11,
+     "type": "percent_or_decimal"
+    },
+    {
+     "name": "Pct_WouldRecommend",
+     "index": 12,
+     "type": "percent_or_decimal"
+    },
+    {
+     "name": "ComplaintBoxVisible",
+     "index": 13,
+     "type": "value"
+    },
+    {
+     "name": "Data_Collector",
+     "index": 14,
+     "type": "value"
+    },
+    {
+     "name": "Data_Source",
+     "index": 15,
+     "type": "value"
+    },
+    {
+     "name": "Verification_Status",
+     "index": 16,
+     "type": "value"
+    },
+    {
+     "name": "Notes",
+     "index": 17,
+     "type": "text"
+    },
+    {
+     "name": "Last_Updated",
+     "index": 18,
+     "type": "date"
+    },
+    {
+     "name": "Patient_Experience_Score",
+     "index": 19,
+     "type": "computed"
+    }
+   ],
+   "grain": "facility assessment"
+  },
+  "22_Community_Experience": {
+   "sheet": "22_Community_Experience",
+   "headerRow": 6,
+   "columns": [
+    {
+     "name": "Record_ID",
+     "index": 0,
+     "type": "id"
+    },
+    {
+     "name": "Facility_ID",
+     "index": 1,
+     "type": "facility_code"
+    },
+    {
+     "name": "Assessment_Date",
+     "index": 2,
+     "type": "date"
+    },
+    {
+     "name": "Assessment_Type",
+     "index": 3,
+     "type": "value"
+    },
+    {
+     "name": "ScorecardDone",
+     "index": 4,
+     "type": "computed"
+    },
+    {
+     "name": "CommitteeCommunity",
+     "index": 5,
+     "type": "value"
+    },
+    {
+     "name": "AccountabilityMeeting",
+     "index": 6,
+     "type": "value"
+    },
+    {
+     "name": "FeedbackChannel",
+     "index": 7,
+     "type": "value"
+    },
+    {
+     "name": "ActionsFromFeedback",
+     "index": 8,
+     "type": "value"
+    },
+    {
+     "name": "OutreachToVulnerable",
+     "index": 9,
+     "type": "value"
+    },
+    {
+     "name": "Data_Collector",
+     "index": 10,
+     "type": "value"
+    },
+    {
+     "name": "Data_Source",
+     "index": 11,
+     "type": "value"
+    },
+    {
+     "name": "Verification_Status",
+     "index": 12,
+     "type": "value"
+    },
+    {
+     "name": "Notes",
+     "index": 13,
+     "type": "text"
+    },
+    {
+     "name": "Last_Updated",
+     "index": 14,
+     "type": "date"
+    },
+    {
+     "name": "Community_Engagement_Score",
+     "index": 15,
+     "type": "computed"
+    }
+   ],
+   "grain": "facility assessment"
+  },
+  "23_Health_Information_System": {
+   "sheet": "23_Health_Information_System",
+   "headerRow": 6,
+   "columns": [
+    {
+     "name": "Record_ID",
+     "index": 0,
+     "type": "id"
+    },
+    {
+     "name": "Facility_ID",
+     "index": 1,
+     "type": "facility_code"
+    },
+    {
+     "name": "Assessment_Date",
+     "index": 2,
+     "type": "date"
+    },
+    {
+     "name": "Assessment_Type",
+     "index": 3,
+     "type": "value"
+    },
+    {
+     "name": "RegistersComplete",
+     "index": 4,
+     "type": "value"
+    },
+    {
+     "name": "ReportCopiesKept",
+     "index": 5,
+     "type": "value"
+    },
+    {
+     "name": "Timeliness3mo",
+     "index": 6,
+     "type": "value"
+    },
+    {
+     "name": "AccuracySpotCheck",
+     "index": 7,
+     "type": "value"
+    },
+    {
+     "name": "EMR_Used",
+     "index": 8,
+     "type": "value"
+    },
+    {
+     "name": "SurveillanceReporting",
+     "index": 9,
+     "type": "value"
+    },
+    {
+     "name": "LMIS_Report",
+     "index": 10,
+     "type": "value"
+    },
+    {
+     "name": "DataReviewMeeting",
+     "index": 11,
+     "type": "value"
+    },
+    {
+     "name": "ChartsDisplayed",
+     "index": 12,
+     "type": "value"
+    },
+    {
+     "name": "RecordsSecured",
+     "index": 13,
+     "type": "value"
+    },
+    {
+     "name": "Backup",
+     "index": 14,
+     "type": "value"
+    },
+    {
+     "name": "PasswordPractice",
+     "index": 15,
+     "type": "value"
+    },
+    {
+     "name": "Data_Collector",
+     "index": 16,
+     "type": "value"
+    },
+    {
+     "name": "Data_Source",
+     "index": 17,
+     "type": "value"
+    },
+    {
+     "name": "Verification_Status",
+     "index": 18,
+     "type": "value"
+    },
+    {
+     "name": "Notes",
+     "index": 19,
+     "type": "text"
+    },
+    {
+     "name": "Last_Updated",
+     "index": 20,
+     "type": "date"
+    },
+    {
+     "name": "Information_Systems_Score",
+     "index": 21,
+     "type": "computed"
+    }
+   ],
+   "grain": "facility assessment"
+  },
+  "24_Emergency_Resilience": {
+   "sheet": "24_Emergency_Resilience",
+   "headerRow": 6,
+   "columns": [
+    {
+     "name": "Record_ID",
+     "index": 0,
+     "type": "id"
+    },
+    {
+     "name": "Facility_ID",
+     "index": 1,
+     "type": "facility_code"
+    },
+    {
+     "name": "Assessment_Date",
+     "index": 2,
+     "type": "date"
+    },
+    {
+     "name": "Assessment_Type",
+     "index": 3,
+     "type": "value"
+    },
+    {
+     "name": "EmergencyPlan",
+     "index": 4,
+     "type": "value"
+    },
+    {
+     "name": "FocalPoint",
+     "index": 5,
+     "type": "value"
+    },
+    {
+     "name": "SurgePlan",
+     "index": 6,
+     "type": "value"
+    },
+    {
+     "name": "BufferStock",
+     "index": 7,
+     "type": "value"
+    },
+    {
+     "name": "CrossTraining",
+     "index": 8,
+     "type": "value"
+    },
+    {
+     "name": "BackupWater48h",
+     "index": 9,
+     "type": "value"
+    },
+    {
+     "name": "BackupPowerRes",
+     "index": 10,
+     "type": "value"
+    },
+    {
+     "name": "OutbreakSOP",
+     "index": 11,
+     "type": "value"
+    },
+    {
+     "name": "RiskAssessed",
+     "index": 12,
+     "type": "value"
+    },
+    {
+     "name": "ContinuityPlan",
+     "index": 13,
+     "type": "value"
+    },
+    {
+     "name": "DrillDone",
+     "index": 14,
+     "type": "value"
+    },
+    {
+     "name": "Data_Collector",
+     "index": 15,
+     "type": "value"
+    },
+    {
+     "name": "Data_Source",
+     "index": 16,
+     "type": "value"
+    },
+    {
+     "name": "Verification_Status",
+     "index": 17,
+     "type": "value"
+    },
+    {
+     "name": "Notes",
+     "index": 18,
+     "type": "text"
+    },
+    {
+     "name": "Last_Updated",
+     "index": 19,
+     "type": "date"
+    },
+    {
+     "name": "Resilience_Score",
+     "index": 20,
+     "type": "computed"
+    }
+   ],
+   "grain": "facility assessment"
+  },
+  "25_Monthly_Service_Data": {
+   "sheet": "25_Monthly_Service_Data",
+   "headerRow": 6,
+   "columns": [
+    {
+     "name": "Record_ID",
+     "index": 0,
+     "type": "id"
+    },
+    {
+     "name": "Reporting_Month",
+     "index": 1,
+     "type": "month"
+    },
+    {
+     "name": "Facility_ID",
+     "index": 2,
+     "type": "facility_code"
+    },
+    {
+     "name": "Population_Served",
+     "index": 3,
+     "type": "value"
+    },
+    {
+     "name": "Total_Outpatient_Visits",
+     "index": 4,
+     "type": "value"
+    },
+    {
+     "name": "New_Outpatient_Visits",
+     "index": 5,
+     "type": "value"
+    },
+    {
+     "name": "Follow_Up_Visits",
+     "index": 6,
+     "type": "value"
+    },
+    {
+     "name": "Under_5_Visits",
+     "index": 7,
+     "type": "value"
+    },
+    {
+     "name": "Antenatal_First_Visits",
+     "index": 8,
+     "type": "value"
+    },
+    {
+     "name": "Antenatal_Completed_Visits",
+     "index": 9,
+     "type": "value"
+    },
+    {
+     "name": "Postnatal_Visits",
+     "index": 10,
+     "type": "value"
+    },
+    {
+     "name": "Deliveries",
+     "index": 11,
+     "type": "value"
+    },
+    {
+     "name": "Family_Planning_Clients",
+     "index": 12,
+     "type": "value"
+    },
+    {
+     "name": "Immunization_Doses",
+     "index": 13,
+     "type": "value"
+    },
+    {
+     "name": "Fully_Immunized_Children",
+     "index": 14,
+     "type": "value"
+    },
+    {
+     "name": "Hypertension_Patients_Seen",
+     "index": 15,
+     "type": "value"
+    },
+    {
+     "name": "Hypertension_Patients_Controlled",
+     "index": 16,
+     "type": "value"
+    },
+    {
+     "name": "Diabetes_Patients_Seen",
+     "index": 17,
+     "type": "value"
+    },
+    {
+     "name": "Diabetes_Patients_Controlled",
+     "index": 18,
+     "type": "value"
+    },
+    {
+     "name": "Mental_Health_Clients",
+     "index": 19,
+     "type": "value"
+    },
+    {
+     "name": "TB_Suspects_Tested",
+     "index": 20,
+     "type": "value"
+    },
+    {
+     "name": "TB_Cases_Identified",
+     "index": 21,
+     "type": "value"
+    },
+    {
+     "name": "HIV_Tests",
+     "index": 22,
+     "type": "value"
+    },
+    {
+     "name": "HIV_Positive_Tests",
+     "index": 23,
+     "type": "value"
+    },
+    {
+     "name": "Malaria_Tests",
+     "index": 24,
+     "type": "value"
+    },
+    {
+     "name": "Malaria_Positive_Tests",
+     "index": 25,
+     "type": "value"
+    },
+    {
+     "name": "Referrals_Made",
+     "index": 26,
+     "type": "value"
+    },
+    {
+     "name": "Referrals_Completed",
+     "index": 27,
+     "type": "value"
+    },
+    {
+     "name": "Emergency_Cases",
+     "index": 28,
+     "type": "value"
+    },
+    {
+     "name": "Patient_Complaints",
+     "index": 29,
+     "type": "value"
+    },
+    {
+     "name": "Complaints_Resolved",
+     "index": 30,
+     "type": "value"
+    },
+    {
+     "name": "Stockout_Days",
+     "index": 31,
+     "type": "value"
+    },
+    {
+     "name": "Staff_Days_Absent",
+     "index": 32,
+     "type": "value"
+    },
+    {
+     "name": "Staff_Days_Expected",
+     "index": 33,
+     "type": "value"
+    },
+    {
+     "name": "Reports_Expected",
+     "index": 34,
+     "type": "value"
+    },
+    {
+     "name": "Reports_Submitted",
+     "index": 35,
+     "type": "value"
+    },
+    {
+     "name": "Reports_Submitted_On_Time",
+     "index": 36,
+     "type": "value"
+    },
+    {
+     "name": "Data_Verified",
+     "index": 37,
+     "type": "value"
+    },
+    {
+     "name": "Comments",
+     "index": 38,
+     "type": "text"
+    }
+   ],
+   "grain": "facility × month"
+  },
+  "26_Quarterly_Quality_Data": {
+   "sheet": "26_Quarterly_Quality_Data",
+   "headerRow": 6,
+   "columns": [
+    {
+     "name": "Record_ID",
+     "index": 0,
+     "type": "id"
+    },
+    {
+     "name": "Reporting_Quarter",
+     "index": 1,
+     "type": "quarter"
+    },
+    {
+     "name": "Facility_ID",
+     "index": 2,
+     "type": "facility_code"
+    },
+    {
+     "name": "Records_Reviewed_N",
+     "index": 3,
+     "type": "value"
+    },
+    {
+     "name": "Pct_Complete_Documentation",
+     "index": 4,
+     "type": "percent_or_decimal"
+    },
+    {
+     "name": "Pct_Correct_Diagnosis_Audit",
+     "index": 5,
+     "type": "percent_or_decimal"
+    },
+    {
+     "name": "Pct_Rational_Prescribing",
+     "index": 6,
+     "type": "percent_or_decimal"
+    },
+    {
+     "name": "Pct_Antibiotic_URI",
+     "index": 7,
+     "type": "percent_or_decimal"
+    },
+    {
+     "name": "HandHygiene_Compliance_Pct",
+     "index": 8,
+     "type": "percent_or_decimal"
+    },
+    {
+     "name": "Adverse_Events_Reported",
+     "index": 9,
+     "type": "value"
+    },
+    {
+     "name": "Adverse_Events_Reviewed",
+     "index": 10,
+     "type": "value"
+    },
+    {
+     "name": "Clinical_Audit_Done",
+     "index": 11,
+     "type": "value"
+    },
+    {
+     "name": "MM_Review_Done",
+     "index": 12,
+     "type": "value"
+    },
+    {
+     "name": "Pct_Referrals_With_Form",
+     "index": 13,
+     "type": "percent_or_decimal"
+    },
+    {
+     "name": "Patient_Experience_Score",
+     "index": 14,
+     "type": "computed"
+    },
+    {
+     "name": "Complaints_Received",
+     "index": 15,
+     "type": "value"
+    },
+    {
+     "name": "Complaints_Resolved",
+     "index": 16,
+     "type": "value"
+    },
+    {
+     "name": "QI_Project_Active",
+     "index": 17,
+     "type": "value"
+    },
+    {
+     "name": "Data_Collector",
+     "index": 18,
+     "type": "value"
+    },
+    {
+     "name": "Verification_Status",
+     "index": 19,
+     "type": "value"
+    },
+    {
+     "name": "Notes",
+     "index": 20,
+     "type": "text"
+    }
+   ],
+   "grain": "facility × quarter"
+  },
+  "27_Annual_Indicators": {
+   "sheet": "27_Annual_Indicators",
+   "headerRow": 6,
+   "columns": [
+    {
+     "name": "Record_ID",
+     "index": 0,
+     "type": "id"
+    },
+    {
+     "name": "Year",
+     "index": 1,
+     "type": "value"
+    },
+    {
+     "name": "Facility_ID",
+     "index": 2,
+     "type": "facility_code"
+    },
+    {
+     "name": "Catchment_Population",
+     "index": 3,
+     "type": "value"
+    },
+    {
+     "name": "ANC4_Coverage_Pct",
+     "index": 4,
+     "type": "percent_or_decimal"
+    },
+    {
+     "name": "FIC_Coverage_Pct",
+     "index": 5,
+     "type": "percent_or_decimal"
+    },
+    {
+     "name": "Modern_FP_Uptake_Pct",
+     "index": 6,
+     "type": "percent_or_decimal"
+    },
+    {
+     "name": "HTN_Control_Rate_Pct",
+     "index": 7,
+     "type": "percent_or_decimal"
+    },
+    {
+     "name": "DM_Control_Rate_Pct",
+     "index": 8,
+     "type": "percent_or_decimal"
+    },
+    {
+     "name": "OPD_Visits_Per_Capita",
+     "index": 9,
+     "type": "value"
+    },
+    {
+     "name": "OOP_Payment_Pct",
+     "index": 10,
+     "type": "percent_or_decimal"
+    },
+    {
+     "name": "Staff_Turnover_Pct",
+     "index": 11,
+     "type": "percent_or_decimal"
+    },
+    {
+     "name": "Budget_Received_vs_Planned_Pct",
+     "index": 12,
+     "type": "percent_or_decimal"
+    },
+    {
+     "name": "Mortality_Events_Reviewed_N",
+     "index": 13,
+     "type": "value"
+    },
+    {
+     "name": "Data_Collector",
+     "index": 14,
+     "type": "value"
+    },
+    {
+     "name": "Verification_Status",
+     "index": 15,
+     "type": "value"
+    },
+    {
+     "name": "Notes",
+     "index": 16,
+     "type": "text"
+    }
+   ],
+   "grain": "facility × year"
+  },
+  "28_Quality_Improvement": {
+   "sheet": "28_Quality_Improvement",
+   "headerRow": 6,
+   "columns": [
+    {
+     "name": "Project_ID",
+     "index": 0,
+     "type": "id"
+    },
+    {
+     "name": "Facility_ID",
+     "index": 1,
+     "type": "facility_code"
+    },
+    {
+     "name": "Problem_Statement",
+     "index": 2,
+     "type": "value"
+    },
+    {
+     "name": "Change_Idea",
+     "index": 3,
+     "type": "text"
+    },
+    {
+     "name": "Prediction",
+     "index": 4,
+     "type": "text"
+    },
+    {
+     "name": "Measurement_Plan",
+     "index": 5,
+     "type": "text"
+    },
+    {
+     "name": "Linked_Indicator_ID",
+     "index": 6,
+     "type": "value"
+    },
+    {
+     "name": "Baseline_Value",
+     "index": 7,
+     "type": "value"
+    },
+    {
+     "name": "Target_Value",
+     "index": 8,
+     "type": "value"
+    },
+    {
+     "name": "Test_Start",
+     "index": 9,
+     "type": "value"
+    },
+    {
+     "name": "Test_End",
+     "index": 10,
+     "type": "value"
+    },
+    {
+     "name": "Result",
+     "index": 11,
+     "type": "text"
+    },
+    {
+     "name": "Decision",
+     "index": 12,
+     "type": "value"
+    },
+    {
+     "name": "Status",
+     "index": 13,
+     "type": "value"
+    },
+    {
+     "name": "Notes",
+     "index": 14,
+     "type": "text"
+    }
+   ],
+   "grain": "PDSA project"
+  },
+  "29_Action_Plan": {
+   "sheet": "29_Action_Plan",
+   "headerRow": 6,
+   "columns": [
+    {
+     "name": "Action_ID",
+     "index": 0,
+     "type": "id"
+    },
+    {
+     "name": "Facility_ID",
+     "index": 1,
+     "type": "facility_code"
+    },
+    {
+     "name": "Region",
+     "index": 2,
+     "type": "value"
+    },
+    {
+     "name": "District",
+     "index": 3,
+     "type": "value"
+    },
+    {
+     "name": "Problem",
+     "index": 4,
+     "type": "text"
+    },
+    {
+     "name": "Indicator_ID",
+     "index": 5,
+     "type": "value"
+    },
+    {
+     "name": "Baseline",
+     "index": 6,
+     "type": "value"
+    },
+    {
+     "name": "Target",
+     "index": 7,
+     "type": "value"
+    },
+    {
+     "name": "Root_Cause",
+     "index": 8,
+     "type": "text"
+    },
+    {
+     "name": "Intervention",
+     "index": 9,
+     "type": "text"
+    },
+    {
+     "name": "Responsible_Person",
+     "index": 10,
+     "type": "value"
+    },
+    {
+     "name": "Responsible_Level",
+     "index": 11,
+     "type": "value"
+    },
+    {
+     "name": "Required_Resources",
+     "index": 12,
+     "type": "value"
+    },
+    {
+     "name": "Budget",
+     "index": 13,
+     "type": "value"
+    },
+    {
+     "name": "Start_Date",
+     "index": 14,
+     "type": "date"
+    },
+    {
+     "name": "Due_Date",
+     "index": 15,
+     "type": "date"
+    },
+    {
+     "name": "Status",
+     "index": 16,
+     "type": "value"
+    },
+    {
+     "name": "Completion_Percentage",
+     "index": 17,
+     "type": "percent_or_decimal"
+    },
+    {
+     "name": "Verification_Method",
+     "index": 18,
+     "type": "value"
+    },
+    {
+     "name": "Verification_Date",
+     "index": 19,
+     "type": "date"
+    },
+    {
+     "name": "Evidence",
+     "index": 20,
+     "type": "text"
+    },
+    {
+     "name": "Supervisor_Comments",
+     "index": 21,
+     "type": "text"
+    },
+    {
+     "name": "Escalation_Required",
+     "index": 22,
+     "type": "value"
+    },
+    {
+     "name": "Days_Overdue",
+     "index": 23,
+     "type": "computed"
+    },
+    {
+     "name": "Flag_Overdue",
+     "index": 24,
+     "type": "computed"
+    },
+    {
+     "name": "Flag_No_Owner",
+     "index": 25,
+     "type": "computed"
+    },
+    {
+     "name": "Flag_No_Target",
+     "index": 26,
+     "type": "computed"
+    },
+    {
+     "name": "Flag_No_Budget",
+     "index": 27,
+     "type": "computed"
+    },
+    {
+     "name": "Flag_Repeat_Problem",
+     "index": 28,
+     "type": "computed"
+    },
+    {
+     "name": "Open_Flag",
+     "index": 29,
+     "type": "computed"
+    }
+   ],
+   "grain": "corrective action"
+  },
+  "30_Supervision_Visits": {
+   "sheet": "30_Supervision_Visits",
+   "headerRow": 6,
+   "columns": [
+    {
+     "name": "Visit_ID",
+     "index": 0,
+     "type": "id"
+    },
+    {
+     "name": "Facility_ID",
+     "index": 1,
+     "type": "facility_code"
+    },
+    {
+     "name": "Visit_Date",
+     "index": 2,
+     "type": "date"
+    },
+    {
+     "name": "Visit_Type",
+     "index": 3,
+     "type": "value"
+    },
+    {
+     "name": "Team_Lead",
+     "index": 4,
+     "type": "value"
+    },
+    {
+     "name": "Checklist_Score_Pct",
+     "index": 5,
+     "type": "percent_or_decimal"
+    },
+    {
+     "name": "Key_Findings",
+     "index": 6,
+     "type": "text"
+    },
+    {
+     "name": "Actions_Agreed",
+     "index": 7,
+     "type": "text"
+    },
+    {
+     "name": "Next_Visit_Due",
+     "index": 8,
+     "type": "value"
+    },
+    {
+     "name": "Report_Filed",
+     "index": 9,
+     "type": "value"
+    }
+   ],
+   "grain": "supervision visit"
+  }
+ },
+ "dictionary": [
+  {
+   "Indicator_ID": "RPT-01",
+   "Indicator_Name": "Reporting completeness",
+   "Tier": "Routine monthly",
+   "Domain": "Information systems",
+   "Definition": "Share of expected facility reports received for the period",
+   "Numerator": "Reports submitted",
+   "Denominator": "Reports expected",
+   "Formula": "Reports_Submitted / Reports_Expected × 100",
+   "Unit": "%",
+   "Frequency": "Monthly",
+   "Data_Source": "tblMonthlyServiceData",
+   "Responsible_Level": "District",
+   "Facility_Applicable": "All levels",
+   "Target": "100%",
+   "Minimum_Standard": "≥ 90%",
+   "Alert_Threshold": "< 80%",
+   "Direction_of_Good_Performance": "Higher",
+   "Disaggregation": "Region; district; level",
+   "Interpretation": "Low completeness biases every other indicator; interpret trends first through this lens",
+   "Limitations": "A submitted report is not necessarily an accurate report",
+   "Calculation_Method": "SUMIFS ratio; N/A when denominator = 0",
+   "Last_Reviewed_Date": "2026-08-01"
+  },
+  {
+   "Indicator_ID": "RPT-02",
+   "Indicator_Name": "Reporting timeliness",
+   "Tier": "Routine monthly",
+   "Domain": "Information systems",
+   "Definition": "Share of received reports submitted by the national deadline",
+   "Numerator": "Reports on time",
+   "Denominator": "Reports submitted",
+   "Formula": "Reports_Submitted_On_Time / Reports_Submitted × 100",
+   "Unit": "%",
+   "Frequency": "Monthly",
+   "Data_Source": "tblMonthlyServiceData",
+   "Responsible_Level": "District",
+   "Facility_Applicable": "All levels",
+   "Target": "≥ 95%",
+   "Minimum_Standard": "≥ 80%",
+   "Alert_Threshold": "< 70%",
+   "Direction_of_Good_Performance": "Higher",
+   "Disaggregation": "Region; district",
+   "Interpretation": "Late data cannot inform monthly supervision decisions",
+   "Limitations": "Deadline definition must be standardized nationally",
+   "Calculation_Method": "SUMIFS ratio; N/A when denominator = 0",
+   "Last_Reviewed_Date": "2026-08-01"
+  },
+  {
+   "Indicator_ID": "DQ-01",
+   "Indicator_Name": "Data-quality score",
+   "Tier": "Routine monthly",
+   "Domain": "Information systems",
+   "Definition": "Composite of automated data-quality checks passed for the facility-period",
+   "Numerator": "Checks passed",
+   "Denominator": "Checks run",
+   "Formula": "100 − 10 × error count (floor 0)",
+   "Unit": "Score 0–100",
+   "Frequency": "Monthly",
+   "Data_Source": "38_Data_Quality engine",
+   "Responsible_Level": "District",
+   "Facility_Applicable": "All levels",
+   "Target": "≥ 90",
+   "Minimum_Standard": "≥ 75",
+   "Alert_Threshold": "< 60",
+   "Direction_of_Good_Performance": "Higher",
+   "Disaggregation": "Facility; district",
+   "Interpretation": "A facility can have good services and poor data, or the reverse — read jointly with performance",
+   "Limitations": "Automated checks find inconsistency, not falsification; pair with supervision spot checks",
+   "Calculation_Method": "Rule engine on 38_Data_Quality",
+   "Last_Reviewed_Date": "2026-08-01"
+  },
+  {
+   "Indicator_ID": "MED-01",
+   "Indicator_Name": "Essential-medicine availability",
+   "Tier": "Baseline assessment",
+   "Domain": "Medicines",
+   "Definition": "Share of tracer medicines in stock on the day of assessment",
+   "Numerator": "Tracers available",
+   "Denominator": "Tracers assessed",
+   "Formula": "Available tracers / assessed tracers × 100",
+   "Unit": "%",
+   "Frequency": "Baseline & follow-up",
+   "Data_Source": "tblMedicines",
+   "Responsible_Level": "Facility",
+   "Facility_Applicable": "All levels",
+   "Target": "≥ 90%",
+   "Minimum_Standard": "≥ 80%",
+   "Alert_Threshold": "< 60%",
+   "Direction_of_Good_Performance": "Higher",
+   "Disaggregation": "Region; district; urban/rural; facility level; ownership",
+   "Interpretation": "Availability on the day is a hard test — it reflects the whole supply chain",
+   "Limitations": "One-day snapshot; complement with stock-out days",
+   "Calculation_Method": "Categorical scoring of tracer items",
+   "Last_Reviewed_Date": "2026-08-01"
+  },
+  {
+   "Indicator_ID": "MED-02",
+   "Indicator_Name": "Stock-out rate (key tracers)",
+   "Tier": "Routine monthly",
+   "Domain": "Medicines",
+   "Definition": "Average stock-out days per month across four key tracer medicines",
+   "Numerator": "Stock-out days (4 tracers combined)",
+   "Denominator": "Days in month × 4",
+   "Formula": "Stockout_Days / (days × 4) × 100",
+   "Unit": "%",
+   "Frequency": "Monthly",
+   "Data_Source": "tblMonthlyServiceData",
+   "Responsible_Level": "District",
+   "Facility_Applicable": "All levels",
+   "Target": "0%",
+   "Minimum_Standard": "≤ 5%",
+   "Alert_Threshold": "> 15%",
+   "Direction_of_Good_Performance": "Lower",
+   "Disaggregation": "Region; district; level",
+   "Interpretation": "Persistent stock-outs at many facilities indicate central supply failure, not facility failure",
+   "Limitations": "Depends on stock-card quality",
+   "Calculation_Method": "SUMIFS on Stockout_Days",
+   "Last_Reviewed_Date": "2026-08-01"
+  },
+  {
+   "Indicator_ID": "WF-01",
+   "Indicator_Name": "Vacancy rate",
+   "Tier": "Baseline assessment",
+   "Domain": "Workforce",
+   "Definition": "Share of approved posts unfilled",
+   "Numerator": "Approved − filled posts",
+   "Denominator": "Approved posts",
+   "Formula": "(Approved − Filled) / Approved × 100",
+   "Unit": "%",
+   "Frequency": "Baseline & annual",
+   "Data_Source": "tblWorkforce",
+   "Responsible_Level": "Region",
+   "Facility_Applicable": "All levels",
+   "Target": "≤ 10%",
+   "Minimum_Standard": "≤ 20%",
+   "Alert_Threshold": "> 35%",
+   "Direction_of_Good_Performance": "Lower",
+   "Disaggregation": "Region; district; urban/rural; facility level; ownership",
+   "Interpretation": "High vacancy is usually a district/national HR problem — do not attribute to the facility",
+   "Limitations": "Approved-post lists can be outdated",
+   "Calculation_Method": "Computed from cadre columns; N/A if approved = 0",
+   "Last_Reviewed_Date": "2026-08-01"
+  },
+  {
+   "Indicator_ID": "WF-02",
+   "Indicator_Name": "Staff absenteeism",
+   "Tier": "Routine monthly",
+   "Domain": "Workforce",
+   "Definition": "Share of expected staff-days lost to unexplained absence",
+   "Numerator": "Staff-days absent",
+   "Denominator": "Staff-days expected",
+   "Formula": "Staff_Days_Absent / Staff_Days_Expected × 100",
+   "Unit": "%",
+   "Frequency": "Monthly",
+   "Data_Source": "tblMonthlyServiceData",
+   "Responsible_Level": "District",
+   "Facility_Applicable": "All levels",
+   "Target": "≤ 5%",
+   "Minimum_Standard": "≤ 10%",
+   "Alert_Threshold": "> 20%",
+   "Direction_of_Good_Performance": "Lower",
+   "Disaggregation": "Region; district",
+   "Interpretation": "Distinguish authorized leave from absenteeism during data collection",
+   "Limitations": "Sensitive to record-keeping quality",
+   "Calculation_Method": "SUMIFS ratio; N/A when denominator = 0",
+   "Last_Reviewed_Date": "2026-08-01"
+  },
+  {
+   "Indicator_ID": "WF-03",
+   "Indicator_Name": "Presence rate on assessment day",
+   "Tier": "Baseline assessment",
+   "Domain": "Workforce",
+   "Definition": "Clinical staff physically present of those filled",
+   "Numerator": "Present staff",
+   "Denominator": "Filled posts",
+   "Formula": "Present / Filled × 100",
+   "Unit": "%",
+   "Frequency": "Baseline & supervision",
+   "Data_Source": "tblWorkforce",
+   "Responsible_Level": "District",
+   "Facility_Applicable": "All levels",
+   "Target": "≥ 90%",
+   "Minimum_Standard": "≥ 80%",
+   "Alert_Threshold": "< 60%",
+   "Direction_of_Good_Performance": "Higher",
+   "Disaggregation": "Region; district; urban/rural; facility level; ownership",
+   "Interpretation": "Unannounced measurement is the SDI-style honest test of effective staffing",
+   "Limitations": "Single-day snapshot",
+   "Calculation_Method": "Computed from cadre columns",
+   "Last_Reviewed_Date": "2026-08-01"
+  },
+  {
+   "Indicator_ID": "INF-01",
+   "Indicator_Name": "Basic infrastructure readiness",
+   "Tier": "Baseline assessment",
+   "Domain": "Infrastructure",
+   "Definition": "Facility score on infrastructure items (rooms, privacy, access, safety)",
+   "Numerator": "Points achieved",
+   "Denominator": "Points assessable",
+   "Formula": "Infrastructure score 0–100",
+   "Unit": "Score",
+   "Frequency": "Baseline & follow-up",
+   "Data_Source": "tblInfrastructure",
+   "Responsible_Level": "Facility",
+   "Facility_Applicable": "All levels",
+   "Target": "≥ 80",
+   "Minimum_Standard": "≥ 60",
+   "Alert_Threshold": "< 40",
+   "Direction_of_Good_Performance": "Higher",
+   "Disaggregation": "Region; district; urban/rural; facility level; ownership",
+   "Interpretation": "Structural gaps need capital budget — route to district/national investment plans",
+   "Limitations": "Scores equal-weight items unless weights edited",
+   "Calculation_Method": "Categorical mean, module engine",
+   "Last_Reviewed_Date": "2026-08-01"
+  },
+  {
+   "Indicator_ID": "UTL-01",
+   "Indicator_Name": "Utilities readiness",
+   "Tier": "Baseline assessment",
+   "Domain": "Infrastructure",
+   "Definition": "Score on water, power, sanitation, waste, cold chain, oxygen, connectivity",
+   "Numerator": "Points achieved",
+   "Denominator": "Points assessable",
+   "Formula": "Utilities score 0–100",
+   "Unit": "Score",
+   "Frequency": "Baseline & follow-up",
+   "Data_Source": "tblInfrastructure (subset)",
+   "Responsible_Level": "Facility",
+   "Facility_Applicable": "All levels",
+   "Target": "≥ 80",
+   "Minimum_Standard": "≥ 60",
+   "Alert_Threshold": "< 40",
+   "Direction_of_Good_Performance": "Higher",
+   "Disaggregation": "Region; district; urban/rural; facility level; ownership",
+   "Interpretation": "Water and power failures are also critical-failure gates",
+   "Limitations": "Snapshot; seasonal variation matters",
+   "Calculation_Method": "Categorical mean over utilities subset",
+   "Last_Reviewed_Date": "2026-08-01"
+  },
+  {
+   "Indicator_ID": "EQP-01",
+   "Indicator_Name": "Equipment functionality",
+   "Tier": "Baseline assessment",
+   "Domain": "Equipment",
+   "Definition": "Share of tracer equipment present and functional",
+   "Numerator": "Functional items",
+   "Denominator": "Assessed items",
+   "Formula": "Equipment score 0–100",
+   "Unit": "Score",
+   "Frequency": "Baseline & follow-up",
+   "Data_Source": "tblEquipment",
+   "Responsible_Level": "Facility",
+   "Facility_Applicable": "All levels",
+   "Target": "≥ 90",
+   "Minimum_Standard": "≥ 75",
+   "Alert_Threshold": "< 50",
+   "Direction_of_Good_Performance": "Higher",
+   "Disaggregation": "Region; district; urban/rural; facility level; ownership",
+   "Interpretation": "\"Present but broken\" counts as not functional — functionality is the service the patient receives",
+   "Limitations": "Functionality checked by observation where possible",
+   "Calculation_Method": "Categorical mean of functional/available items",
+   "Last_Reviewed_Date": "2026-08-01"
+  },
+  {
+   "Indicator_ID": "SVC-01",
+   "Indicator_Name": "Service availability index",
+   "Tier": "Baseline assessment",
+   "Domain": "Service availability",
+   "Definition": "Share of level-appropriate PHC services offered",
+   "Numerator": "Services offered",
+   "Denominator": "Services expected for level",
+   "Formula": "Offered / expected × 100",
+   "Unit": "%",
+   "Frequency": "Baseline & annual",
+   "Data_Source": "tblServices + configuration",
+   "Responsible_Level": "Region",
+   "Facility_Applicable": "All levels",
+   "Target": "≥ 90%",
+   "Minimum_Standard": "≥ 75%",
+   "Alert_Threshold": "< 50%",
+   "Direction_of_Good_Performance": "Higher",
+   "Disaggregation": "Region; district; urban/rural; facility level; ownership",
+   "Interpretation": "Availability is the outer boundary of coverage: absent services cannot be used",
+   "Limitations": "Expected-service lists must be nationally confirmed per level",
+   "Calculation_Method": "COUNTIF over offered vs level-expected count",
+   "Last_Reviewed_Date": "2026-08-01"
+  },
+  {
+   "Indicator_ID": "RDY-01",
+   "Indicator_Name": "General service readiness",
+   "Tier": "Baseline assessment",
+   "Domain": "Service readiness",
+   "Definition": "Composite of utilities, medicines, equipment, workforce-training and guideline readiness (SARA-style)",
+   "Numerator": "Mean of component scores",
+   "Denominator": "—",
+   "Formula": "Mean(UTIL, MED, EQP, RDY-module)",
+   "Unit": "Score 0–100",
+   "Frequency": "Baseline & follow-up",
+   "Data_Source": "Module engines",
+   "Responsible_Level": "Facility",
+   "Facility_Applicable": "All levels",
+   "Target": "≥ 80",
+   "Minimum_Standard": "≥ 65",
+   "Alert_Threshold": "< 50",
+   "Direction_of_Good_Performance": "Higher",
+   "Disaggregation": "Region; district; urban/rural; facility level; ownership",
+   "Interpretation": "The single best summary of \"could this facility deliver care today\"",
+   "Limitations": "Composite hides which component fails — always drill down",
+   "Calculation_Method": "Arithmetic mean of module scores",
+   "Last_Reviewed_Date": "2026-08-01"
+  },
+  {
+   "Indicator_ID": "RDY-02",
+   "Indicator_Name": "Maternal-health readiness",
+   "Tier": "Baseline assessment",
+   "Domain": "Service readiness",
+   "Definition": "MNCH module score (ANC practices, newborn care, PNC)",
+   "Numerator": "Points achieved",
+   "Denominator": "Points assessable",
+   "Formula": "MNCH score 0–100",
+   "Unit": "Score",
+   "Frequency": "Baseline & follow-up",
+   "Data_Source": "tblMNCH",
+   "Responsible_Level": "Facility",
+   "Facility_Applicable": "Facilities offering ANC",
+   "Target": "≥ 80",
+   "Minimum_Standard": "≥ 60",
+   "Alert_Threshold": "< 40",
+   "Direction_of_Good_Performance": "Higher",
+   "Disaggregation": "Region; district; urban/rural; facility level; ownership",
+   "Interpretation": "Pair with EPI and medicines scores for a full MNCH picture",
+   "Limitations": "Delivery items apply only to delivery sites",
+   "Calculation_Method": "Categorical mean",
+   "Last_Reviewed_Date": "2026-08-01"
+  },
+  {
+   "Indicator_ID": "RDY-03",
+   "Indicator_Name": "Immunization readiness",
+   "Tier": "Baseline assessment",
+   "Domain": "Service readiness",
+   "Definition": "EPI module score including cold chain",
+   "Numerator": "Points achieved",
+   "Denominator": "Points assessable",
+   "Formula": "EPI score 0–100",
+   "Unit": "Score",
+   "Frequency": "Baseline & follow-up",
+   "Data_Source": "tblEPI",
+   "Responsible_Level": "Facility",
+   "Facility_Applicable": "EPI facilities",
+   "Target": "≥ 90",
+   "Minimum_Standard": "≥ 75",
+   "Alert_Threshold": "< 50",
+   "Direction_of_Good_Performance": "Higher",
+   "Disaggregation": "Region; district; urban/rural; facility level; ownership",
+   "Interpretation": "Cold-chain failure triggers a critical gate regardless of this score",
+   "Limitations": "Temperature logs can be back-filled; verify during supervision",
+   "Calculation_Method": "Categorical mean",
+   "Last_Reviewed_Date": "2026-08-01"
+  },
+  {
+   "Indicator_ID": "RDY-04",
+   "Indicator_Name": "NCD & mental-health readiness",
+   "Tier": "Baseline assessment",
+   "Domain": "Service readiness",
+   "Definition": "NCD/MH module score (protocols, registers, medicines, mhGAP)",
+   "Numerator": "Points achieved",
+   "Denominator": "Points assessable",
+   "Formula": "NCD score 0–100",
+   "Unit": "Score",
+   "Frequency": "Baseline & follow-up",
+   "Data_Source": "tblNCD",
+   "Responsible_Level": "Facility",
+   "Facility_Applicable": "All levels",
+   "Target": "≥ 75",
+   "Minimum_Standard": "≥ 55",
+   "Alert_Threshold": "< 35",
+   "Direction_of_Good_Performance": "Higher",
+   "Disaggregation": "Region; district; urban/rural; facility level; ownership",
+   "Interpretation": "The chronic-care backbone of Libyan PHC; read with HTN/DM control rates",
+   "Limitations": "Protocol presence ≠ protocol use; vignettes measure use",
+   "Calculation_Method": "Categorical mean",
+   "Last_Reviewed_Date": "2026-08-01"
+  },
+  {
+   "Indicator_ID": "QOC-01",
+   "Indicator_Name": "Clinical documentation completeness",
+   "Tier": "Quarterly quality",
+   "Domain": "Quality of care",
+   "Definition": "Sampled records with complete required elements",
+   "Numerator": "Complete records",
+   "Denominator": "Records reviewed",
+   "Formula": "Pct_Complete_Documentation",
+   "Unit": "%",
+   "Frequency": "Quarterly",
+   "Data_Source": "tblQuarterlyQuality",
+   "Responsible_Level": "Facility",
+   "Facility_Applicable": "All levels",
+   "Target": "≥ 90%",
+   "Minimum_Standard": "≥ 75%",
+   "Alert_Threshold": "< 50%",
+   "Direction_of_Good_Performance": "Higher",
+   "Disaggregation": "Facility; district",
+   "Interpretation": "Documentation is the substrate of continuity, audit and referral",
+   "Limitations": "Sample small (10–20 records); interpret with care",
+   "Calculation_Method": "Record-review sample, quarterly entry",
+   "Last_Reviewed_Date": "2026-08-01"
+  },
+  {
+   "Indicator_ID": "QOC-02",
+   "Indicator_Name": "Rational prescribing",
+   "Tier": "Quarterly quality",
+   "Domain": "Quality of care",
+   "Definition": "Prescriptions conforming to standard treatment guidelines in audit sample",
+   "Numerator": "Conforming prescriptions",
+   "Denominator": "Prescriptions audited",
+   "Formula": "Pct_Rational_Prescribing",
+   "Unit": "%",
+   "Frequency": "Quarterly",
+   "Data_Source": "tblQuarterlyQuality",
+   "Responsible_Level": "Facility",
+   "Facility_Applicable": "All levels",
+   "Target": "≥ 85%",
+   "Minimum_Standard": "≥ 70%",
+   "Alert_Threshold": "< 50%",
+   "Direction_of_Good_Performance": "Higher",
+   "Disaggregation": "Facility; district",
+   "Interpretation": "Track antibiotic-for-URI rate separately as a stewardship signal (lower is better)",
+   "Limitations": "Audit standards must be nationally agreed",
+   "Calculation_Method": "Prescription audit sample",
+   "Last_Reviewed_Date": "2026-08-01"
+  },
+  {
+   "Indicator_ID": "IPC-01",
+   "Indicator_Name": "IPC score",
+   "Tier": "Baseline assessment",
+   "Domain": "IPC & safety",
+   "Definition": "IPC module score (hand hygiene, sharps, waste, sterilization)",
+   "Numerator": "Points achieved",
+   "Denominator": "Points assessable",
+   "Formula": "IPC score 0–100",
+   "Unit": "Score",
+   "Frequency": "Baseline + quarterly observation",
+   "Data_Source": "tblIPC",
+   "Responsible_Level": "Facility",
+   "Facility_Applicable": "All levels",
+   "Target": "≥ 85",
+   "Minimum_Standard": "≥ 70",
+   "Alert_Threshold": "< 50",
+   "Direction_of_Good_Performance": "Higher",
+   "Disaggregation": "Region; district; urban/rural; facility level; ownership",
+   "Interpretation": "Also fed by quarterly observed hand-hygiene compliance",
+   "Limitations": "Observation changes behaviour (Hawthorne); repeated measures reduce bias",
+   "Calculation_Method": "Categorical mean",
+   "Last_Reviewed_Date": "2026-08-01"
+  },
+  {
+   "Indicator_ID": "PSF-01",
+   "Indicator_Name": "Patient-safety score",
+   "Tier": "Baseline assessment",
+   "Domain": "IPC & safety",
+   "Definition": "Safety-practice items: patient ID, allergy documentation, adverse-event reporting, consent, safe injection",
+   "Numerator": "Points achieved",
+   "Denominator": "Points assessable",
+   "Formula": "Safety subset score 0–100",
+   "Unit": "Score",
+   "Frequency": "Baseline & follow-up",
+   "Data_Source": "tblIPC subset",
+   "Responsible_Level": "Facility",
+   "Facility_Applicable": "All levels",
+   "Target": "≥ 80",
+   "Minimum_Standard": "≥ 60",
+   "Alert_Threshold": "< 40",
+   "Direction_of_Good_Performance": "Higher",
+   "Disaggregation": "Region; district; urban/rural; facility level; ownership",
+   "Interpretation": "Low adverse-event reporting usually means under-reporting, not safety",
+   "Limitations": "Culture measures need staff interviews (research tier)",
+   "Calculation_Method": "Categorical mean over safety items",
+   "Last_Reviewed_Date": "2026-08-01"
+  },
+  {
+   "Indicator_ID": "PXP-01",
+   "Indicator_Name": "Patient-experience score",
+   "Tier": "Quarterly quality",
+   "Domain": "Patient experience",
+   "Definition": "Composite of exit-interview results (satisfaction, respect, privacy, communication, recommendation)",
+   "Numerator": "Mean of experience percentages",
+   "Denominator": "—",
+   "Formula": "Mean of experience items (OOP excluded)",
+   "Unit": "Score 0–100",
+   "Frequency": "Baseline + quarterly",
+   "Data_Source": "tblPatientExp",
+   "Responsible_Level": "Facility",
+   "Facility_Applicable": "All levels",
+   "Target": "≥ 80",
+   "Minimum_Standard": "≥ 65",
+   "Alert_Threshold": "< 50",
+   "Direction_of_Good_Performance": "Higher",
+   "Disaggregation": "Region; district; urban/rural; facility level; ownership",
+   "Interpretation": "Experience is an outcome in its own right and a leading indicator of utilization",
+   "Limitations": "Courtesy bias inflates results; interview privately, away from staff",
+   "Calculation_Method": "Mean of aggregated percentages",
+   "Last_Reviewed_Date": "2026-08-01"
+  },
+  {
+   "Indicator_ID": "PXP-02",
+   "Indicator_Name": "Out-of-pocket payment rate",
+   "Tier": "Quarterly quality",
+   "Domain": "Patient experience",
+   "Definition": "Exit-interview clients who paid out of pocket for consultation or medicines",
+   "Numerator": "Clients who paid",
+   "Denominator": "Clients interviewed",
+   "Formula": "Pct_PaidOOP",
+   "Unit": "%",
+   "Frequency": "Quarterly",
+   "Data_Source": "tblPatientExp",
+   "Responsible_Level": "National",
+   "Facility_Applicable": "All levels",
+   "Target": "0%",
+   "Minimum_Standard": "≤ 10%",
+   "Alert_Threshold": "> 25%",
+   "Direction_of_Good_Performance": "Lower",
+   "Disaggregation": "Region; district; urban/rural; facility level; ownership",
+   "Interpretation": "A financial-protection (UHC) signal measured at PHC level",
+   "Limitations": "Does not capture spending outside the facility",
+   "Calculation_Method": "Aggregated exit-interview percentage",
+   "Last_Reviewed_Date": "2026-08-01"
+  },
+  {
+   "Indicator_ID": "CXP-01",
+   "Indicator_Name": "Community-engagement score",
+   "Tier": "Baseline assessment",
+   "Domain": "Community",
+   "Definition": "Community module score (representation, accountability meetings, feedback loops)",
+   "Numerator": "Points achieved",
+   "Denominator": "Points assessable",
+   "Formula": "Community score 0–100",
+   "Unit": "Score",
+   "Frequency": "Baseline & annual",
+   "Data_Source": "tblCommunityExp",
+   "Responsible_Level": "Facility",
+   "Facility_Applicable": "All levels",
+   "Target": "≥ 70",
+   "Minimum_Standard": "≥ 50",
+   "Alert_Threshold": "< 30",
+   "Direction_of_Good_Performance": "Higher",
+   "Disaggregation": "Region; district; urban/rural; facility level; ownership",
+   "Interpretation": "Engagement predicts trust and uptake, especially for immunization",
+   "Limitations": "Documentation-based; triangulate with community interviews",
+   "Calculation_Method": "Categorical mean",
+   "Last_Reviewed_Date": "2026-08-01"
+  },
+  {
+   "Indicator_ID": "REF-01",
+   "Indicator_Name": "Referral completion rate",
+   "Tier": "Routine monthly",
+   "Domain": "Referral",
+   "Definition": "Referred patients confirmed to have reached the receiving facility",
+   "Numerator": "Referrals completed",
+   "Denominator": "Referrals made",
+   "Formula": "Referrals_Completed / Referrals_Made × 100",
+   "Unit": "%",
+   "Frequency": "Monthly",
+   "Data_Source": "tblMonthlyServiceData",
+   "Responsible_Level": "District",
+   "Facility_Applicable": "All levels",
+   "Target": "≥ 90%",
+   "Minimum_Standard": "≥ 70%",
+   "Alert_Threshold": "< 50%",
+   "Direction_of_Good_Performance": "Higher",
+   "Disaggregation": "Region; district",
+   "Interpretation": "Low completion = transport, cost or communication barriers — a system problem",
+   "Limitations": "Completion often unknown without counter-referral; treat missing as not completed only if protocol says so",
+   "Calculation_Method": "SUMIFS ratio; N/A when denominator = 0",
+   "Last_Reviewed_Date": "2026-08-01"
+  },
+  {
+   "Indicator_ID": "REF-02",
+   "Indicator_Name": "Referral-system readiness",
+   "Tier": "Baseline assessment",
+   "Domain": "Referral",
+   "Definition": "Referral module score (protocol, forms, communication, transport, registers)",
+   "Numerator": "Points achieved",
+   "Denominator": "Points assessable",
+   "Formula": "Referral score 0–100",
+   "Unit": "Score",
+   "Frequency": "Baseline & follow-up",
+   "Data_Source": "tblReferral",
+   "Responsible_Level": "Facility",
+   "Facility_Applicable": "All levels",
+   "Target": "≥ 85",
+   "Minimum_Standard": "≥ 65",
+   "Alert_Threshold": "< 45",
+   "Direction_of_Good_Performance": "Higher",
+   "Disaggregation": "Region; district; urban/rural; facility level; ownership",
+   "Interpretation": "Communication + transport items also form the emergency-referral critical gate",
+   "Limitations": "Tests the mechanism, not each event",
+   "Calculation_Method": "Categorical mean",
+   "Last_Reviewed_Date": "2026-08-01"
+  },
+  {
+   "Indicator_ID": "UTZ-01",
+   "Indicator_Name": "OPD utilization rate",
+   "Tier": "Routine monthly",
+   "Domain": "Utilization",
+   "Definition": "Outpatient visits per 1,000 catchment population per month",
+   "Numerator": "Total OPD visits × 1000",
+   "Denominator": "Catchment population",
+   "Formula": "Total_Outpatient_Visits / Population × 1000",
+   "Unit": "per 1,000 / month",
+   "Frequency": "Monthly",
+   "Data_Source": "tblMonthlyServiceData",
+   "Responsible_Level": "Region",
+   "Facility_Applicable": "All levels",
+   "Target": "40–80",
+   "Minimum_Standard": "≥ 20",
+   "Alert_Threshold": "< 10 or > 150",
+   "Direction_of_Good_Performance": "In range",
+   "Disaggregation": "Region; district; urban/rural; facility level; ownership",
+   "Interpretation": "Very low = access barriers; very high = catchment error or exceptional demand",
+   "Limitations": "Catchment denominators are estimates; interpret bands, not decimals",
+   "Calculation_Method": "SUMIFS / master population",
+   "Last_Reviewed_Date": "2026-08-01"
+  },
+  {
+   "Indicator_ID": "ANC-01",
+   "Indicator_Name": "ANC first-visit contact rate",
+   "Tier": "Routine monthly",
+   "Domain": "MNCH coverage",
+   "Definition": "New ANC registrations relative to expected pregnancies",
+   "Numerator": "ANC first visits",
+   "Denominator": "Expected pregnancies (WRA × 3.7% / 12)",
+   "Formula": "ANC1 / expected × 100",
+   "Unit": "%",
+   "Frequency": "Monthly",
+   "Data_Source": "tblMonthlyServiceData + master",
+   "Responsible_Level": "District",
+   "Facility_Applicable": "ANC facilities",
+   "Target": "≥ 90%",
+   "Minimum_Standard": "≥ 70%",
+   "Alert_Threshold": "< 50%",
+   "Direction_of_Good_Performance": "Higher",
+   "Disaggregation": "Region; district; urban/rural; facility level; ownership",
+   "Interpretation": "Contact is the entry to the MNCH cascade; completion (ANC4+) is the quality end",
+   "Limitations": "Expected-pregnancy factor must be set nationally (default 3.7%/yr)",
+   "Calculation_Method": "SUMIFS with derived denominator",
+   "Last_Reviewed_Date": "2026-08-01"
+  },
+  {
+   "Indicator_ID": "ANC-02",
+   "Indicator_Name": "ANC completion (4+ visits) coverage",
+   "Tier": "Annual outcome",
+   "Domain": "MNCH coverage",
+   "Definition": "Women completing 4+ ANC visits of expected pregnancies",
+   "Numerator": "ANC4 completions",
+   "Denominator": "Expected pregnancies",
+   "Formula": "ANC4_Coverage_Pct",
+   "Unit": "%",
+   "Frequency": "Annual",
+   "Data_Source": "tblAnnual",
+   "Responsible_Level": "Region",
+   "Facility_Applicable": "ANC facilities",
+   "Target": "≥ 80%",
+   "Minimum_Standard": "≥ 60%",
+   "Alert_Threshold": "< 40%",
+   "Direction_of_Good_Performance": "Higher",
+   "Disaggregation": "Region; district; urban/rural; facility level; ownership",
+   "Interpretation": "A UHC service-coverage tracer",
+   "Limitations": "Annual roll-up hides seasonality",
+   "Calculation_Method": "Annual entry, verified against registers",
+   "Last_Reviewed_Date": "2026-08-01"
+  },
+  {
+   "Indicator_ID": "EPI-01",
+   "Indicator_Name": "Full-immunization coverage (FIC)",
+   "Tier": "Annual outcome",
+   "Domain": "Immunization coverage",
+   "Definition": "Children fully immunized by 12 months of surviving infants",
+   "Numerator": "Fully immunized children",
+   "Denominator": "Surviving infants (U5 pop / 5)",
+   "Formula": "FIC_Coverage_Pct",
+   "Unit": "%",
+   "Frequency": "Annual (monthly proxy: doses trend)",
+   "Data_Source": "tblAnnual",
+   "Responsible_Level": "Region",
+   "Facility_Applicable": "EPI facilities",
+   "Target": "≥ 95%",
+   "Minimum_Standard": "≥ 80%",
+   "Alert_Threshold": "< 60%",
+   "Direction_of_Good_Performance": "Higher",
+   "Disaggregation": "Region; district; urban/rural; facility level; ownership",
+   "Interpretation": "The classic PHC outcome tracer; monthly dose counts give the early-warning trend",
+   "Limitations": "Denominator uncertainty in displaced populations",
+   "Calculation_Method": "Annual entry; monthly monitoring via doses",
+   "Last_Reviewed_Date": "2026-08-01"
+  },
+  {
+   "Indicator_ID": "NCD-01",
+   "Indicator_Name": "Hypertension control rate",
+   "Tier": "Routine monthly",
+   "Domain": "NCD care",
+   "Definition": "Hypertensive patients seen this month with BP controlled",
+   "Numerator": "Controlled hypertensives",
+   "Denominator": "Hypertensives seen",
+   "Formula": "HTN_Controlled / HTN_Seen × 100",
+   "Unit": "%",
+   "Frequency": "Monthly",
+   "Data_Source": "tblMonthlyServiceData",
+   "Responsible_Level": "Facility",
+   "Facility_Applicable": "All levels",
+   "Target": "≥ 70%",
+   "Minimum_Standard": "≥ 50%",
+   "Alert_Threshold": "< 30%",
+   "Direction_of_Good_Performance": "Higher",
+   "Disaggregation": "Region; district; urban/rural; facility level; ownership",
+   "Interpretation": "A cascade outcome: requires diagnosis, medicines, adherence and follow-up together",
+   "Limitations": "Facility-seen patients only — not population control rate",
+   "Calculation_Method": "SUMIFS ratio; N/A when denominator = 0",
+   "Last_Reviewed_Date": "2026-08-01"
+  },
+  {
+   "Indicator_ID": "NCD-02",
+   "Indicator_Name": "Diabetes control rate",
+   "Tier": "Routine monthly",
+   "Domain": "NCD care",
+   "Definition": "Diabetic patients seen this month meeting glycaemic target",
+   "Numerator": "Controlled diabetics",
+   "Denominator": "Diabetics seen",
+   "Formula": "DM_Controlled / DM_Seen × 100",
+   "Unit": "%",
+   "Frequency": "Monthly",
+   "Data_Source": "tblMonthlyServiceData",
+   "Responsible_Level": "Facility",
+   "Facility_Applicable": "All levels",
+   "Target": "≥ 60%",
+   "Minimum_Standard": "≥ 40%",
+   "Alert_Threshold": "< 25%",
+   "Direction_of_Good_Performance": "Higher",
+   "Disaggregation": "Region; district; urban/rural; facility level; ownership",
+   "Interpretation": "Interpret with test-strip availability (MED tracers)",
+   "Limitations": "Definition of control must be standardized (FBG/HbA1c)",
+   "Calculation_Method": "SUMIFS ratio",
+   "Last_Reviewed_Date": "2026-08-01"
+  },
+  {
+   "Indicator_ID": "COM-01",
+   "Indicator_Name": "Complaint resolution rate",
+   "Tier": "Routine monthly",
+   "Domain": "Patient experience",
+   "Definition": "Complaints resolved of complaints received",
+   "Numerator": "Complaints resolved",
+   "Denominator": "Complaints received",
+   "Formula": "Complaints_Resolved / Patient_Complaints × 100",
+   "Unit": "%",
+   "Frequency": "Monthly",
+   "Data_Source": "tblMonthlyServiceData",
+   "Responsible_Level": "Facility",
+   "Facility_Applicable": "All levels",
+   "Target": "≥ 90%",
+   "Minimum_Standard": "≥ 70%",
+   "Alert_Threshold": "< 50%",
+   "Direction_of_Good_Performance": "Higher",
+   "Disaggregation": "Facility; district",
+   "Interpretation": "Zero complaints usually means a silent mechanism, not a perfect facility",
+   "Limitations": "Counts depend on mechanism visibility",
+   "Calculation_Method": "SUMIFS ratio; N/A when denominator = 0",
+   "Last_Reviewed_Date": "2026-08-01"
+  },
+  {
+   "Indicator_ID": "RES-01",
+   "Indicator_Name": "Resilience score",
+   "Tier": "Baseline assessment",
+   "Domain": "Resilience",
+   "Definition": "Emergency-preparedness module score",
+   "Numerator": "Points achieved",
+   "Denominator": "Points assessable",
+   "Formula": "Resilience score 0–100",
+   "Unit": "Score",
+   "Frequency": "Baseline & annual",
+   "Data_Source": "tblResilience",
+   "Responsible_Level": "Region",
+   "Facility_Applicable": "All levels",
+   "Target": "≥ 75",
+   "Minimum_Standard": "≥ 55",
+   "Alert_Threshold": "< 35",
+   "Direction_of_Good_Performance": "Higher",
+   "Disaggregation": "Region; district; urban/rural; facility level; ownership",
+   "Interpretation": "In Libya, resilience is a core function, not an annex — conflict and climate shocks recur",
+   "Limitations": "Plans on paper ≠ capacity; drills item partially corrects",
+   "Calculation_Method": "Categorical mean",
+   "Last_Reviewed_Date": "2026-08-01"
+  },
+  {
+   "Indicator_ID": "EQT-01",
+   "Indicator_Name": "Equity gap (composite)",
+   "Tier": "Annual outcome",
+   "Domain": "Equity",
+   "Definition": "Difference between best and worst region mean overall score",
+   "Numerator": "Max regional mean − min regional mean",
+   "Denominator": "—",
+   "Formula": "MAX(region means) − MIN(region means)",
+   "Unit": "Score points",
+   "Frequency": "Quarterly & annual",
+   "Data_Source": "Calculations engine",
+   "Responsible_Level": "National",
+   "Facility_Applicable": "Aggregate",
+   "Target": "≤ 10",
+   "Minimum_Standard": "≤ 20",
+   "Alert_Threshold": "> 30",
+   "Direction_of_Good_Performance": "Lower",
+   "Disaggregation": "Region; urban/rural; level",
+   "Interpretation": "A large gap with a good national mean still fails the PHC promise",
+   "Limitations": "Regional means hide district-level pockets; drill to district",
+   "Calculation_Method": "MAX/MIN over regional aggregates",
+   "Last_Reviewed_Date": "2026-08-01"
+  },
+  {
+   "Indicator_ID": "EQT-02",
+   "Indicator_Name": "Urban–rural readiness gap",
+   "Tier": "Annual outcome",
+   "Domain": "Equity",
+   "Definition": "Urban mean readiness minus rural mean readiness",
+   "Numerator": "Urban mean − rural mean",
+   "Denominator": "—",
+   "Formula": "Difference of means",
+   "Unit": "Score points",
+   "Frequency": "Quarterly & annual",
+   "Data_Source": "Calculations engine",
+   "Responsible_Level": "National",
+   "Facility_Applicable": "Aggregate",
+   "Target": "≤ 5",
+   "Minimum_Standard": "≤ 15",
+   "Alert_Threshold": "> 25",
+   "Direction_of_Good_Performance": "Lower",
+   "Disaggregation": "Urban/rural",
+   "Interpretation": "Positive gap = rural disadvantage — the usual direction; investigate transport and staffing",
+   "Limitations": "Rural n is small in the demo; interpret CI in production",
+   "Calculation_Method": "AVERAGEIFS difference",
+   "Last_Reviewed_Date": "2026-08-01"
+  },
+  {
+   "Indicator_ID": "OVR-01",
+   "Indicator_Name": "Overall PHC performance score",
+   "Tier": "Baseline assessment",
+   "Domain": "Overall",
+   "Definition": "Weighted mean of 15 domain scores with critical-gate override",
+   "Numerator": "Weighted domain scores",
+   "Denominator": "Sum of weights",
+   "Formula": "Σ(weight × score) / Σ(weights); Red if any gate fails",
+   "Unit": "Score 0–100",
+   "Frequency": "Monthly refresh",
+   "Data_Source": "Calculations engine",
+   "Responsible_Level": "All levels",
+   "Facility_Applicable": "All levels",
+   "Target": "≥ 80",
+   "Minimum_Standard": "≥ 60",
+   "Alert_Threshold": "< 40",
+   "Direction_of_Good_Performance": "Higher",
+   "Disaggregation": "Region; district; urban/rural; facility level; ownership",
+   "Interpretation": "The single management number — but gates and domains carry the action",
+   "Limitations": "Weights are policy choices; sensitivity-test them",
+   "Calculation_Method": "Weighted arithmetic mean; gate override to Red/Critical",
+   "Last_Reviewed_Date": "2026-08-01"
+  },
+  {
+   "Indicator_ID": "RSH-01",
+   "Indicator_Name": "Provider diagnostic accuracy (vignettes)",
+   "Tier": "Optional research",
+   "Domain": "Quality of care",
+   "Definition": "Correct case management in standardized clinical vignettes",
+   "Numerator": "Correct vignette responses",
+   "Denominator": "Vignettes administered",
+   "Formula": "Correct / administered × 100",
+   "Unit": "%",
+   "Frequency": "Survey rounds",
+   "Data_Source": "Vignette instrument (I-11)",
+   "Responsible_Level": "National",
+   "Facility_Applicable": "Sampled facilities",
+   "Target": "≥ 80%",
+   "Minimum_Standard": "≥ 60%",
+   "Alert_Threshold": "< 40%",
+   "Direction_of_Good_Performance": "Higher",
+   "Disaggregation": "Region; cadre",
+   "Interpretation": "The SDI-style know-do gap measure; pair with observed practice",
+   "Limitations": "Knows ≠ does; vignettes measure knowledge",
+   "Calculation_Method": "Survey module, weighted analysis in R",
+   "Last_Reviewed_Date": "2026-08-01"
+  },
+  {
+   "Indicator_ID": "RSH-02",
+   "Indicator_Name": "Catastrophic health expenditure (linked household)",
+   "Tier": "Optional research",
+   "Domain": "Equity / UHC",
+   "Definition": "Households with health spending > 10% of consumption",
+   "Numerator": "Households above threshold",
+   "Denominator": "Households surveyed",
+   "Formula": "Standard UHC SDG 3.8.2 method",
+   "Unit": "%",
+   "Frequency": "Survey rounds",
+   "Data_Source": "Household module (I-08)",
+   "Responsible_Level": "National",
+   "Facility_Applicable": "Sampled catchments",
+   "Target": "Monitor",
+   "Minimum_Standard": "—",
+   "Alert_Threshold": "—",
+   "Direction_of_Good_Performance": "Lower",
+   "Disaggregation": "Region; wealth quintile",
+   "Interpretation": "Financial protection is the second UHC dimension; PHC OOP rates feed it",
+   "Limitations": "Requires household survey; not a facility indicator",
+   "Calculation_Method": "Survey-weighted analysis",
+   "Last_Reviewed_Date": "2026-08-01"
+  },
+  {
+   "Indicator_ID": "RSH-03",
+   "Indicator_Name": "Client-reported outcome follow-up",
+   "Tier": "Optional research",
+   "Domain": "Quality of care",
+   "Definition": "Chronic patients reporting functional improvement at 6 months",
+   "Numerator": "Improved patients",
+   "Denominator": "Patients followed up",
+   "Formula": "Improved / followed × 100",
+   "Unit": "%",
+   "Frequency": "Research rounds",
+   "Data_Source": "Follow-up study",
+   "Responsible_Level": "National",
+   "Facility_Applicable": "Sampled facilities",
+   "Target": "Monitor",
+   "Minimum_Standard": "—",
+   "Alert_Threshold": "—",
+   "Direction_of_Good_Performance": "Higher",
+   "Disaggregation": "Condition; region",
+   "Interpretation": "Closes the loop from readiness to actual outcomes",
+   "Limitations": "Attrition bias; needs ethics approval",
+   "Calculation_Method": "Cohort follow-up",
+   "Last_Reviewed_Date": "2026-08-01"
+  }
+ ],
+ "weights": [
+  {
+   "domain": "Infrastructure",
+   "weight": 8,
+   "target": 80,
+   "minimum": 60,
+   "sourceRow": 7
+  },
+  {
+   "domain": "Utilities",
+   "weight": 7,
+   "target": 80,
+   "minimum": 60,
+   "sourceRow": 8
+  },
+  {
+   "domain": "Workforce",
+   "weight": 10,
+   "target": 80,
+   "minimum": 60,
+   "sourceRow": 9
+  },
+  {
+   "domain": "Medicines",
+   "weight": 10,
+   "target": 80,
+   "minimum": 60,
+   "sourceRow": 10
+  },
+  {
+   "domain": "Equipment",
+   "weight": 7,
+   "target": 80,
+   "minimum": 60,
+   "sourceRow": 11
+  },
+  {
+   "domain": "Service Availability",
+   "weight": 8,
+   "target": 80,
+   "minimum": 60,
+   "sourceRow": 12
+  },
+  {
+   "domain": "Service Readiness",
+   "weight": 8,
+   "target": 80,
+   "minimum": 60,
+   "sourceRow": 13
+  },
+  {
+   "domain": "Quality of Care",
+   "weight": 8,
+   "target": 80,
+   "minimum": 60,
+   "sourceRow": 14
+  },
+  {
+   "domain": "Infection Prevention",
+   "weight": 8,
+   "target": 80,
+   "minimum": 60,
+   "sourceRow": 15
+  },
+  {
+   "domain": "Patient Safety",
+   "weight": 5,
+   "target": 80,
+   "minimum": 60,
+   "sourceRow": 16
+  },
+  {
+   "domain": "Patient Experience",
+   "weight": 7,
+   "target": 80,
+   "minimum": 60,
+   "sourceRow": 17
+  },
+  {
+   "domain": "Referral",
+   "weight": 5,
+   "target": 80,
+   "minimum": 60,
+   "sourceRow": 18
+  },
+  {
+   "domain": "Information Systems",
+   "weight": 5,
+   "target": 80,
+   "minimum": 60,
+   "sourceRow": 19
+  },
+  {
+   "domain": "Management",
+   "weight": 5,
+   "target": 80,
+   "minimum": 60,
+   "sourceRow": 20
+  },
+  {
+   "domain": "Resilience",
+   "weight": 4,
+   "target": 80,
+   "minimum": 60,
+   "sourceRow": 21
+  }
+ ],
+ "pii": [
+  {
+   "sheet": "04_Facility_Master_List",
+   "column": "Facility_ID",
+   "pii": "No",
+   "sourceRow": 7
+  },
+  {
+   "sheet": "04_Facility_Master_List",
+   "column": "Facility_Name",
+   "pii": "No",
+   "sourceRow": 8
+  },
+  {
+   "sheet": "04_Facility_Master_List",
+   "column": "Facility_Level",
+   "pii": "No",
+   "sourceRow": 9
+  },
+  {
+   "sheet": "04_Facility_Master_List",
+   "column": "Ownership",
+   "pii": "No",
+   "sourceRow": 10
+  },
+  {
+   "sheet": "04_Facility_Master_List",
+   "column": "Region",
+   "pii": "No",
+   "sourceRow": 11
+  },
+  {
+   "sheet": "04_Facility_Master_List",
+   "column": "District",
+   "pii": "No",
+   "sourceRow": 12
+  },
+  {
+   "sheet": "04_Facility_Master_List",
+   "column": "Municipality",
+   "pii": "No",
+   "sourceRow": 13
+  },
+  {
+   "sheet": "04_Facility_Master_List",
+   "column": "Urban_Rural",
+   "pii": "No",
+   "sourceRow": 14
+  },
+  {
+   "sheet": "04_Facility_Master_List",
+   "column": "Latitude",
+   "pii": "No",
+   "sourceRow": 15
+  },
+  {
+   "sheet": "04_Facility_Master_List",
+   "column": "Longitude",
+   "pii": "No",
+   "sourceRow": 16
+  },
+  {
+   "sheet": "04_Facility_Master_List",
+   "column": "Catchment_Population",
+   "pii": "No",
+   "sourceRow": 17
+  },
+  {
+   "sheet": "04_Facility_Master_List",
+   "column": "Population_Under_5",
+   "pii": "No",
+   "sourceRow": 18
+  },
+  {
+   "sheet": "04_Facility_Master_List",
+   "column": "Women_of_Reproductive_Age",
+   "pii": "No",
+   "sourceRow": 19
+  },
+  {
+   "sheet": "04_Facility_Master_List",
+   "column": "Opening_Days",
+   "pii": "No",
+   "sourceRow": 20
+  },
+  {
+   "sheet": "04_Facility_Master_List",
+   "column": "Opening_Hours",
+   "pii": "No",
+   "sourceRow": 21
+  },
+  {
+   "sheet": "04_Facility_Master_List",
+   "column": "Facility_Manager",
+   "pii": "No",
+   "sourceRow": 22
+  },
+  {
+   "sheet": "04_Facility_Master_List",
+   "column": "Contact_Email_or_Official_Code",
+   "pii": "No",
+   "sourceRow": 23
+  },
+  {
+   "sheet": "04_Facility_Master_List",
+   "column": "Referral_Hospital",
+   "pii": "No",
+   "sourceRow": 24
+  },
+  {
+   "sheet": "04_Facility_Master_List",
+   "column": "Facility_Status",
+   "pii": "No",
+   "sourceRow": 25
+  },
+  {
+   "sheet": "04_Facility_Master_List",
+   "column": "Accessibility_Category",
+   "pii": "No",
+   "sourceRow": 26
+  },
+  {
+   "sheet": "04_Facility_Master_List",
+   "column": "Conflict_or_Emergency_Category",
+   "pii": "No",
+   "sourceRow": 27
+  },
+  {
+   "sheet": "04_Facility_Master_List",
+   "column": "Date_Opened",
+   "pii": "No",
+   "sourceRow": 28
+  },
+  {
+   "sheet": "04_Facility_Master_List",
+   "column": "Last_Verified_Date",
+   "pii": "No",
+   "sourceRow": 29
+  },
+  {
+   "sheet": "04_Facility_Master_List",
+   "column": "Data_Entry_Status",
+   "pii": "No",
+   "sourceRow": 30
+  },
+  {
+   "sheet": "07_Facility_Profile",
+   "column": "Record_ID",
+   "pii": "No",
+   "sourceRow": 31
+  },
+  {
+   "sheet": "07_Facility_Profile",
+   "column": "Facility_ID",
+   "pii": "No",
+   "sourceRow": 32
+  },
+  {
+   "sheet": "07_Facility_Profile",
+   "column": "Assessment_Date",
+   "pii": "No",
+   "sourceRow": 33
+  },
+  {
+   "sheet": "07_Facility_Profile",
+   "column": "Assessment_Type",
+   "pii": "No",
+   "sourceRow": 34
+  },
+  {
+   "sheet": "07_Facility_Profile",
+   "column": "OperationalPlan",
+   "pii": "No",
+   "sourceRow": 35
+  },
+  {
+   "sheet": "07_Facility_Profile",
+   "column": "BudgetKnown",
+   "pii": "No",
+   "sourceRow": 36
+  },
+  {
+   "sheet": "07_Facility_Profile",
+   "column": "MgmtCommittee",
+   "pii": "No",
+   "sourceRow": 37
+  },
+  {
+   "sheet": "07_Facility_Profile",
+   "column": "StaffMeetings",
+   "pii": "No",
+   "sourceRow": 38
+  },
+  {
+   "sheet": "07_Facility_Profile",
+   "column": "QI_Committee",
+   "pii": "No",
+   "sourceRow": 39
+  },
+  {
+   "sheet": "07_Facility_Profile",
+   "column": "IPC_Committee",
+   "pii": "No",
+   "sourceRow": 40
+  },
+  {
+   "sheet": "07_Facility_Profile",
+   "column": "ClinicalAudit",
+   "pii": "No",
+   "sourceRow": 41
+  },
+  {
+   "sheet": "07_Facility_Profile",
+   "column": "MM_Review",
+   "pii": "No",
+   "sourceRow": 42
+  },
+  {
+   "sheet": "07_Facility_Profile",
+   "column": "ComplaintMech",
+   "pii": "No",
+   "sourceRow": 43
+  },
+  {
+   "sheet": "07_Facility_Profile",
+   "column": "CommunityRep",
+   "pii": "No",
+   "sourceRow": 44
+  },
+  {
+   "sheet": "07_Facility_Profile",
+   "column": "SupervisionVisit",
+   "pii": "No",
+   "sourceRow": 45
+  },
+  {
+   "sheet": "07_Facility_Profile",
+   "column": "EmergencyPlanGov",
+   "pii": "No",
+   "sourceRow": 46
+  },
+  {
+   "sheet": "07_Facility_Profile",
+   "column": "CorrectiveFollowup",
+   "pii": "No",
+   "sourceRow": 47
+  },
+  {
+   "sheet": "07_Facility_Profile",
+   "column": "Data_Collector",
+   "pii": "No",
+   "sourceRow": 48
+  },
+  {
+   "sheet": "07_Facility_Profile",
+   "column": "Data_Source",
+   "pii": "No",
+   "sourceRow": 49
+  },
+  {
+   "sheet": "07_Facility_Profile",
+   "column": "Verification_Status",
+   "pii": "No",
+   "sourceRow": 50
+  },
+  {
+   "sheet": "07_Facility_Profile",
+   "column": "Notes",
+   "pii": "No",
+   "sourceRow": 51
+  },
+  {
+   "sheet": "07_Facility_Profile",
+   "column": "Last_Updated",
+   "pii": "No",
+   "sourceRow": 52
+  },
+  {
+   "sheet": "08_Workforce",
+   "column": "Record_ID",
+   "pii": "No",
+   "sourceRow": 53
+  },
+  {
+   "sheet": "08_Workforce",
+   "column": "Facility_ID",
+   "pii": "No",
+   "sourceRow": 54
+  },
+  {
+   "sheet": "08_Workforce",
+   "column": "Assessment_Date",
+   "pii": "No",
+   "sourceRow": 55
+  },
+  {
+   "sheet": "08_Workforce",
+   "column": "Assessment_Type",
+   "pii": "No",
+   "sourceRow": 56
+  },
+  {
+   "sheet": "08_Workforce",
+   "column": "Approved_Physicians",
+   "pii": "No",
+   "sourceRow": 57
+  },
+  {
+   "sheet": "08_Workforce",
+   "column": "Filled_Physicians",
+   "pii": "No",
+   "sourceRow": 58
+  },
+  {
+   "sheet": "08_Workforce",
+   "column": "Present_Physicians",
+   "pii": "No",
+   "sourceRow": 59
+  },
+  {
+   "sheet": "08_Workforce",
+   "column": "Approved_Nurses",
+   "pii": "No",
+   "sourceRow": 60
+  },
+  {
+   "sheet": "08_Workforce",
+   "column": "Filled_Nurses",
+   "pii": "No",
+   "sourceRow": 61
+  },
+  {
+   "sheet": "08_Workforce",
+   "column": "Present_Nurses",
+   "pii": "No",
+   "sourceRow": 62
+  },
+  {
+   "sheet": "08_Workforce",
+   "column": "Approved_Midwives",
+   "pii": "No",
+   "sourceRow": 63
+  },
+  {
+   "sheet": "08_Workforce",
+   "column": "Filled_Midwives",
+   "pii": "No",
+   "sourceRow": 64
+  },
+  {
+   "sheet": "08_Workforce",
+   "column": "Present_Midwives",
+   "pii": "No",
+   "sourceRow": 65
+  },
+  {
+   "sheet": "08_Workforce",
+   "column": "Approved_Other",
+   "pii": "No",
+   "sourceRow": 66
+  },
+  {
+   "sheet": "08_Workforce",
+   "column": "Filled_Other",
+   "pii": "No",
+   "sourceRow": 67
+  },
+  {
+   "sheet": "08_Workforce",
+   "column": "Present_Other",
+   "pii": "No",
+   "sourceRow": 68
+  },
+  {
+   "sheet": "08_Workforce",
+   "column": "Pct_Registered",
+   "pii": "No",
+   "sourceRow": 69
+  },
+  {
+   "sheet": "08_Workforce",
+   "column": "Trained_IMCI",
+   "pii": "No",
+   "sourceRow": 70
+  },
+  {
+   "sheet": "08_Workforce",
+   "column": "Trained_EPI",
+   "pii": "No",
+   "sourceRow": 71
+  },
+  {
+   "sheet": "08_Workforce",
+   "column": "Trained_NCD_PEN",
+   "pii": "No",
+   "sourceRow": 72
+  },
+  {
+   "sheet": "08_Workforce",
+   "column": "Trained_mhGAP",
+   "pii": "No",
+   "sourceRow": 73
+  },
+  {
+   "sheet": "08_Workforce",
+   "column": "Trained_IPC",
+   "pii": "No",
+   "sourceRow": 74
+  },
+  {
+   "sheet": "08_Workforce",
+   "column": "Turnover_Pct_Yr",
+   "pii": "No",
+   "sourceRow": 75
+  },
+  {
+   "sheet": "08_Workforce",
+   "column": "Workload_ConsultsPerClinicianDay",
+   "pii": "No",
+   "sourceRow": 76
+  },
+  {
+   "sheet": "08_Workforce",
+   "column": "StaffSafety",
+   "pii": "No",
+   "sourceRow": 77
+  },
+  {
+   "sheet": "08_Workforce",
+   "column": "GenderLangOk",
+   "pii": "No",
+   "sourceRow": 78
+  },
+  {
+   "sheet": "08_Workforce",
+   "column": "HoursCovered",
+   "pii": "No",
+   "sourceRow": 79
+  },
+  {
+   "sheet": "08_Workforce",
+   "column": "OnCall",
+   "pii": "No",
+   "sourceRow": 80
+  },
+  {
+   "sheet": "08_Workforce",
+   "column": "Data_Collector",
+   "pii": "No",
+   "sourceRow": 81
+  },
+  {
+   "sheet": "08_Workforce",
+   "column": "Data_Source",
+   "pii": "No",
+   "sourceRow": 82
+  },
+  {
+   "sheet": "08_Workforce",
+   "column": "Verification_Status",
+   "pii": "No",
+   "sourceRow": 83
+  },
+  {
+   "sheet": "08_Workforce",
+   "column": "Notes",
+   "pii": "No",
+   "sourceRow": 84
+  },
+  {
+   "sheet": "08_Workforce",
+   "column": "Last_Updated",
+   "pii": "No",
+   "sourceRow": 85
+  },
+  {
+   "sheet": "09_Infrastructure_Utilities",
+   "column": "Record_ID",
+   "pii": "No",
+   "sourceRow": 86
+  },
+  {
+   "sheet": "09_Infrastructure_Utilities",
+   "column": "Facility_ID",
+   "pii": "No",
+   "sourceRow": 87
+  },
+  {
+   "sheet": "09_Infrastructure_Utilities",
+   "column": "Assessment_Date",
+   "pii": "No",
+   "sourceRow": 88
+  },
+  {
+   "sheet": "09_Infrastructure_Utilities",
+   "column": "Assessment_Type",
+   "pii": "No",
+   "sourceRow": 89
+  },
+  {
+   "sheet": "09_Infrastructure_Utilities",
+   "column": "WaterImproved",
+   "pii": "No",
+   "sourceRow": 90
+  },
+  {
+   "sheet": "09_Infrastructure_Utilities",
+   "column": "WaterToday",
+   "pii": "No",
+   "sourceRow": 91
+  },
+  {
+   "sheet": "09_Infrastructure_Utilities",
+   "column": "ElectricityGrid",
+   "pii": "No",
+   "sourceRow": 92
+  },
+  {
+   "sheet": "09_Infrastructure_Utilities",
+   "column": "BackupPower",
+   "pii": "No",
+   "sourceRow": 93
+  },
+  {
+   "sheet": "09_Infrastructure_Utilities",
+   "column": "Internet",
+   "pii": "No",
+   "sourceRow": 94
+  },
+  {
+   "sheet": "09_Infrastructure_Utilities",
+   "column": "CommsFunctional",
+   "pii": "No",
+   "sourceRow": 95
+  },
+  {
+   "sheet": "09_Infrastructure_Utilities",
+   "column": "SanitationUsable",
+   "pii": "No",
+   "sourceRow": 96
+  },
+  {
+   "sheet": "09_Infrastructure_Utilities",
+   "column": "WasteSafe",
+   "pii": "No",
+   "sourceRow": 97
+  },
+  {
+   "sheet": "09_Infrastructure_Utilities",
+   "column": "ConsultRooms",
+   "pii": "No",
+   "sourceRow": 98
+  },
+  {
+   "sheet": "09_Infrastructure_Utilities",
+   "column": "Privacy",
+   "pii": "No",
+   "sourceRow": 99
+  },
+  {
+   "sheet": "09_Infrastructure_Utilities",
+   "column": "DisabilityAccess",
+   "pii": "No",
+   "sourceRow": 100
+  },
+  {
+   "sheet": "09_Infrastructure_Utilities",
+   "column": "WaitingArea",
+   "pii": "No",
+   "sourceRow": 101
+  },
+  {
+   "sheet": "09_Infrastructure_Utilities",
+   "column": "ColdChainEquip",
+   "pii": "No",
+   "sourceRow": 102
+  },
+  {
+   "sheet": "09_Infrastructure_Utilities",
+   "column": "OxygenAvailable",
+   "pii": "No",
+   "sourceRow": 103
+  },
+  {
+   "sheet": "09_Infrastructure_Utilities",
+   "column": "FireSafety",
+   "pii": "No",
+   "sourceRow": 104
+  },
+  {
+   "sheet": "09_Infrastructure_Utilities",
+   "column": "Security",
+   "pii": "No",
+   "sourceRow": 105
+  },
+  {
+   "sheet": "09_Infrastructure_Utilities",
+   "column": "StaffAccommodation",
+   "pii": "No",
+   "sourceRow": 106
+  },
+  {
+   "sheet": "09_Infrastructure_Utilities",
+   "column": "TransportAccess",
+   "pii": "No",
+   "sourceRow": 107
+  },
+  {
+   "sheet": "09_Infrastructure_Utilities",
+   "column": "Data_Collector",
+   "pii": "No",
+   "sourceRow": 108
+  },
+  {
+   "sheet": "09_Infrastructure_Utilities",
+   "column": "Data_Source",
+   "pii": "No",
+   "sourceRow": 109
+  },
+  {
+   "sheet": "09_Infrastructure_Utilities",
+   "column": "Verification_Status",
+   "pii": "No",
+   "sourceRow": 110
+  },
+  {
+   "sheet": "09_Infrastructure_Utilities",
+   "column": "Notes",
+   "pii": "No",
+   "sourceRow": 111
+  },
+  {
+   "sheet": "09_Infrastructure_Utilities",
+   "column": "Last_Updated",
+   "pii": "No",
+   "sourceRow": 112
+  },
+  {
+   "sheet": "10_Medicines_Commodities",
+   "column": "Record_ID",
+   "pii": "No",
+   "sourceRow": 113
+  },
+  {
+   "sheet": "10_Medicines_Commodities",
+   "column": "Facility_ID",
+   "pii": "No",
+   "sourceRow": 114
+  },
+  {
+   "sheet": "10_Medicines_Commodities",
+   "column": "Assessment_Date",
+   "pii": "No",
+   "sourceRow": 115
+  },
+  {
+   "sheet": "10_Medicines_Commodities",
+   "column": "Assessment_Type",
+   "pii": "No",
+   "sourceRow": 116
+  },
+  {
+   "sheet": "10_Medicines_Commodities",
+   "column": "Amoxicillin",
+   "pii": "No",
+   "sourceRow": 117
+  },
+  {
+   "sheet": "10_Medicines_Commodities",
+   "column": "ORS_Zinc",
+   "pii": "No",
+   "sourceRow": 118
+  },
+  {
+   "sheet": "10_Medicines_Commodities",
+   "column": "Paracetamol",
+   "pii": "No",
+   "sourceRow": 119
+  },
+  {
+   "sheet": "10_Medicines_Commodities",
+   "column": "Metformin",
+   "pii": "No",
+   "sourceRow": 120
+  },
+  {
+   "sheet": "10_Medicines_Commodities",
+   "column": "Amlodipine",
+   "pii": "No",
+   "sourceRow": 121
+  },
+  {
+   "sheet": "10_Medicines_Commodities",
+   "column": "Statin",
+   "pii": "No",
+   "sourceRow": 122
+  },
+  {
+   "sheet": "10_Medicines_Commodities",
+   "column": "Salbutamol",
+   "pii": "No",
+   "sourceRow": 123
+  },
+  {
+   "sheet": "10_Medicines_Commodities",
+   "column": "Insulin",
+   "pii": "No",
+   "sourceRow": 124
+  },
+  {
+   "sheet": "10_Medicines_Commodities",
+   "column": "Oxytocin",
+   "pii": "No",
+   "sourceRow": 125
+  },
+  {
+   "sheet": "10_Medicines_Commodities",
+   "column": "MgSO4",
+   "pii": "No",
+   "sourceRow": 126
+  },
+  {
+   "sheet": "10_Medicines_Commodities",
+   "column": "Adrenaline",
+   "pii": "No",
+   "sourceRow": 127
+  },
+  {
+   "sheet": "10_Medicines_Commodities",
+   "column": "Diazepam",
+   "pii": "No",
+   "sourceRow": 128
+  },
+  {
+   "sheet": "10_Medicines_Commodities",
+   "column": "SSRI",
+   "pii": "No",
+   "sourceRow": 129
+  },
+  {
+   "sheet": "10_Medicines_Commodities",
+   "column": "Contraceptives",
+   "pii": "No",
+   "sourceRow": 130
+  },
+  {
+   "sheet": "10_Medicines_Commodities",
+   "column": "Vaccines_Td",
+   "pii": "No",
+   "sourceRow": 131
+  },
+  {
+   "sheet": "10_Medicines_Commodities",
+   "column": "TestStrips",
+   "pii": "No",
+   "sourceRow": 132
+  },
+  {
+   "sheet": "10_Medicines_Commodities",
+   "column": "PPE_Set",
+   "pii": "No",
+   "sourceRow": 133
+  },
+  {
+   "sheet": "10_Medicines_Commodities",
+   "column": "StockCards",
+   "pii": "No",
+   "sourceRow": 134
+  },
+  {
+   "sheet": "10_Medicines_Commodities",
+   "column": "NoExpired",
+   "pii": "No",
+   "sourceRow": 135
+  },
+  {
+   "sheet": "10_Medicines_Commodities",
+   "column": "StorageOk",
+   "pii": "No",
+   "sourceRow": 136
+  },
+  {
+   "sheet": "10_Medicines_Commodities",
+   "column": "FEFO",
+   "pii": "No",
+   "sourceRow": 137
+  },
+  {
+   "sheet": "10_Medicines_Commodities",
+   "column": "Forecasting",
+   "pii": "No",
+   "sourceRow": 138
+  },
+  {
+   "sheet": "10_Medicines_Commodities",
+   "column": "StockoutDays_Key4",
+   "pii": "No",
+   "sourceRow": 139
+  },
+  {
+   "sheet": "10_Medicines_Commodities",
+   "column": "Data_Collector",
+   "pii": "No",
+   "sourceRow": 140
+  },
+  {
+   "sheet": "10_Medicines_Commodities",
+   "column": "Data_Source",
+   "pii": "No",
+   "sourceRow": 141
+  },
+  {
+   "sheet": "10_Medicines_Commodities",
+   "column": "Verification_Status",
+   "pii": "No",
+   "sourceRow": 142
+  },
+  {
+   "sheet": "10_Medicines_Commodities",
+   "column": "Notes",
+   "pii": "No",
+   "sourceRow": 143
+  },
+  {
+   "sheet": "10_Medicines_Commodities",
+   "column": "Last_Updated",
+   "pii": "No",
+   "sourceRow": 144
+  },
+  {
+   "sheet": "11_Equipment_Diagnostics",
+   "column": "Record_ID",
+   "pii": "No",
+   "sourceRow": 145
+  },
+  {
+   "sheet": "11_Equipment_Diagnostics",
+   "column": "Facility_ID",
+   "pii": "No",
+   "sourceRow": 146
+  },
+  {
+   "sheet": "11_Equipment_Diagnostics",
+   "column": "Assessment_Date",
+   "pii": "No",
+   "sourceRow": 147
+  },
+  {
+   "sheet": "11_Equipment_Diagnostics",
+   "column": "Assessment_Type",
+   "pii": "No",
+   "sourceRow": 148
+  },
+  {
+   "sheet": "11_Equipment_Diagnostics",
+   "column": "BP_Apparatus",
+   "pii": "No",
+   "sourceRow": 149
+  },
+  {
+   "sheet": "11_Equipment_Diagnostics",
+   "column": "Glucometer",
+   "pii": "No",
+   "sourceRow": 150
+  },
+  {
+   "sheet": "11_Equipment_Diagnostics",
+   "column": "Thermometer",
+   "pii": "No",
+   "sourceRow": 151
+  },
+  {
+   "sheet": "11_Equipment_Diagnostics",
+   "column": "PulseOximeter",
+   "pii": "No",
+   "sourceRow": 152
+  },
+  {
+   "sheet": "11_Equipment_Diagnostics",
+   "column": "AdultScale",
+   "pii": "No",
+   "sourceRow": 153
+  },
+  {
+   "sheet": "11_Equipment_Diagnostics",
+   "column": "InfantScale",
+   "pii": "No",
+   "sourceRow": 154
+  },
+  {
+   "sheet": "11_Equipment_Diagnostics",
+   "column": "HeightBoard",
+   "pii": "No",
+   "sourceRow": 155
+  },
+  {
+   "sheet": "11_Equipment_Diagnostics",
+   "column": "ExamLight",
+   "pii": "No",
+   "sourceRow": 156
+  },
+  {
+   "sheet": "11_Equipment_Diagnostics",
+   "column": "Sterilizer",
+   "pii": "No",
+   "sourceRow": 157
+  },
+  {
+   "sheet": "11_Equipment_Diagnostics",
+   "column": "ResusBagMask",
+   "pii": "No",
+   "sourceRow": 158
+  },
+  {
+   "sheet": "11_Equipment_Diagnostics",
+   "column": "OxygenEquip",
+   "pii": "No",
+   "sourceRow": 159
+  },
+  {
+   "sheet": "11_Equipment_Diagnostics",
+   "column": "Hb_Test",
+   "pii": "No",
+   "sourceRow": 160
+  },
+  {
+   "sheet": "11_Equipment_Diagnostics",
+   "column": "GlucoseTest",
+   "pii": "No",
+   "sourceRow": 161
+  },
+  {
+   "sheet": "11_Equipment_Diagnostics",
+   "column": "UrineDipstick",
+   "pii": "No",
+   "sourceRow": 162
+  },
+  {
+   "sheet": "11_Equipment_Diagnostics",
+   "column": "MalariaRDT",
+   "pii": "No",
+   "sourceRow": 163
+  },
+  {
+   "sheet": "11_Equipment_Diagnostics",
+   "column": "HIV_RDT",
+   "pii": "No",
+   "sourceRow": 164
+  },
+  {
+   "sheet": "11_Equipment_Diagnostics",
+   "column": "PregnancyTest",
+   "pii": "No",
+   "sourceRow": 165
+  },
+  {
+   "sheet": "11_Equipment_Diagnostics",
+   "column": "Calibration",
+   "pii": "No",
+   "sourceRow": 166
+  },
+  {
+   "sheet": "11_Equipment_Diagnostics",
+   "column": "MaintenancePlan",
+   "pii": "No",
+   "sourceRow": 167
+  },
+  {
+   "sheet": "11_Equipment_Diagnostics",
+   "column": "StaffCompetent",
+   "pii": "No",
+   "sourceRow": 168
+  },
+  {
+   "sheet": "11_Equipment_Diagnostics",
+   "column": "Data_Collector",
+   "pii": "No",
+   "sourceRow": 169
+  },
+  {
+   "sheet": "11_Equipment_Diagnostics",
+   "column": "Data_Source",
+   "pii": "No",
+   "sourceRow": 170
+  },
+  {
+   "sheet": "11_Equipment_Diagnostics",
+   "column": "Verification_Status",
+   "pii": "No",
+   "sourceRow": 171
+  },
+  {
+   "sheet": "11_Equipment_Diagnostics",
+   "column": "Notes",
+   "pii": "No",
+   "sourceRow": 172
+  },
+  {
+   "sheet": "11_Equipment_Diagnostics",
+   "column": "Last_Updated",
+   "pii": "No",
+   "sourceRow": 173
+  },
+  {
+   "sheet": "12_Service_Availability",
+   "column": "Record_ID",
+   "pii": "No",
+   "sourceRow": 174
+  },
+  {
+   "sheet": "12_Service_Availability",
+   "column": "Facility_ID",
+   "pii": "No",
+   "sourceRow": 175
+  },
+  {
+   "sheet": "12_Service_Availability",
+   "column": "Assessment_Date",
+   "pii": "No",
+   "sourceRow": 176
+  },
+  {
+   "sheet": "12_Service_Availability",
+   "column": "Assessment_Type",
+   "pii": "No",
+   "sourceRow": 177
+  },
+  {
+   "sheet": "12_Service_Availability",
+   "column": "GeneralOPD",
+   "pii": "No",
+   "sourceRow": 178
+  },
+  {
+   "sheet": "12_Service_Availability",
+   "column": "HealthPromotion",
+   "pii": "No",
+   "sourceRow": 179
+  },
+  {
+   "sheet": "12_Service_Availability",
+   "column": "Immunization",
+   "pii": "No",
+   "sourceRow": 180
+  },
+  {
+   "sheet": "12_Service_Availability",
+   "column": "ANC",
+   "pii": "No",
+   "sourceRow": 181
+  },
+  {
+   "sheet": "12_Service_Availability",
+   "column": "Delivery",
+   "pii": "No",
+   "sourceRow": 182
+  },
+  {
+   "sheet": "12_Service_Availability",
+   "column": "PNC",
+   "pii": "No",
+   "sourceRow": 183
+  },
+  {
+   "sheet": "12_Service_Availability",
+   "column": "NewbornCare",
+   "pii": "No",
+   "sourceRow": 184
+  },
+  {
+   "sheet": "12_Service_Availability",
+   "column": "FamilyPlanning",
+   "pii": "No",
+   "sourceRow": 185
+  },
+  {
+   "sheet": "12_Service_Availability",
+   "column": "ChildHealth",
+   "pii": "No",
+   "sourceRow": 186
+  },
+  {
+   "sheet": "12_Service_Availability",
+   "column": "Nutrition",
+   "pii": "No",
+   "sourceRow": 187
+  },
+  {
+   "sheet": "12_Service_Availability",
+   "column": "AdolescentHealth",
+   "pii": "No",
+   "sourceRow": 188
+  },
+  {
+   "sheet": "12_Service_Availability",
+   "column": "Hypertension",
+   "pii": "No",
+   "sourceRow": 189
+  },
+  {
+   "sheet": "12_Service_Availability",
+   "column": "Diabetes",
+   "pii": "No",
+   "sourceRow": 190
+  },
+  {
+   "sheet": "12_Service_Availability",
+   "column": "CVD_Risk",
+   "pii": "No",
+   "sourceRow": 191
+  },
+  {
+   "sheet": "12_Service_Availability",
+   "column": "CancerScreening",
+   "pii": "No",
+   "sourceRow": 192
+  },
+  {
+   "sheet": "12_Service_Availability",
+   "column": "MentalHealth",
+   "pii": "No",
+   "sourceRow": 193
+  },
+  {
+   "sheet": "12_Service_Availability",
+   "column": "Rehabilitation",
+   "pii": "No",
+   "sourceRow": 194
+  },
+  {
+   "sheet": "12_Service_Availability",
+   "column": "PalliativeCare",
+   "pii": "No",
+   "sourceRow": 195
+  },
+  {
+   "sheet": "12_Service_Availability",
+   "column": "HIV_Services",
+   "pii": "No",
+   "sourceRow": 196
+  },
+  {
+   "sheet": "12_Service_Availability",
+   "column": "TB_Services",
+   "pii": "No",
+   "sourceRow": 197
+  },
+  {
+   "sheet": "12_Service_Availability",
+   "column": "Hepatitis",
+   "pii": "No",
+   "sourceRow": 198
+  },
+  {
+   "sheet": "12_Service_Availability",
+   "column": "STI_Services",
+   "pii": "No",
+   "sourceRow": 199
+  },
+  {
+   "sheet": "12_Service_Availability",
+   "column": "EmergencyCare",
+   "pii": "No",
+   "sourceRow": 200
+  },
+  {
+   "sheet": "12_Service_Availability",
+   "column": "Outreach",
+   "pii": "No",
+   "sourceRow": 201
+  },
+  {
+   "sheet": "12_Service_Availability",
+   "column": "Data_Collector",
+   "pii": "No",
+   "sourceRow": 202
+  },
+  {
+   "sheet": "12_Service_Availability",
+   "column": "Data_Source",
+   "pii": "No",
+   "sourceRow": 203
+  },
+  {
+   "sheet": "12_Service_Availability",
+   "column": "Verification_Status",
+   "pii": "No",
+   "sourceRow": 204
+  },
+  {
+   "sheet": "12_Service_Availability",
+   "column": "Notes",
+   "pii": "No",
+   "sourceRow": 205
+  },
+  {
+   "sheet": "12_Service_Availability",
+   "column": "Last_Updated",
+   "pii": "No",
+   "sourceRow": 206
+  },
+  {
+   "sheet": "13_Service_Readiness",
+   "column": "Record_ID",
+   "pii": "No",
+   "sourceRow": 207
+  },
+  {
+   "sheet": "13_Service_Readiness",
+   "column": "Facility_ID",
+   "pii": "No",
+   "sourceRow": 208
+  },
+  {
+   "sheet": "13_Service_Readiness",
+   "column": "Assessment_Date",
+   "pii": "No",
+   "sourceRow": 209
+  },
+  {
+   "sheet": "13_Service_Readiness",
+   "column": "Assessment_Type",
+   "pii": "No",
+   "sourceRow": 210
+  },
+  {
+   "sheet": "13_Service_Readiness",
+   "column": "GL_IMCI",
+   "pii": "No",
+   "sourceRow": 211
+  },
+  {
+   "sheet": "13_Service_Readiness",
+   "column": "GL_ANC",
+   "pii": "No",
+   "sourceRow": 212
+  },
+  {
+   "sheet": "13_Service_Readiness",
+   "column": "GL_NCD",
+   "pii": "No",
+   "sourceRow": 213
+  },
+  {
+   "sheet": "13_Service_Readiness",
+   "column": "GL_MH",
+   "pii": "No",
+   "sourceRow": 214
+  },
+  {
+   "sheet": "13_Service_Readiness",
+   "column": "GL_IPC",
+   "pii": "No",
+   "sourceRow": 215
+  },
+  {
+   "sheet": "13_Service_Readiness",
+   "column": "GL_EPI",
+   "pii": "No",
+   "sourceRow": 216
+  },
+  {
+   "sheet": "13_Service_Readiness",
+   "column": "PrivacySpace",
+   "pii": "No",
+   "sourceRow": 217
+  },
+  {
+   "sheet": "13_Service_Readiness",
+   "column": "EmergencyTray",
+   "pii": "No",
+   "sourceRow": 218
+  },
+  {
+   "sheet": "13_Service_Readiness",
+   "column": "TriageSystem",
+   "pii": "No",
+   "sourceRow": 219
+  },
+  {
+   "sheet": "13_Service_Readiness",
+   "column": "ReferralReady",
+   "pii": "No",
+   "sourceRow": 220
+  },
+  {
+   "sheet": "13_Service_Readiness",
+   "column": "Data_Collector",
+   "pii": "No",
+   "sourceRow": 221
+  },
+  {
+   "sheet": "13_Service_Readiness",
+   "column": "Data_Source",
+   "pii": "No",
+   "sourceRow": 222
+  },
+  {
+   "sheet": "13_Service_Readiness",
+   "column": "Verification_Status",
+   "pii": "No",
+   "sourceRow": 223
+  },
+  {
+   "sheet": "13_Service_Readiness",
+   "column": "Notes",
+   "pii": "No",
+   "sourceRow": 224
+  },
+  {
+   "sheet": "13_Service_Readiness",
+   "column": "Last_Updated",
+   "pii": "No",
+   "sourceRow": 225
+  },
+  {
+   "sheet": "14_Maternal_Newborn_Child",
+   "column": "Record_ID",
+   "pii": "No",
+   "sourceRow": 226
+  },
+  {
+   "sheet": "14_Maternal_Newborn_Child",
+   "column": "Facility_ID",
+   "pii": "No",
+   "sourceRow": 227
+  },
+  {
+   "sheet": "14_Maternal_Newborn_Child",
+   "column": "Assessment_Date",
+   "pii": "No",
+   "sourceRow": 228
+  },
+  {
+   "sheet": "14_Maternal_Newborn_Child",
+   "column": "Assessment_Type",
+   "pii": "No",
+   "sourceRow": 229
+  },
+  {
+   "sheet": "14_Maternal_Newborn_Child",
+   "column": "ANC_BP",
+   "pii": "No",
+   "sourceRow": 230
+  },
+  {
+   "sheet": "14_Maternal_Newborn_Child",
+   "column": "ANC_UrineProtein",
+   "pii": "No",
+   "sourceRow": 231
+  },
+  {
+   "sheet": "14_Maternal_Newborn_Child",
+   "column": "ANC_IronFolate",
+   "pii": "No",
+   "sourceRow": 232
+  },
+  {
+   "sheet": "14_Maternal_Newborn_Child",
+   "column": "ANC_Td",
+   "pii": "No",
+   "sourceRow": 233
+  },
+  {
+   "sheet": "14_Maternal_Newborn_Child",
+   "column": "ANC_DangerSigns",
+   "pii": "No",
+   "sourceRow": 234
+  },
+  {
+   "sheet": "14_Maternal_Newborn_Child",
+   "column": "Partograph",
+   "pii": "No",
+   "sourceRow": 235
+  },
+  {
+   "sheet": "14_Maternal_Newborn_Child",
+   "column": "NewbornResus",
+   "pii": "No",
+   "sourceRow": 236
+  },
+  {
+   "sheet": "14_Maternal_Newborn_Child",
+   "column": "PNC_48h",
+   "pii": "No",
+   "sourceRow": 237
+  },
+  {
+   "sheet": "14_Maternal_Newborn_Child",
+   "column": "GrowthMonitoring",
+   "pii": "No",
+   "sourceRow": 238
+  },
+  {
+   "sheet": "14_Maternal_Newborn_Child",
+   "column": "ORT_Corner",
+   "pii": "No",
+   "sourceRow": 239
+  },
+  {
+   "sheet": "14_Maternal_Newborn_Child",
+   "column": "VitaminA",
+   "pii": "No",
+   "sourceRow": 240
+  },
+  {
+   "sheet": "14_Maternal_Newborn_Child",
+   "column": "IMCI_Practice",
+   "pii": "No",
+   "sourceRow": 241
+  },
+  {
+   "sheet": "14_Maternal_Newborn_Child",
+   "column": "Data_Collector",
+   "pii": "No",
+   "sourceRow": 242
+  },
+  {
+   "sheet": "14_Maternal_Newborn_Child",
+   "column": "Data_Source",
+   "pii": "No",
+   "sourceRow": 243
+  },
+  {
+   "sheet": "14_Maternal_Newborn_Child",
+   "column": "Verification_Status",
+   "pii": "No",
+   "sourceRow": 244
+  },
+  {
+   "sheet": "14_Maternal_Newborn_Child",
+   "column": "Notes",
+   "pii": "No",
+   "sourceRow": 245
+  },
+  {
+   "sheet": "14_Maternal_Newborn_Child",
+   "column": "Last_Updated",
+   "pii": "No",
+   "sourceRow": 246
+  },
+  {
+   "sheet": "15_Immunization",
+   "column": "Record_ID",
+   "pii": "No",
+   "sourceRow": 247
+  },
+  {
+   "sheet": "15_Immunization",
+   "column": "Facility_ID",
+   "pii": "No",
+   "sourceRow": 248
+  },
+  {
+   "sheet": "15_Immunization",
+   "column": "Assessment_Date",
+   "pii": "No",
+   "sourceRow": 249
+  },
+  {
+   "sheet": "15_Immunization",
+   "column": "Assessment_Type",
+   "pii": "No",
+   "sourceRow": 250
+  },
+  {
+   "sheet": "15_Immunization",
+   "column": "EPI_Offered",
+   "pii": "No",
+   "sourceRow": 251
+  },
+  {
+   "sheet": "15_Immunization",
+   "column": "ColdChainFunctional",
+   "pii": "No",
+   "sourceRow": 252
+  },
+  {
+   "sheet": "15_Immunization",
+   "column": "TempLog",
+   "pii": "No",
+   "sourceRow": 253
+  },
+  {
+   "sheet": "15_Immunization",
+   "column": "Stock_Penta",
+   "pii": "No",
+   "sourceRow": 254
+  },
+  {
+   "sheet": "15_Immunization",
+   "column": "Stock_Measles",
+   "pii": "No",
+   "sourceRow": 255
+  },
+  {
+   "sheet": "15_Immunization",
+   "column": "Stock_Polio",
+   "pii": "No",
+   "sourceRow": 256
+  },
+  {
+   "sheet": "15_Immunization",
+   "column": "Stock_BCG",
+   "pii": "No",
+   "sourceRow": 257
+  },
+  {
+   "sheet": "15_Immunization",
+   "column": "SharpsSafety",
+   "pii": "No",
+   "sourceRow": 258
+  },
+  {
+   "sheet": "15_Immunization",
+   "column": "Microplan",
+   "pii": "No",
+   "sourceRow": 259
+  },
+  {
+   "sheet": "15_Immunization",
+   "column": "DefaulterTracing",
+   "pii": "No",
+   "sourceRow": 260
+  },
+  {
+   "sheet": "15_Immunization",
+   "column": "CoverageChart",
+   "pii": "No",
+   "sourceRow": 261
+  },
+  {
+   "sheet": "15_Immunization",
+   "column": "OutreachSessions",
+   "pii": "No",
+   "sourceRow": 262
+  },
+  {
+   "sheet": "15_Immunization",
+   "column": "Data_Collector",
+   "pii": "No",
+   "sourceRow": 263
+  },
+  {
+   "sheet": "15_Immunization",
+   "column": "Data_Source",
+   "pii": "No",
+   "sourceRow": 264
+  },
+  {
+   "sheet": "15_Immunization",
+   "column": "Verification_Status",
+   "pii": "No",
+   "sourceRow": 265
+  },
+  {
+   "sheet": "15_Immunization",
+   "column": "Notes",
+   "pii": "No",
+   "sourceRow": 266
+  },
+  {
+   "sheet": "15_Immunization",
+   "column": "Last_Updated",
+   "pii": "No",
+   "sourceRow": 267
+  },
+  {
+   "sheet": "16_NCD_Mental_Health",
+   "column": "Record_ID",
+   "pii": "No",
+   "sourceRow": 268
+  },
+  {
+   "sheet": "16_NCD_Mental_Health",
+   "column": "Facility_ID",
+   "pii": "No",
+   "sourceRow": 269
+  },
+  {
+   "sheet": "16_NCD_Mental_Health",
+   "column": "Assessment_Date",
+   "pii": "No",
+   "sourceRow": 270
+  },
+  {
+   "sheet": "16_NCD_Mental_Health",
+   "column": "Assessment_Type",
+   "pii": "No",
+   "sourceRow": 271
+  },
+  {
+   "sheet": "16_NCD_Mental_Health",
+   "column": "HTN_Protocol",
+   "pii": "No",
+   "sourceRow": 272
+  },
+  {
+   "sheet": "16_NCD_Mental_Health",
+   "column": "DM_Protocol",
+   "pii": "No",
+   "sourceRow": 273
+  },
+  {
+   "sheet": "16_NCD_Mental_Health",
+   "column": "CVD_Charts",
+   "pii": "No",
+   "sourceRow": 274
+  },
+  {
+   "sheet": "16_NCD_Mental_Health",
+   "column": "NCD_Register",
+   "pii": "No",
+   "sourceRow": 275
+  },
+  {
+   "sheet": "16_NCD_Mental_Health",
+   "column": "NCD_Meds1mo",
+   "pii": "No",
+   "sourceRow": 276
+  },
+  {
+   "sheet": "16_NCD_Mental_Health",
+   "column": "FootExam",
+   "pii": "No",
+   "sourceRow": 277
+  },
+  {
+   "sheet": "16_NCD_Mental_Health",
+   "column": "MH_Services",
+   "pii": "No",
+   "sourceRow": 278
+  },
+  {
+   "sheet": "16_NCD_Mental_Health",
+   "column": "Psychotropics",
+   "pii": "No",
+   "sourceRow": 279
+  },
+  {
+   "sheet": "16_NCD_Mental_Health",
+   "column": "MH_ReferralPath",
+   "pii": "No",
+   "sourceRow": 280
+  },
+  {
+   "sheet": "16_NCD_Mental_Health",
+   "column": "DepressionTool",
+   "pii": "No",
+   "sourceRow": 281
+  },
+  {
+   "sheet": "16_NCD_Mental_Health",
+   "column": "Data_Collector",
+   "pii": "No",
+   "sourceRow": 282
+  },
+  {
+   "sheet": "16_NCD_Mental_Health",
+   "column": "Data_Source",
+   "pii": "No",
+   "sourceRow": 283
+  },
+  {
+   "sheet": "16_NCD_Mental_Health",
+   "column": "Verification_Status",
+   "pii": "No",
+   "sourceRow": 284
+  },
+  {
+   "sheet": "16_NCD_Mental_Health",
+   "column": "Notes",
+   "pii": "No",
+   "sourceRow": 285
+  },
+  {
+   "sheet": "16_NCD_Mental_Health",
+   "column": "Last_Updated",
+   "pii": "No",
+   "sourceRow": 286
+  },
+  {
+   "sheet": "17_Communicable_Diseases",
+   "column": "Record_ID",
+   "pii": "No",
+   "sourceRow": 287
+  },
+  {
+   "sheet": "17_Communicable_Diseases",
+   "column": "Facility_ID",
+   "pii": "No",
+   "sourceRow": 288
+  },
+  {
+   "sheet": "17_Communicable_Diseases",
+   "column": "Assessment_Date",
+   "pii": "No",
+   "sourceRow": 289
+  },
+  {
+   "sheet": "17_Communicable_Diseases",
+   "column": "Assessment_Type",
+   "pii": "No",
+   "sourceRow": 290
+  },
+  {
+   "sheet": "17_Communicable_Diseases",
+   "column": "TB_Screening",
+   "pii": "No",
+   "sourceRow": 291
+  },
+  {
+   "sheet": "17_Communicable_Diseases",
+   "column": "TB_SputumReferral",
+   "pii": "No",
+   "sourceRow": 292
+  },
+  {
+   "sheet": "17_Communicable_Diseases",
+   "column": "HIV_Testing",
+   "pii": "No",
+   "sourceRow": 293
+  },
+  {
+   "sheet": "17_Communicable_Diseases",
+   "column": "STI_Syndromic",
+   "pii": "No",
+   "sourceRow": 294
+  },
+  {
+   "sheet": "17_Communicable_Diseases",
+   "column": "HepB_StaffVax",
+   "pii": "No",
+   "sourceRow": 295
+  },
+  {
+   "sheet": "17_Communicable_Diseases",
+   "column": "NotifiableReporting",
+   "pii": "No",
+   "sourceRow": 296
+  },
+  {
+   "sheet": "17_Communicable_Diseases",
+   "column": "WeeklyZeroReport",
+   "pii": "No",
+   "sourceRow": 297
+  },
+  {
+   "sheet": "17_Communicable_Diseases",
+   "column": "IsolationSpace",
+   "pii": "No",
+   "sourceRow": 298
+  },
+  {
+   "sheet": "17_Communicable_Diseases",
+   "column": "OutbreakLineList",
+   "pii": "No",
+   "sourceRow": 299
+  },
+  {
+   "sheet": "17_Communicable_Diseases",
+   "column": "Data_Collector",
+   "pii": "No",
+   "sourceRow": 300
+  },
+  {
+   "sheet": "17_Communicable_Diseases",
+   "column": "Data_Source",
+   "pii": "No",
+   "sourceRow": 301
+  },
+  {
+   "sheet": "17_Communicable_Diseases",
+   "column": "Verification_Status",
+   "pii": "No",
+   "sourceRow": 302
+  },
+  {
+   "sheet": "17_Communicable_Diseases",
+   "column": "Notes",
+   "pii": "No",
+   "sourceRow": 303
+  },
+  {
+   "sheet": "17_Communicable_Diseases",
+   "column": "Last_Updated",
+   "pii": "No",
+   "sourceRow": 304
+  },
+  {
+   "sheet": "18_Community_Outreach",
+   "column": "Record_ID",
+   "pii": "No",
+   "sourceRow": 305
+  },
+  {
+   "sheet": "18_Community_Outreach",
+   "column": "Facility_ID",
+   "pii": "No",
+   "sourceRow": 306
+  },
+  {
+   "sheet": "18_Community_Outreach",
+   "column": "Assessment_Date",
+   "pii": "No",
+   "sourceRow": 307
+  },
+  {
+   "sheet": "18_Community_Outreach",
+   "column": "Assessment_Type",
+   "pii": "No",
+   "sourceRow": 308
+  },
+  {
+   "sheet": "18_Community_Outreach",
+   "column": "CHW_Linked",
+   "pii": "No",
+   "sourceRow": 309
+  },
+  {
+   "sheet": "18_Community_Outreach",
+   "column": "OutreachPlan",
+   "pii": "No",
+   "sourceRow": 310
+  },
+  {
+   "sheet": "18_Community_Outreach",
+   "column": "HomeVisits",
+   "pii": "No",
+   "sourceRow": 311
+  },
+  {
+   "sheet": "18_Community_Outreach",
+   "column": "HealthEducation",
+   "pii": "No",
+   "sourceRow": 312
+  },
+  {
+   "sheet": "18_Community_Outreach",
+   "column": "SchoolHealth",
+   "pii": "No",
+   "sourceRow": 313
+  },
+  {
+   "sheet": "18_Community_Outreach",
+   "column": "CatchmentMap",
+   "pii": "No",
+   "sourceRow": 314
+  },
+  {
+   "sheet": "18_Community_Outreach",
+   "column": "VulnerableRegister",
+   "pii": "No",
+   "sourceRow": 315
+  },
+  {
+   "sheet": "18_Community_Outreach",
+   "column": "Data_Collector",
+   "pii": "No",
+   "sourceRow": 316
+  },
+  {
+   "sheet": "18_Community_Outreach",
+   "column": "Data_Source",
+   "pii": "No",
+   "sourceRow": 317
+  },
+  {
+   "sheet": "18_Community_Outreach",
+   "column": "Verification_Status",
+   "pii": "No",
+   "sourceRow": 318
+  },
+  {
+   "sheet": "18_Community_Outreach",
+   "column": "Notes",
+   "pii": "No",
+   "sourceRow": 319
+  },
+  {
+   "sheet": "18_Community_Outreach",
+   "column": "Last_Updated",
+   "pii": "No",
+   "sourceRow": 320
+  },
+  {
+   "sheet": "19_Referral_Continuity",
+   "column": "Record_ID",
+   "pii": "No",
+   "sourceRow": 321
+  },
+  {
+   "sheet": "19_Referral_Continuity",
+   "column": "Facility_ID",
+   "pii": "No",
+   "sourceRow": 322
+  },
+  {
+   "sheet": "19_Referral_Continuity",
+   "column": "Assessment_Date",
+   "pii": "No",
+   "sourceRow": 323
+  },
+  {
+   "sheet": "19_Referral_Continuity",
+   "column": "Assessment_Type",
+   "pii": "No",
+   "sourceRow": 324
+  },
+  {
+   "sheet": "19_Referral_Continuity",
+   "column": "ReferralProtocol",
+   "pii": "No",
+   "sourceRow": 325
+  },
+  {
+   "sheet": "19_Referral_Continuity",
+   "column": "ReferralForms",
+   "pii": "No",
+   "sourceRow": 326
+  },
+  {
+   "sheet": "19_Referral_Continuity",
+   "column": "PreReferralCare",
+   "pii": "No",
+   "sourceRow": 327
+  },
+  {
+   "sheet": "19_Referral_Continuity",
+   "column": "HospitalComms",
+   "pii": "No",
+   "sourceRow": 328
+  },
+  {
+   "sheet": "19_Referral_Continuity",
+   "column": "AmbulanceAccess",
+   "pii": "No",
+   "sourceRow": 329
+  },
+  {
+   "sheet": "19_Referral_Continuity",
+   "column": "ReferralRegister",
+   "pii": "No",
+   "sourceRow": 330
+  },
+  {
+   "sheet": "19_Referral_Continuity",
+   "column": "CompletionTracking",
+   "pii": "No",
+   "sourceRow": 331
+  },
+  {
+   "sheet": "19_Referral_Continuity",
+   "column": "CounterReferral",
+   "pii": "No",
+   "sourceRow": 332
+  },
+  {
+   "sheet": "19_Referral_Continuity",
+   "column": "DischargeFollowup",
+   "pii": "No",
+   "sourceRow": 333
+  },
+  {
+   "sheet": "19_Referral_Continuity",
+   "column": "EscalationList",
+   "pii": "No",
+   "sourceRow": 334
+  },
+  {
+   "sheet": "19_Referral_Continuity",
+   "column": "Data_Collector",
+   "pii": "No",
+   "sourceRow": 335
+  },
+  {
+   "sheet": "19_Referral_Continuity",
+   "column": "Data_Source",
+   "pii": "No",
+   "sourceRow": 336
+  },
+  {
+   "sheet": "19_Referral_Continuity",
+   "column": "Verification_Status",
+   "pii": "No",
+   "sourceRow": 337
+  },
+  {
+   "sheet": "19_Referral_Continuity",
+   "column": "Notes",
+   "pii": "No",
+   "sourceRow": 338
+  },
+  {
+   "sheet": "19_Referral_Continuity",
+   "column": "Last_Updated",
+   "pii": "No",
+   "sourceRow": 339
+  },
+  {
+   "sheet": "20_IPC_Patient_Safety",
+   "column": "Record_ID",
+   "pii": "No",
+   "sourceRow": 340
+  },
+  {
+   "sheet": "20_IPC_Patient_Safety",
+   "column": "Facility_ID",
+   "pii": "No",
+   "sourceRow": 341
+  },
+  {
+   "sheet": "20_IPC_Patient_Safety",
+   "column": "Assessment_Date",
+   "pii": "No",
+   "sourceRow": 342
+  },
+  {
+   "sheet": "20_IPC_Patient_Safety",
+   "column": "Assessment_Type",
+   "pii": "No",
+   "sourceRow": 343
+  },
+  {
+   "sheet": "20_IPC_Patient_Safety",
+   "column": "HH_Stations",
+   "pii": "No",
+   "sourceRow": 344
+  },
+  {
+   "sheet": "20_IPC_Patient_Safety",
+   "column": "SoapWaterABHR",
+   "pii": "No",
+   "sourceRow": 345
+  },
+  {
+   "sheet": "20_IPC_Patient_Safety",
+   "column": "Gloves",
+   "pii": "No",
+   "sourceRow": 346
+  },
+  {
+   "sheet": "20_IPC_Patient_Safety",
+   "column": "SharpsBoxes",
+   "pii": "No",
+   "sourceRow": 347
+  },
+  {
+   "sheet": "20_IPC_Patient_Safety",
+   "column": "WasteSegregation",
+   "pii": "No",
+   "sourceRow": 348
+  },
+  {
+   "sheet": "20_IPC_Patient_Safety",
+   "column": "SterilizationSOP",
+   "pii": "No",
+   "sourceRow": 349
+  },
+  {
+   "sheet": "20_IPC_Patient_Safety",
+   "column": "SafeInjection",
+   "pii": "No",
+   "sourceRow": 350
+  },
+  {
+   "sheet": "20_IPC_Patient_Safety",
+   "column": "PEP_Available",
+   "pii": "No",
+   "sourceRow": 351
+  },
+  {
+   "sheet": "20_IPC_Patient_Safety",
+   "column": "PatientID",
+   "pii": "No",
+   "sourceRow": 352
+  },
+  {
+   "sheet": "20_IPC_Patient_Safety",
+   "column": "AllergyDoc",
+   "pii": "No",
+   "sourceRow": 353
+  },
+  {
+   "sheet": "20_IPC_Patient_Safety",
+   "column": "AdverseEventForm",
+   "pii": "No",
+   "sourceRow": 354
+  },
+  {
+   "sheet": "20_IPC_Patient_Safety",
+   "column": "ConsentPractice",
+   "pii": "No",
+   "sourceRow": 355
+  },
+  {
+   "sheet": "20_IPC_Patient_Safety",
+   "column": "Data_Collector",
+   "pii": "No",
+   "sourceRow": 356
+  },
+  {
+   "sheet": "20_IPC_Patient_Safety",
+   "column": "Data_Source",
+   "pii": "No",
+   "sourceRow": 357
+  },
+  {
+   "sheet": "20_IPC_Patient_Safety",
+   "column": "Verification_Status",
+   "pii": "No",
+   "sourceRow": 358
+  },
+  {
+   "sheet": "20_IPC_Patient_Safety",
+   "column": "Notes",
+   "pii": "No",
+   "sourceRow": 359
+  },
+  {
+   "sheet": "20_IPC_Patient_Safety",
+   "column": "Last_Updated",
+   "pii": "No",
+   "sourceRow": 360
+  },
+  {
+   "sheet": "21_Patient_Experience",
+   "column": "Record_ID",
+   "pii": "No",
+   "sourceRow": 361
+  },
+  {
+   "sheet": "21_Patient_Experience",
+   "column": "Facility_ID",
+   "pii": "No",
+   "sourceRow": 362
+  },
+  {
+   "sheet": "21_Patient_Experience",
+   "column": "Assessment_Date",
+   "pii": "No",
+   "sourceRow": 363
+  },
+  {
+   "sheet": "21_Patient_Experience",
+   "column": "Assessment_Type",
+   "pii": "No",
+   "sourceRow": 364
+  },
+  {
+   "sheet": "21_Patient_Experience",
+   "column": "N_Interviewed",
+   "pii": "No",
+   "sourceRow": 365
+  },
+  {
+   "sheet": "21_Patient_Experience",
+   "column": "Pct_SatisfiedOverall",
+   "pii": "No",
+   "sourceRow": 366
+  },
+  {
+   "sheet": "21_Patient_Experience",
+   "column": "Pct_WaitUnder60",
+   "pii": "No",
+   "sourceRow": 367
+  },
+  {
+   "sheet": "21_Patient_Experience",
+   "column": "Pct_StaffRespectful",
+   "pii": "No",
+   "sourceRow": 368
+  },
+  {
+   "sheet": "21_Patient_Experience",
+   "column": "Pct_PrivacyRespected",
+   "pii": "No",
+   "sourceRow": 369
+  },
+  {
+   "sheet": "21_Patient_Experience",
+   "column": "Pct_UnderstoodAdvice",
+   "pii": "No",
+   "sourceRow": 370
+  },
+  {
+   "sheet": "21_Patient_Experience",
+   "column": "Pct_MedsObtained",
+   "pii": "No",
+   "sourceRow": 371
+  },
+  {
+   "sheet": "21_Patient_Experience",
+   "column": "Pct_PaidOOP",
+   "pii": "No",
+   "sourceRow": 372
+  },
+  {
+   "sheet": "21_Patient_Experience",
+   "column": "Pct_WouldRecommend",
+   "pii": "No",
+   "sourceRow": 373
+  },
+  {
+   "sheet": "21_Patient_Experience",
+   "column": "ComplaintBoxVisible",
+   "pii": "No",
+   "sourceRow": 374
+  },
+  {
+   "sheet": "21_Patient_Experience",
+   "column": "Data_Collector",
+   "pii": "No",
+   "sourceRow": 375
+  },
+  {
+   "sheet": "21_Patient_Experience",
+   "column": "Data_Source",
+   "pii": "No",
+   "sourceRow": 376
+  },
+  {
+   "sheet": "21_Patient_Experience",
+   "column": "Verification_Status",
+   "pii": "No",
+   "sourceRow": 377
+  },
+  {
+   "sheet": "21_Patient_Experience",
+   "column": "Notes",
+   "pii": "No",
+   "sourceRow": 378
+  },
+  {
+   "sheet": "21_Patient_Experience",
+   "column": "Last_Updated",
+   "pii": "No",
+   "sourceRow": 379
+  },
+  {
+   "sheet": "22_Community_Experience",
+   "column": "Record_ID",
+   "pii": "No",
+   "sourceRow": 380
+  },
+  {
+   "sheet": "22_Community_Experience",
+   "column": "Facility_ID",
+   "pii": "No",
+   "sourceRow": 381
+  },
+  {
+   "sheet": "22_Community_Experience",
+   "column": "Assessment_Date",
+   "pii": "No",
+   "sourceRow": 382
+  },
+  {
+   "sheet": "22_Community_Experience",
+   "column": "Assessment_Type",
+   "pii": "No",
+   "sourceRow": 383
+  },
+  {
+   "sheet": "22_Community_Experience",
+   "column": "ScorecardDone",
+   "pii": "No",
+   "sourceRow": 384
+  },
+  {
+   "sheet": "22_Community_Experience",
+   "column": "CommitteeCommunity",
+   "pii": "No",
+   "sourceRow": 385
+  },
+  {
+   "sheet": "22_Community_Experience",
+   "column": "AccountabilityMeeting",
+   "pii": "No",
+   "sourceRow": 386
+  },
+  {
+   "sheet": "22_Community_Experience",
+   "column": "FeedbackChannel",
+   "pii": "No",
+   "sourceRow": 387
+  },
+  {
+   "sheet": "22_Community_Experience",
+   "column": "ActionsFromFeedback",
+   "pii": "No",
+   "sourceRow": 388
+  },
+  {
+   "sheet": "22_Community_Experience",
+   "column": "OutreachToVulnerable",
+   "pii": "No",
+   "sourceRow": 389
+  },
+  {
+   "sheet": "22_Community_Experience",
+   "column": "Data_Collector",
+   "pii": "No",
+   "sourceRow": 390
+  },
+  {
+   "sheet": "22_Community_Experience",
+   "column": "Data_Source",
+   "pii": "No",
+   "sourceRow": 391
+  },
+  {
+   "sheet": "22_Community_Experience",
+   "column": "Verification_Status",
+   "pii": "No",
+   "sourceRow": 392
+  },
+  {
+   "sheet": "22_Community_Experience",
+   "column": "Notes",
+   "pii": "No",
+   "sourceRow": 393
+  },
+  {
+   "sheet": "22_Community_Experience",
+   "column": "Last_Updated",
+   "pii": "No",
+   "sourceRow": 394
+  },
+  {
+   "sheet": "23_Health_Information_System",
+   "column": "Record_ID",
+   "pii": "No",
+   "sourceRow": 395
+  },
+  {
+   "sheet": "23_Health_Information_System",
+   "column": "Facility_ID",
+   "pii": "No",
+   "sourceRow": 396
+  },
+  {
+   "sheet": "23_Health_Information_System",
+   "column": "Assessment_Date",
+   "pii": "No",
+   "sourceRow": 397
+  },
+  {
+   "sheet": "23_Health_Information_System",
+   "column": "Assessment_Type",
+   "pii": "No",
+   "sourceRow": 398
+  },
+  {
+   "sheet": "23_Health_Information_System",
+   "column": "RegistersComplete",
+   "pii": "No",
+   "sourceRow": 399
+  },
+  {
+   "sheet": "23_Health_Information_System",
+   "column": "ReportCopiesKept",
+   "pii": "No",
+   "sourceRow": 400
+  },
+  {
+   "sheet": "23_Health_Information_System",
+   "column": "Timeliness3mo",
+   "pii": "No",
+   "sourceRow": 401
+  },
+  {
+   "sheet": "23_Health_Information_System",
+   "column": "AccuracySpotCheck",
+   "pii": "No",
+   "sourceRow": 402
+  },
+  {
+   "sheet": "23_Health_Information_System",
+   "column": "EMR_Used",
+   "pii": "No",
+   "sourceRow": 403
+  },
+  {
+   "sheet": "23_Health_Information_System",
+   "column": "SurveillanceReporting",
+   "pii": "No",
+   "sourceRow": 404
+  },
+  {
+   "sheet": "23_Health_Information_System",
+   "column": "LMIS_Report",
+   "pii": "No",
+   "sourceRow": 405
+  },
+  {
+   "sheet": "23_Health_Information_System",
+   "column": "DataReviewMeeting",
+   "pii": "No",
+   "sourceRow": 406
+  },
+  {
+   "sheet": "23_Health_Information_System",
+   "column": "ChartsDisplayed",
+   "pii": "No",
+   "sourceRow": 407
+  },
+  {
+   "sheet": "23_Health_Information_System",
+   "column": "RecordsSecured",
+   "pii": "No",
+   "sourceRow": 408
+  },
+  {
+   "sheet": "23_Health_Information_System",
+   "column": "Backup",
+   "pii": "No",
+   "sourceRow": 409
+  },
+  {
+   "sheet": "23_Health_Information_System",
+   "column": "PasswordPractice",
+   "pii": "No",
+   "sourceRow": 410
+  },
+  {
+   "sheet": "23_Health_Information_System",
+   "column": "Data_Collector",
+   "pii": "No",
+   "sourceRow": 411
+  },
+  {
+   "sheet": "23_Health_Information_System",
+   "column": "Data_Source",
+   "pii": "No",
+   "sourceRow": 412
+  },
+  {
+   "sheet": "23_Health_Information_System",
+   "column": "Verification_Status",
+   "pii": "No",
+   "sourceRow": 413
+  },
+  {
+   "sheet": "23_Health_Information_System",
+   "column": "Notes",
+   "pii": "No",
+   "sourceRow": 414
+  },
+  {
+   "sheet": "23_Health_Information_System",
+   "column": "Last_Updated",
+   "pii": "No",
+   "sourceRow": 415
+  },
+  {
+   "sheet": "24_Emergency_Resilience",
+   "column": "Record_ID",
+   "pii": "No",
+   "sourceRow": 416
+  },
+  {
+   "sheet": "24_Emergency_Resilience",
+   "column": "Facility_ID",
+   "pii": "No",
+   "sourceRow": 417
+  },
+  {
+   "sheet": "24_Emergency_Resilience",
+   "column": "Assessment_Date",
+   "pii": "No",
+   "sourceRow": 418
+  },
+  {
+   "sheet": "24_Emergency_Resilience",
+   "column": "Assessment_Type",
+   "pii": "No",
+   "sourceRow": 419
+  },
+  {
+   "sheet": "24_Emergency_Resilience",
+   "column": "EmergencyPlan",
+   "pii": "No",
+   "sourceRow": 420
+  },
+  {
+   "sheet": "24_Emergency_Resilience",
+   "column": "FocalPoint",
+   "pii": "No",
+   "sourceRow": 421
+  },
+  {
+   "sheet": "24_Emergency_Resilience",
+   "column": "SurgePlan",
+   "pii": "No",
+   "sourceRow": 422
+  },
+  {
+   "sheet": "24_Emergency_Resilience",
+   "column": "BufferStock",
+   "pii": "No",
+   "sourceRow": 423
+  },
+  {
+   "sheet": "24_Emergency_Resilience",
+   "column": "CrossTraining",
+   "pii": "No",
+   "sourceRow": 424
+  },
+  {
+   "sheet": "24_Emergency_Resilience",
+   "column": "BackupWater48h",
+   "pii": "No",
+   "sourceRow": 425
+  },
+  {
+   "sheet": "24_Emergency_Resilience",
+   "column": "BackupPowerRes",
+   "pii": "No",
+   "sourceRow": 426
+  },
+  {
+   "sheet": "24_Emergency_Resilience",
+   "column": "OutbreakSOP",
+   "pii": "No",
+   "sourceRow": 427
+  },
+  {
+   "sheet": "24_Emergency_Resilience",
+   "column": "RiskAssessed",
+   "pii": "No",
+   "sourceRow": 428
+  },
+  {
+   "sheet": "24_Emergency_Resilience",
+   "column": "ContinuityPlan",
+   "pii": "No",
+   "sourceRow": 429
+  },
+  {
+   "sheet": "24_Emergency_Resilience",
+   "column": "DrillDone",
+   "pii": "No",
+   "sourceRow": 430
+  },
+  {
+   "sheet": "24_Emergency_Resilience",
+   "column": "Data_Collector",
+   "pii": "No",
+   "sourceRow": 431
+  },
+  {
+   "sheet": "24_Emergency_Resilience",
+   "column": "Data_Source",
+   "pii": "No",
+   "sourceRow": 432
+  },
+  {
+   "sheet": "24_Emergency_Resilience",
+   "column": "Verification_Status",
+   "pii": "No",
+   "sourceRow": 433
+  },
+  {
+   "sheet": "24_Emergency_Resilience",
+   "column": "Notes",
+   "pii": "No",
+   "sourceRow": 434
+  },
+  {
+   "sheet": "24_Emergency_Resilience",
+   "column": "Last_Updated",
+   "pii": "No",
+   "sourceRow": 435
+  },
+  {
+   "sheet": "25_Monthly_Service_Data",
+   "column": "Record_ID",
+   "pii": "No",
+   "sourceRow": 436
+  },
+  {
+   "sheet": "25_Monthly_Service_Data",
+   "column": "Reporting_Month",
+   "pii": "No",
+   "sourceRow": 437
+  },
+  {
+   "sheet": "25_Monthly_Service_Data",
+   "column": "Facility_ID",
+   "pii": "No",
+   "sourceRow": 438
+  },
+  {
+   "sheet": "25_Monthly_Service_Data",
+   "column": "Population_Served",
+   "pii": "No",
+   "sourceRow": 439
+  },
+  {
+   "sheet": "25_Monthly_Service_Data",
+   "column": "Total_Outpatient_Visits",
+   "pii": "No",
+   "sourceRow": 440
+  },
+  {
+   "sheet": "25_Monthly_Service_Data",
+   "column": "New_Outpatient_Visits",
+   "pii": "No",
+   "sourceRow": 441
+  },
+  {
+   "sheet": "25_Monthly_Service_Data",
+   "column": "Follow_Up_Visits",
+   "pii": "No",
+   "sourceRow": 442
+  },
+  {
+   "sheet": "25_Monthly_Service_Data",
+   "column": "Under_5_Visits",
+   "pii": "No",
+   "sourceRow": 443
+  },
+  {
+   "sheet": "25_Monthly_Service_Data",
+   "column": "Antenatal_First_Visits",
+   "pii": "No",
+   "sourceRow": 444
+  },
+  {
+   "sheet": "25_Monthly_Service_Data",
+   "column": "Antenatal_Completed_Visits",
+   "pii": "No",
+   "sourceRow": 445
+  },
+  {
+   "sheet": "25_Monthly_Service_Data",
+   "column": "Postnatal_Visits",
+   "pii": "No",
+   "sourceRow": 446
+  },
+  {
+   "sheet": "25_Monthly_Service_Data",
+   "column": "Deliveries",
+   "pii": "No",
+   "sourceRow": 447
+  },
+  {
+   "sheet": "25_Monthly_Service_Data",
+   "column": "Family_Planning_Clients",
+   "pii": "No",
+   "sourceRow": 448
+  },
+  {
+   "sheet": "25_Monthly_Service_Data",
+   "column": "Immunization_Doses",
+   "pii": "No",
+   "sourceRow": 449
+  },
+  {
+   "sheet": "25_Monthly_Service_Data",
+   "column": "Fully_Immunized_Children",
+   "pii": "No",
+   "sourceRow": 450
+  },
+  {
+   "sheet": "25_Monthly_Service_Data",
+   "column": "Hypertension_Patients_Seen",
+   "pii": "No",
+   "sourceRow": 451
+  },
+  {
+   "sheet": "25_Monthly_Service_Data",
+   "column": "Hypertension_Patients_Controlled",
+   "pii": "No",
+   "sourceRow": 452
+  },
+  {
+   "sheet": "25_Monthly_Service_Data",
+   "column": "Diabetes_Patients_Seen",
+   "pii": "No",
+   "sourceRow": 453
+  },
+  {
+   "sheet": "25_Monthly_Service_Data",
+   "column": "Diabetes_Patients_Controlled",
+   "pii": "No",
+   "sourceRow": 454
+  },
+  {
+   "sheet": "25_Monthly_Service_Data",
+   "column": "Mental_Health_Clients",
+   "pii": "No",
+   "sourceRow": 455
+  },
+  {
+   "sheet": "25_Monthly_Service_Data",
+   "column": "TB_Suspects_Tested",
+   "pii": "No",
+   "sourceRow": 456
+  },
+  {
+   "sheet": "25_Monthly_Service_Data",
+   "column": "TB_Cases_Identified",
+   "pii": "No",
+   "sourceRow": 457
+  },
+  {
+   "sheet": "25_Monthly_Service_Data",
+   "column": "HIV_Tests",
+   "pii": "No",
+   "sourceRow": 458
+  },
+  {
+   "sheet": "25_Monthly_Service_Data",
+   "column": "HIV_Positive_Tests",
+   "pii": "No",
+   "sourceRow": 459
+  },
+  {
+   "sheet": "25_Monthly_Service_Data",
+   "column": "Malaria_Tests",
+   "pii": "No",
+   "sourceRow": 460
+  },
+  {
+   "sheet": "25_Monthly_Service_Data",
+   "column": "Malaria_Positive_Tests",
+   "pii": "No",
+   "sourceRow": 461
+  },
+  {
+   "sheet": "25_Monthly_Service_Data",
+   "column": "Referrals_Made",
+   "pii": "No",
+   "sourceRow": 462
+  },
+  {
+   "sheet": "25_Monthly_Service_Data",
+   "column": "Referrals_Completed",
+   "pii": "No",
+   "sourceRow": 463
+  },
+  {
+   "sheet": "25_Monthly_Service_Data",
+   "column": "Emergency_Cases",
+   "pii": "No",
+   "sourceRow": 464
+  },
+  {
+   "sheet": "25_Monthly_Service_Data",
+   "column": "Patient_Complaints",
+   "pii": "No",
+   "sourceRow": 465
+  },
+  {
+   "sheet": "25_Monthly_Service_Data",
+   "column": "Complaints_Resolved",
+   "pii": "No",
+   "sourceRow": 466
+  },
+  {
+   "sheet": "25_Monthly_Service_Data",
+   "column": "Stockout_Days",
+   "pii": "No",
+   "sourceRow": 467
+  },
+  {
+   "sheet": "25_Monthly_Service_Data",
+   "column": "Staff_Days_Absent",
+   "pii": "No",
+   "sourceRow": 468
+  },
+  {
+   "sheet": "25_Monthly_Service_Data",
+   "column": "Staff_Days_Expected",
+   "pii": "No",
+   "sourceRow": 469
+  },
+  {
+   "sheet": "25_Monthly_Service_Data",
+   "column": "Reports_Expected",
+   "pii": "No",
+   "sourceRow": 470
+  },
+  {
+   "sheet": "25_Monthly_Service_Data",
+   "column": "Reports_Submitted",
+   "pii": "No",
+   "sourceRow": 471
+  },
+  {
+   "sheet": "25_Monthly_Service_Data",
+   "column": "Reports_Submitted_On_Time",
+   "pii": "No",
+   "sourceRow": 472
+  },
+  {
+   "sheet": "25_Monthly_Service_Data",
+   "column": "Data_Verified",
+   "pii": "No",
+   "sourceRow": 473
+  },
+  {
+   "sheet": "25_Monthly_Service_Data",
+   "column": "Comments",
+   "pii": "No",
+   "sourceRow": 474
+  },
+  {
+   "sheet": "26_Quarterly_Quality_Data",
+   "column": "Record_ID",
+   "pii": "No",
+   "sourceRow": 475
+  },
+  {
+   "sheet": "26_Quarterly_Quality_Data",
+   "column": "Reporting_Quarter",
+   "pii": "No",
+   "sourceRow": 476
+  },
+  {
+   "sheet": "26_Quarterly_Quality_Data",
+   "column": "Facility_ID",
+   "pii": "No",
+   "sourceRow": 477
+  },
+  {
+   "sheet": "26_Quarterly_Quality_Data",
+   "column": "Records_Reviewed_N",
+   "pii": "No",
+   "sourceRow": 478
+  },
+  {
+   "sheet": "26_Quarterly_Quality_Data",
+   "column": "Pct_Complete_Documentation",
+   "pii": "No",
+   "sourceRow": 479
+  },
+  {
+   "sheet": "26_Quarterly_Quality_Data",
+   "column": "Pct_Correct_Diagnosis_Audit",
+   "pii": "No",
+   "sourceRow": 480
+  },
+  {
+   "sheet": "26_Quarterly_Quality_Data",
+   "column": "Pct_Rational_Prescribing",
+   "pii": "No",
+   "sourceRow": 481
+  },
+  {
+   "sheet": "26_Quarterly_Quality_Data",
+   "column": "Pct_Antibiotic_URI",
+   "pii": "No",
+   "sourceRow": 482
+  },
+  {
+   "sheet": "26_Quarterly_Quality_Data",
+   "column": "HandHygiene_Compliance_Pct",
+   "pii": "No",
+   "sourceRow": 483
+  },
+  {
+   "sheet": "26_Quarterly_Quality_Data",
+   "column": "Adverse_Events_Reported",
+   "pii": "No",
+   "sourceRow": 484
+  },
+  {
+   "sheet": "26_Quarterly_Quality_Data",
+   "column": "Adverse_Events_Reviewed",
+   "pii": "No",
+   "sourceRow": 485
+  },
+  {
+   "sheet": "26_Quarterly_Quality_Data",
+   "column": "Clinical_Audit_Done",
+   "pii": "No",
+   "sourceRow": 486
+  },
+  {
+   "sheet": "26_Quarterly_Quality_Data",
+   "column": "MM_Review_Done",
+   "pii": "No",
+   "sourceRow": 487
+  },
+  {
+   "sheet": "26_Quarterly_Quality_Data",
+   "column": "Pct_Referrals_With_Form",
+   "pii": "No",
+   "sourceRow": 488
+  },
+  {
+   "sheet": "26_Quarterly_Quality_Data",
+   "column": "Patient_Experience_Score",
+   "pii": "No",
+   "sourceRow": 489
+  },
+  {
+   "sheet": "26_Quarterly_Quality_Data",
+   "column": "Complaints_Received",
+   "pii": "No",
+   "sourceRow": 490
+  },
+  {
+   "sheet": "26_Quarterly_Quality_Data",
+   "column": "Complaints_Resolved",
+   "pii": "No",
+   "sourceRow": 491
+  },
+  {
+   "sheet": "26_Quarterly_Quality_Data",
+   "column": "QI_Project_Active",
+   "pii": "No",
+   "sourceRow": 492
+  },
+  {
+   "sheet": "26_Quarterly_Quality_Data",
+   "column": "Data_Collector",
+   "pii": "No",
+   "sourceRow": 493
+  },
+  {
+   "sheet": "26_Quarterly_Quality_Data",
+   "column": "Verification_Status",
+   "pii": "No",
+   "sourceRow": 494
+  },
+  {
+   "sheet": "26_Quarterly_Quality_Data",
+   "column": "Notes",
+   "pii": "No",
+   "sourceRow": 495
+  },
+  {
+   "sheet": "27_Annual_Indicators",
+   "column": "Record_ID",
+   "pii": "No",
+   "sourceRow": 496
+  },
+  {
+   "sheet": "27_Annual_Indicators",
+   "column": "Year",
+   "pii": "No",
+   "sourceRow": 497
+  },
+  {
+   "sheet": "27_Annual_Indicators",
+   "column": "Facility_ID",
+   "pii": "No",
+   "sourceRow": 498
+  },
+  {
+   "sheet": "27_Annual_Indicators",
+   "column": "Catchment_Population",
+   "pii": "No",
+   "sourceRow": 499
+  },
+  {
+   "sheet": "27_Annual_Indicators",
+   "column": "ANC4_Coverage_Pct",
+   "pii": "No",
+   "sourceRow": 500
+  },
+  {
+   "sheet": "27_Annual_Indicators",
+   "column": "FIC_Coverage_Pct",
+   "pii": "No",
+   "sourceRow": 501
+  },
+  {
+   "sheet": "27_Annual_Indicators",
+   "column": "Modern_FP_Uptake_Pct",
+   "pii": "No",
+   "sourceRow": 502
+  },
+  {
+   "sheet": "27_Annual_Indicators",
+   "column": "HTN_Control_Rate_Pct",
+   "pii": "No",
+   "sourceRow": 503
+  },
+  {
+   "sheet": "27_Annual_Indicators",
+   "column": "DM_Control_Rate_Pct",
+   "pii": "No",
+   "sourceRow": 504
+  },
+  {
+   "sheet": "27_Annual_Indicators",
+   "column": "OPD_Visits_Per_Capita",
+   "pii": "No",
+   "sourceRow": 505
+  },
+  {
+   "sheet": "27_Annual_Indicators",
+   "column": "OOP_Payment_Pct",
+   "pii": "No",
+   "sourceRow": 506
+  },
+  {
+   "sheet": "27_Annual_Indicators",
+   "column": "Staff_Turnover_Pct",
+   "pii": "No",
+   "sourceRow": 507
+  },
+  {
+   "sheet": "27_Annual_Indicators",
+   "column": "Budget_Received_vs_Planned_Pct",
+   "pii": "No",
+   "sourceRow": 508
+  },
+  {
+   "sheet": "27_Annual_Indicators",
+   "column": "Mortality_Events_Reviewed_N",
+   "pii": "No",
+   "sourceRow": 509
+  },
+  {
+   "sheet": "27_Annual_Indicators",
+   "column": "Data_Collector",
+   "pii": "No",
+   "sourceRow": 510
+  },
+  {
+   "sheet": "27_Annual_Indicators",
+   "column": "Verification_Status",
+   "pii": "No",
+   "sourceRow": 511
+  },
+  {
+   "sheet": "27_Annual_Indicators",
+   "column": "Notes",
+   "pii": "No",
+   "sourceRow": 512
+  },
+  {
+   "sheet": "29_Action_Plan",
+   "column": "Action_ID",
+   "pii": "No",
+   "sourceRow": 513
+  },
+  {
+   "sheet": "29_Action_Plan",
+   "column": "Facility_ID",
+   "pii": "No",
+   "sourceRow": 514
+  },
+  {
+   "sheet": "29_Action_Plan",
+   "column": "Region",
+   "pii": "No",
+   "sourceRow": 515
+  },
+  {
+   "sheet": "29_Action_Plan",
+   "column": "District",
+   "pii": "No",
+   "sourceRow": 516
+  },
+  {
+   "sheet": "29_Action_Plan",
+   "column": "Problem",
+   "pii": "No",
+   "sourceRow": 517
+  },
+  {
+   "sheet": "29_Action_Plan",
+   "column": "Indicator_ID",
+   "pii": "No",
+   "sourceRow": 518
+  },
+  {
+   "sheet": "29_Action_Plan",
+   "column": "Baseline",
+   "pii": "No",
+   "sourceRow": 519
+  },
+  {
+   "sheet": "29_Action_Plan",
+   "column": "Target",
+   "pii": "No",
+   "sourceRow": 520
+  },
+  {
+   "sheet": "29_Action_Plan",
+   "column": "Root_Cause",
+   "pii": "No",
+   "sourceRow": 521
+  },
+  {
+   "sheet": "29_Action_Plan",
+   "column": "Intervention",
+   "pii": "No",
+   "sourceRow": 522
+  },
+  {
+   "sheet": "29_Action_Plan",
+   "column": "Responsible_Person",
+   "pii": "No",
+   "sourceRow": 523
+  },
+  {
+   "sheet": "29_Action_Plan",
+   "column": "Responsible_Level",
+   "pii": "No",
+   "sourceRow": 524
+  },
+  {
+   "sheet": "29_Action_Plan",
+   "column": "Required_Resources",
+   "pii": "No",
+   "sourceRow": 525
+  },
+  {
+   "sheet": "29_Action_Plan",
+   "column": "Budget",
+   "pii": "No",
+   "sourceRow": 526
+  },
+  {
+   "sheet": "29_Action_Plan",
+   "column": "Start_Date",
+   "pii": "No",
+   "sourceRow": 527
+  },
+  {
+   "sheet": "29_Action_Plan",
+   "column": "Due_Date",
+   "pii": "No",
+   "sourceRow": 528
+  },
+  {
+   "sheet": "29_Action_Plan",
+   "column": "Status",
+   "pii": "No",
+   "sourceRow": 529
+  },
+  {
+   "sheet": "29_Action_Plan",
+   "column": "Completion_Percentage",
+   "pii": "No",
+   "sourceRow": 530
+  },
+  {
+   "sheet": "29_Action_Plan",
+   "column": "Verification_Method",
+   "pii": "No",
+   "sourceRow": 531
+  },
+  {
+   "sheet": "29_Action_Plan",
+   "column": "Verification_Date",
+   "pii": "No",
+   "sourceRow": 532
+  },
+  {
+   "sheet": "29_Action_Plan",
+   "column": "Evidence",
+   "pii": "No",
+   "sourceRow": 533
+  },
+  {
+   "sheet": "29_Action_Plan",
+   "column": "Supervisor_Comments",
+   "pii": "No",
+   "sourceRow": 534
+  },
+  {
+   "sheet": "29_Action_Plan",
+   "column": "Escalation_Required",
+   "pii": "No",
+   "sourceRow": 535
+  },
+  {
+   "sheet": "28_Quality_Improvement",
+   "column": "Project_ID",
+   "pii": "No",
+   "sourceRow": 536
+  },
+  {
+   "sheet": "28_Quality_Improvement",
+   "column": "Facility_ID",
+   "pii": "No",
+   "sourceRow": 537
+  },
+  {
+   "sheet": "28_Quality_Improvement",
+   "column": "Problem_Statement",
+   "pii": "No",
+   "sourceRow": 538
+  },
+  {
+   "sheet": "28_Quality_Improvement",
+   "column": "Change_Idea",
+   "pii": "No",
+   "sourceRow": 539
+  },
+  {
+   "sheet": "28_Quality_Improvement",
+   "column": "Prediction",
+   "pii": "No",
+   "sourceRow": 540
+  },
+  {
+   "sheet": "28_Quality_Improvement",
+   "column": "Measurement_Plan",
+   "pii": "No",
+   "sourceRow": 541
+  },
+  {
+   "sheet": "28_Quality_Improvement",
+   "column": "Linked_Indicator_ID",
+   "pii": "No",
+   "sourceRow": 542
+  },
+  {
+   "sheet": "28_Quality_Improvement",
+   "column": "Baseline_Value",
+   "pii": "No",
+   "sourceRow": 543
+  },
+  {
+   "sheet": "28_Quality_Improvement",
+   "column": "Target_Value",
+   "pii": "No",
+   "sourceRow": 544
+  },
+  {
+   "sheet": "28_Quality_Improvement",
+   "column": "Test_Start",
+   "pii": "No",
+   "sourceRow": 545
+  },
+  {
+   "sheet": "28_Quality_Improvement",
+   "column": "Test_End",
+   "pii": "No",
+   "sourceRow": 546
+  },
+  {
+   "sheet": "28_Quality_Improvement",
+   "column": "Result",
+   "pii": "No",
+   "sourceRow": 547
+  },
+  {
+   "sheet": "28_Quality_Improvement",
+   "column": "Decision",
+   "pii": "No",
+   "sourceRow": 548
+  },
+  {
+   "sheet": "28_Quality_Improvement",
+   "column": "Status",
+   "pii": "No",
+   "sourceRow": 549
+  },
+  {
+   "sheet": "28_Quality_Improvement",
+   "column": "Notes",
+   "pii": "No",
+   "sourceRow": 550
+  },
+  {
+   "sheet": "30_Supervision_Visits",
+   "column": "Visit_ID",
+   "pii": "No",
+   "sourceRow": 551
+  },
+  {
+   "sheet": "30_Supervision_Visits",
+   "column": "Facility_ID",
+   "pii": "No",
+   "sourceRow": 552
+  },
+  {
+   "sheet": "30_Supervision_Visits",
+   "column": "Visit_Date",
+   "pii": "No",
+   "sourceRow": 553
+  },
+  {
+   "sheet": "30_Supervision_Visits",
+   "column": "Visit_Type",
+   "pii": "No",
+   "sourceRow": 554
+  },
+  {
+   "sheet": "30_Supervision_Visits",
+   "column": "Team_Lead",
+   "pii": "No",
+   "sourceRow": 555
+  },
+  {
+   "sheet": "30_Supervision_Visits",
+   "column": "Checklist_Score_Pct",
+   "pii": "No",
+   "sourceRow": 556
+  },
+  {
+   "sheet": "30_Supervision_Visits",
+   "column": "Key_Findings",
+   "pii": "No",
+   "sourceRow": 557
+  },
+  {
+   "sheet": "30_Supervision_Visits",
+   "column": "Actions_Agreed",
+   "pii": "No",
+   "sourceRow": 558
+  },
+  {
+   "sheet": "30_Supervision_Visits",
+   "column": "Next_Visit_Due",
+   "pii": "No",
+   "sourceRow": 559
+  },
+  {
+   "sheet": "30_Supervision_Visits",
+   "column": "Report_Filed",
+   "pii": "No",
+   "sourceRow": 560
+  }
+ ],
+ "counts": {
+  "sheets": 48,
+  "tables": 25,
+  "indicators": 39,
+  "columns": 554
+ },
+ "source": {
+  "fileName": "PHC_MIS_Workbook_v2.0_DEMO.xlsx",
+  "sha256": "e6eb3716d36fad511038511c5af8873d4cbdb20966066f302b00c30dc3181383",
+  "bytes": 764438,
+  "importedAt": "2026-08-12T17:11:36.844Z",
+  "importerVersion": "2.0.0"
+ }
+}

@@ -8,7 +8,8 @@
     "import:directory": "node tools/import-directory.mjs",
     "import:assessment": "node tools/import-assessment.mjs",
     "import:monitoring": "node tools/import-monitoring.mjs",
-    "test": "node --test tools/directory-utils.test.mjs tools/assessment.test.mjs tools/monitoring.test.mjs"
+    "import:mis-v2": "node tools/import-mis-v2.mjs",
+    "test": "node --test tools/directory-utils.test.mjs tools/assessment.test.mjs tools/monitoring.test.mjs tools/mis-v2.test.mjs"
   },
   "dependencies": {
     "dexie": "^4.0.8",

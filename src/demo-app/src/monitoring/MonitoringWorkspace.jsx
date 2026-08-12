@@ -18,6 +18,7 @@ import {
   recordImportBatch, listImportBatches, downloadCsv, today, computeAndStoreScorecard,
 } from './monitoring-store.js';
 import { loadTrainingData, SEEDED_ERRORS, TRAINING_LABEL } from './monitoring-training.js';
+import { v2Manifest, v2Schema, getCleanMonthlyReports, logCorrection, savePdsaCycle, saveQuarterlyQuality, verifyMonthlyReport } from './mis-v2-store.js';
 
 const TABS = [
   ['overview', '📊', 'نظرة عامة', 'Overview'],
@@ -27,6 +28,7 @@ const TABS = [
   ['dashboards', '📈', 'اللوحات', 'Dashboards'],
   ['data', '🔁', 'الاستيراد والتصدير', 'Import & export'],
   ['config', '⚙️', 'الإعدادات المعتمدة', 'Governed settings'],
+  ['mis2', '🧭', 'نظام MIS 2.0', 'MIS v2.0'],
 ];
 
 export default function MonitoringWorkspace({ t, lang, currentFacility }) {
@@ -73,6 +75,7 @@ export default function MonitoringWorkspace({ t, lang, currentFacility }) {
         level={dashLevel} onLevelChange={setDashLevel} />}
       {tab === 'data' && <ImportExport t={t} lang={lang} facilities={facilities} config={config} />}
       {tab === 'config' && <GovernedConfig t={t} config={config} onChanged={async () => setConfig(await getActiveConfig())} />}
+      {tab === 'mis2' && <MisV2Workspace t={t} facilities={facilities} />}
 
       {needsFacility && !facility && (
         <div className="card"><EmptyState icon="🏥"
@@ -92,6 +95,60 @@ export default function MonitoringWorkspace({ t, lang, currentFacility }) {
       )}
     </>
   );
+}
+
+// MIS v2 implementation surface: retains the v1.1 entry system while adding
+// the design document's verified clean layer, quarterly quality, PDSA and an
+// immutable correction log. The v2 workbook is schema-only: no demo row is
+// presented as operational data.
+function MisV2Workspace({ t, facilities }) {
+  const [state, setState] = useState({ clean: [], pdsa: [], qtr: [], error: null });
+  const [facilityId, setFacilityId] = useState('');
+  const [reviewer, setReviewer] = useState('');
+  const [reportId, setReportId] = useState('');
+  const [pdsa, setPdsa] = useState({ problemStatement: '', changeIdea: '', decision: 'Adapt', status: 'In progress' });
+  const [quarter, setQuarter] = useState('');
+  const refresh = async () => {
+    const [clean, pdsaRows, qtr] = await Promise.all([getCleanMonthlyReports(), db.misV2PdsaCycles.toArray(), db.misV2QuarterlyQuality.toArray()]);
+    setState({ clean, pdsa: pdsaRows, qtr, error: null });
+  };
+  useEffect(() => { refresh(); }, []);
+  const monthlyReports = useMemo(() => [], []); // selection is loaded on demand below
+  const [reports, setReports] = useState([]);
+  useEffect(() => { db.monthlyServiceReports.toArray().then(setReports); }, [state.clean.length]);
+  const selected = facilities.find(f => f.id === facilityId);
+  return <>
+    <div className="card mon-demo-note">
+      <b>🧭 {t('تكامل MIS 2.0', 'MIS v2.0 integration')}</b><br />
+      {t('صُمم من مصنف وزارة الصحة v2.0 كمخطط وبيانات وصفية فقط. بيانات المصنف التجريبية الخيالية غير محمّلة. طبقة النظافة تقبل حصراً التقارير التي تحققت منها المديرية.',
+        'Built from the MoH v2.0 workbook as schema and metadata only. Its fictitious demo records are not loaded. The clean layer admits only district-verified reports.')}
+      <div className="muted mono" style={{ marginTop: 6 }}>{v2Manifest.fileName} · SHA-256 {v2Manifest.sha256?.slice(0, 16)}… · {v2Schema.counts?.tables} {t('جداول إدخال', 'entry tables')}</div>
+    </div>
+    <div className="grid4" style={{ marginBottom: 12 }}>
+      <div className="tile"><div className="num">{state.clean.length}</div><div className="lbl">{t('صفوف الطبقة النظيفة', 'Clean-layer rows')}</div></div>
+      <div className="tile"><div className="num">{state.qtr.length}</div><div className="lbl">{t('سجلات الجودة الفصلية', 'Quarterly quality records')}</div></div>
+      <div className="tile"><div className="num">{state.pdsa.length}</div><div className="lbl">{t('دورات PDSA', 'PDSA cycles')}</div></div>
+      <div className="tile"><div className="num">{v2Schema.dictionary?.length || 0}</div><div className="lbl">{t('مؤشرات موثقة', 'Documented indicators')}</div></div>
+    </div>
+    <div className="card">
+      <h3>{t('اعتماد التقرير الشهري → طبقة النظافة', 'Verify monthly report → clean layer')}</h3>
+      <div className="muted">{t('لا تظهر التقارير في تحليلات MIS v2 إلا إذا كانت الحالة «متحقق منه» و Data_Verified = Yes. لا يحرر هذا الإجراء السجل الخام.', 'Reports enter MIS v2 analysis only when status is verified and Data_Verified is Yes. This action never edits the raw record.')}</div>
+      <div className="grid4" style={{ marginTop: 10 }}>
+        <div><label>{t('التقرير', 'Report')}</label><select value={reportId} onChange={e => setReportId(e.target.value)}><option value="">{t('اختر', 'Select')}</option>{reports.filter(r => r.status !== 'verified').map(r => <option value={r.id} key={r.id}>{r.reportingMonth} · {facilities.find(f => f.id === r.facilityId)?.nameAr || r.facilityId}</option>)}</select></div>
+        <div><label>{t('مراجع المديرية', 'District reviewer')}</label><input value={reviewer} onChange={e => setReviewer(e.target.value)} /></div>
+        <div style={{ alignSelf: 'end' }}><button className="btn" disabled={!reportId || !reviewer.trim()} onClick={async () => { try { await verifyMonthlyReport(reportId, reviewer); await refresh(); setReportId(''); } catch (e) { setState(s => ({ ...s, error: e.message })); } }}>{t('تحقق وأدخل الطبقة النظيفة', 'Verify & admit to clean layer')}</button></div>
+      </div>
+    </div>
+    <div className="card">
+      <h3>{t('الجودة الفصلية', 'Quarterly quality')}</h3>
+      <div className="grid4"><div><label>{t('المرفق', 'Facility')}</label><select value={facilityId} onChange={e => setFacilityId(e.target.value)}><option value="">{t('اختر', 'Select')}</option>{facilities.map(f => <option key={f.id} value={f.id}>{f.nameAr || f.nameEn}</option>)}</select></div><div><label>{t('الربع', 'Quarter')}</label><input placeholder="2026-Q1" value={quarter} onChange={e => setQuarter(e.target.value)} /></div><div style={{ alignSelf: 'end' }}><button className="btn secondary" disabled={!facilityId || !quarter} onClick={async () => { try { await saveQuarterlyQuality({ facilityId, reportingQuarter: quarter, values: {}, status: 'draft' }); await refresh(); setQuarter(''); } catch (e) { setState(s => ({ ...s, error: e.message })); } }}>{t('حفظ مسودة', 'Save draft')}</button></div></div>
+    </div>
+    <div className="card">
+      <h3>{t('دورة التحسين PDSA', 'PDSA improvement cycle')}</h3>
+      <div className="grid4"><div><label>{t('المرفق', 'Facility')}</label><select value={facilityId} onChange={e => setFacilityId(e.target.value)}><option value="">{t('اختر', 'Select')}</option>{facilities.map(f => <option key={f.id} value={f.id}>{f.nameAr || f.nameEn}</option>)}</select></div><div><label>{t('المشكلة', 'Problem')}</label><input value={pdsa.problemStatement} onChange={e => setPdsa({ ...pdsa, problemStatement: e.target.value })} /></div><div><label>{t('فكرة التغيير', 'Change idea')}</label><input value={pdsa.changeIdea} onChange={e => setPdsa({ ...pdsa, changeIdea: e.target.value })} /></div><div style={{ alignSelf: 'end' }}><button className="btn secondary" disabled={!facilityId || !pdsa.problemStatement || !pdsa.changeIdea} onClick={async () => { try { await savePdsaCycle({ facilityId, ...pdsa }); await refresh(); setPdsa({ problemStatement: '', changeIdea: '', decision: 'Adapt', status: 'In progress' }); } catch (e) { setState(s => ({ ...s, error: e.message })); } }}>{t('حفظ دورة', 'Save cycle')}</button></div></div>
+    </div>
+    {state.error && <div className="mon-err">⚠ {state.error}</div>}
+  </>;
 }
 
 // ---------------------------------------------------------------------------

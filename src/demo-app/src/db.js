@@ -57,6 +57,18 @@ db.version(4).stores({
   monitoringAuditEvents: '++seq, entityType, entityId, at, action',
   monitoringMetadata: 'key',
 });
+// v5 — MIS v2 workflow extensions. These tables implement the workbook's
+// verified-data boundary, quarterly quality/PDSA cycles, and correction audit
+// trail without changing any v1.1 monitoring records.
+db.version(5).stores({
+  misV2Definitions: 'key',
+  misV2QuarterlyQuality: 'id, facilityId, reportingQuarter, status, [facilityId+reportingQuarter]',
+  misV2AnnualIndicators: 'id, facilityId, year, status, [facilityId+year]',
+  misV2PdsaCycles: 'id, projectId, facilityId, status, linkedIndicatorId',
+  misV2Corrections: 'id, entityType, entityId, at, facilityId',
+  misV2ApprovalEvents: '++seq, entityType, entityId, at, action',
+  misV2Metadata: 'key',
+});
 
 const uid = () => crypto.randomUUID();
 const daysAgo = n => new Date(Date.now() - n * 86400000).toISOString().slice(0, 10);

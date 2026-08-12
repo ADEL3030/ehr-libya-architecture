@@ -10,6 +10,7 @@ import AssessmentWorkspace from './assessment/AssessmentWorkspace.jsx';
 import { seedAssessmentDefinitionsIfNeeded } from './assessment/assessment-store.js';
 import MonitoringWorkspace from './monitoring/MonitoringWorkspace.jsx';
 import { seedMonitoringIfNeeded } from './monitoring/monitoring-store.js';
+import { seedMisV2IfNeeded } from './monitoring/mis-v2-store.js';
 
 const ROLES = [
   { id: 'clerk', ar: 'موظف تسجيل', en: 'Registration clerk' },
@@ -33,6 +34,7 @@ export default function App() {
       await seedDirectoryIfNeeded();
       await seedAssessmentDefinitionsIfNeeded();
       await seedMonitoringIfNeeded();
+      await seedMisV2IfNeeded();
       await refreshFacility();
       setReady(true);
     })();
