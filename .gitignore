@@ -1,0 +1,13 @@
+# Source workbooks and survey instruments stay local only — this repo is published
+# verbatim via GitHub Pages, and the facility workbook contains personal contact
+# details (manager names/phones). The importers read from here; only reviewed,
+# de-identified JSON is committed.
+#   source-data/                    facility directory workbook
+#   source-data/phc-assessment/     I-01 / I-07 XLSForms, budget model, R starter
+source-data/
+node_modules/
+
+# Never commit completed submissions or exported survey data.
+*_submissions.csv
+*_exit_interviews*.csv
+phc_facility_assessments_*.csv

@@ -3,5 +3,7 @@ import react from '@vitejs/plugin-react';
 export default defineConfig({
   base: './',
   plugins: [react()],
-  build: { outDir: '../site/demo', emptyOutDir: true },
+  // Build straight into the folder GitHub Pages serves (repo-root /demo) so a
+  // build can never diverge from what the landing page links to.
+  build: { outDir: '../../demo', emptyOutDir: true },
 });

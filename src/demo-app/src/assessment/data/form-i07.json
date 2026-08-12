@@ -1,0 +1,1158 @@
+{
+ "formId": "phc_i07_exit_interview",
+ "formVersion": "2026080801",
+ "title": "PHC Assessment — Patient Exit Interview (I-07)",
+ "defaultLanguage": "English (en)",
+ "questions": [
+  {
+   "name": "starttime",
+   "type": "start",
+   "depth": 0,
+   "required": false,
+   "sourceRow": 2
+  },
+  {
+   "name": "endtime",
+   "type": "end",
+   "depth": 0,
+   "required": false,
+   "sourceRow": 3
+  },
+  {
+   "name": "today",
+   "type": "today",
+   "depth": 0,
+   "required": false,
+   "sourceRow": 4
+  },
+  {
+   "name": "enum_id",
+   "type": "text",
+   "depth": 0,
+   "labels": {
+    "en": "Enumerator ID",
+    "ar": "رمز الباحث الميداني"
+   },
+   "required": true,
+   "sourceRow": 5
+  },
+  {
+   "name": "facility_id",
+   "type": "text",
+   "depth": 0,
+   "labels": {
+    "en": "Facility ID",
+    "ar": "رمز المرفق"
+   },
+   "required": true,
+   "sourceRow": 6
+  },
+  {
+   "name": "intro",
+   "type": "note",
+   "depth": 0,
+   "labels": {
+    "en": "Read: We are asking patients about their visit today to improve services. No names are recorded. You may skip any question or stop at any time. It takes about 5 minutes.",
+    "ar": "اقرأ: نسأل المراجعين عن زيارتهم اليوم بهدف تحسين الخدمات. لا نسجل أي أسماء، ويمكنك تجاوز أي سؤال أو التوقف في أي وقت. تستغرق المقابلة نحو ٥ دقائق."
+   },
+   "required": false,
+   "sourceRow": 7
+  },
+  {
+   "name": "consent",
+   "type": "select_one",
+   "listName": "yesno",
+   "depth": 0,
+   "labels": {
+    "en": "Do you agree to participate?",
+    "ar": "هل توافق على المشاركة؟"
+   },
+   "required": true,
+   "sourceRow": 8
+  },
+  {
+   "name": "sex",
+   "type": "select_one",
+   "listName": "sex",
+   "depth": 0,
+   "labels": {
+    "en": "Respondent sex",
+    "ar": "جنس المستجيب"
+   },
+   "required": true,
+   "relevant": "${consent}='yes'",
+   "sourceRow": 9
+  },
+  {
+   "name": "age",
+   "type": "integer",
+   "depth": 0,
+   "labels": {
+    "en": "Respondent age (years)",
+    "ar": "عمر المستجيب (سنوات)"
+   },
+   "required": true,
+   "relevant": "${consent}='yes'",
+   "constraint": ". >= 15 and . <= 110",
+   "constraintMessages": {
+    "en": "15–110 (interview adults only)",
+    "ar": "من ١٥ إلى ١١٠ (البالغون فقط)"
+   },
+   "sourceRow": 10
+  },
+  {
+   "name": "for_child",
+   "type": "select_one",
+   "listName": "yesno",
+   "depth": 0,
+   "labels": {
+    "en": "Was this visit for a child under 5?",
+    "ar": "هل كانت الزيارة لطفل دون الخامسة؟"
+   },
+   "required": true,
+   "relevant": "${consent}='yes'",
+   "sourceRow": 11
+  },
+  {
+   "name": "wait_time",
+   "type": "select_one",
+   "listName": "wait",
+   "depth": 0,
+   "labels": {
+    "en": "How long did you wait to be seen?",
+    "ar": "كم انتظرت قبل الكشف؟"
+   },
+   "required": true,
+   "relevant": "${consent}='yes'",
+   "sourceRow": 12
+  },
+  {
+   "name": "meds_prescribed",
+   "type": "select_one",
+   "listName": "yesno",
+   "depth": 0,
+   "labels": {
+    "en": "Were you prescribed any medicines today?",
+    "ar": "هل وُصفت لك أدوية اليوم؟"
+   },
+   "required": true,
+   "relevant": "${consent}='yes'",
+   "sourceRow": 13
+  },
+  {
+   "name": "meds_received",
+   "type": "select_one",
+   "listName": "agree4",
+   "depth": 0,
+   "labels": {
+    "en": "Did you receive ALL of them from this facility?",
+    "ar": "هل استلمتها كلها من هذا المرفق؟"
+   },
+   "required": true,
+   "relevant": "${consent}='yes' and ${meds_prescribed}='yes'",
+   "sourceRow": 14
+  },
+  {
+   "name": "payment",
+   "type": "select_one",
+   "listName": "payto",
+   "depth": 0,
+   "labels": {
+    "en": "Did you pay anything today for this visit?",
+    "ar": "هل دفعت أي مبلغ اليوم مقابل هذه الزيارة؟"
+   },
+   "hints": {
+    "en": "Neutral tone; explain answers are anonymous.",
+    "ar": "بنبرة محايدة؛ وضّح أن الإجابات دون أسماء."
+   },
+   "required": true,
+   "relevant": "${consent}='yes'",
+   "sourceRow": 15
+  },
+  {
+   "name": "respect",
+   "type": "select_one",
+   "listName": "agree4",
+   "depth": 0,
+   "labels": {
+    "en": "Were you treated with respect?",
+    "ar": "هل عُوملت باحترام؟"
+   },
+   "required": true,
+   "relevant": "${consent}='yes'",
+   "sourceRow": 16
+  },
+  {
+   "name": "privacy",
+   "type": "select_one",
+   "listName": "agree4",
+   "depth": 0,
+   "labels": {
+    "en": "Was your consultation private?",
+    "ar": "هل كان الكشف في خصوصية؟"
+   },
+   "required": true,
+   "relevant": "${consent}='yes'",
+   "sourceRow": 17
+  },
+  {
+   "name": "explained",
+   "type": "select_one",
+   "listName": "agree4",
+   "depth": 0,
+   "labels": {
+    "en": "Did you understand the explanation of your condition and treatment?",
+    "ar": "هل فهمت شرح حالتك وعلاجك؟"
+   },
+   "required": true,
+   "relevant": "${consent}='yes'",
+   "sourceRow": 18
+  },
+  {
+   "name": "involved",
+   "type": "select_one",
+   "listName": "agree4",
+   "depth": 0,
+   "labels": {
+    "en": "Were you involved in decisions about your care?",
+    "ar": "هل أُشركت في القرارات المتعلقة برعايتك؟"
+   },
+   "required": true,
+   "relevant": "${consent}='yes'",
+   "sourceRow": 19
+  },
+  {
+   "name": "knows_return",
+   "type": "select_one",
+   "listName": "yesno",
+   "depth": 0,
+   "labels": {
+    "en": "Do you know when/why to return?",
+    "ar": "هل تعرف متى ولماذا تعود للمراجعة؟"
+   },
+   "required": true,
+   "relevant": "${consent}='yes'",
+   "sourceRow": 20
+  },
+  {
+   "name": "recommend",
+   "type": "select_one",
+   "listName": "agree4",
+   "depth": 0,
+   "labels": {
+    "en": "Would you recommend this facility to family?",
+    "ar": "هل تنصح أهلك بهذا المرفق؟"
+   },
+   "required": true,
+   "relevant": "${consent}='yes'",
+   "sourceRow": 21
+  },
+  {
+   "name": "satisfaction",
+   "type": "select_one",
+   "listName": "sat5",
+   "depth": 0,
+   "labels": {
+    "en": "Overall, how satisfied are you with today’s visit?",
+    "ar": "بشكل عام، ما مدى رضاك عن زيارة اليوم؟"
+   },
+   "required": true,
+   "relevant": "${consent}='yes'",
+   "sourceRow": 22
+  },
+  {
+   "name": "improve_one",
+   "type": "text",
+   "depth": 0,
+   "labels": {
+    "en": "What ONE thing should this facility improve first?",
+    "ar": "ما الشيء الواحد الذي يجب أن يحسّنه هذا المرفق أولاً؟"
+   },
+   "required": false,
+   "relevant": "${consent}='yes'",
+   "sourceRow": 23
+  },
+  {
+   "name": "thanks",
+   "type": "note",
+   "depth": 0,
+   "labels": {
+    "en": "Thank the respondent for their time.",
+    "ar": "اشكر المستجيب على وقته."
+   },
+   "required": false,
+   "relevant": "${consent}='yes'",
+   "sourceRow": 24
+  }
+ ],
+ "choices": {
+  "yesno": [
+   {
+    "name": "yes",
+    "labels": {
+     "en": "Yes",
+     "ar": "نعم"
+    },
+    "sourceRow": 2
+   },
+   {
+    "name": "no",
+    "labels": {
+     "en": "No",
+     "ar": "لا"
+    },
+    "sourceRow": 3
+   }
+  ],
+  "ynu": [
+   {
+    "name": "yes",
+    "labels": {
+     "en": "Yes",
+     "ar": "نعم"
+    },
+    "sourceRow": 4
+   },
+   {
+    "name": "no",
+    "labels": {
+     "en": "No",
+     "ar": "لا"
+    },
+    "sourceRow": 5
+   },
+   {
+    "name": "unknown",
+    "labels": {
+     "en": "Unknown",
+     "ar": "غير معروف"
+    },
+    "sourceRow": 6
+   },
+   {
+    "name": "na",
+    "labels": {
+     "en": "Not applicable",
+     "ar": "لا ينطبق"
+    },
+    "sourceRow": 7
+   }
+  ],
+  "yndoc": [
+   {
+    "name": "yes_seen",
+    "labels": {
+     "en": "Yes — document seen",
+     "ar": "نعم — تمت معاينة الوثيقة"
+    },
+    "sourceRow": 8
+   },
+   {
+    "name": "yes_rep",
+    "labels": {
+     "en": "Yes — reported, not seen",
+     "ar": "نعم — بالإفادة دون معاينة"
+    },
+    "sourceRow": 9
+   },
+   {
+    "name": "no",
+    "labels": {
+     "en": "No",
+     "ar": "لا"
+    },
+    "sourceRow": 10
+   }
+  ],
+  "func3": [
+   {
+    "name": "func",
+    "labels": {
+     "en": "Available and functional",
+     "ar": "متوفر ويعمل"
+    },
+    "sourceRow": 11
+   },
+   {
+    "name": "notfunc",
+    "labels": {
+     "en": "Available, not functional",
+     "ar": "متوفر ولا يعمل"
+    },
+    "sourceRow": 12
+   },
+   {
+    "name": "notavail",
+    "labels": {
+     "en": "Not available",
+     "ar": "غير متوفر"
+    },
+    "sourceRow": 13
+   }
+  ],
+  "region": [
+   {
+    "name": "west",
+    "labels": {
+     "en": "West",
+     "ar": "المنطقة الغربية"
+    },
+    "sourceRow": 14
+   },
+   {
+    "name": "east",
+    "labels": {
+     "en": "East",
+     "ar": "المنطقة الشرقية"
+    },
+    "sourceRow": 15
+   },
+   {
+    "name": "south",
+    "labels": {
+     "en": "South",
+     "ar": "المنطقة الجنوبية"
+    },
+    "sourceRow": 16
+   }
+  ],
+  "district": [
+   {
+    "name": "tripoli",
+    "labels": {
+     "en": "Tripoli",
+     "ar": "طرابلس"
+    },
+    "extra": {
+     "region": "west"
+    },
+    "sourceRow": 17
+   },
+   {
+    "name": "zawiya",
+    "labels": {
+     "en": "Zawiya",
+     "ar": "الزاوية"
+    },
+    "extra": {
+     "region": "west"
+    },
+    "sourceRow": 18
+   },
+   {
+    "name": "misrata",
+    "labels": {
+     "en": "Misrata",
+     "ar": "مصراتة"
+    },
+    "extra": {
+     "region": "west"
+    },
+    "sourceRow": 19
+   },
+   {
+    "name": "benghazi",
+    "labels": {
+     "en": "Benghazi",
+     "ar": "بنغازي"
+    },
+    "extra": {
+     "region": "east"
+    },
+    "sourceRow": 20
+   },
+   {
+    "name": "albayda",
+    "labels": {
+     "en": "Albayda",
+     "ar": "البيضاء"
+    },
+    "extra": {
+     "region": "east"
+    },
+    "sourceRow": 21
+   },
+   {
+    "name": "sebha",
+    "labels": {
+     "en": "Sebha",
+     "ar": "سبها"
+    },
+    "extra": {
+     "region": "south"
+    },
+    "sourceRow": 22
+   },
+   {
+    "name": "murzuq",
+    "labels": {
+     "en": "Murzuq",
+     "ar": "مرزق"
+    },
+    "extra": {
+     "region": "south"
+    },
+    "sourceRow": 23
+   }
+  ],
+  "level": [
+   {
+    "name": "hp",
+    "labels": {
+     "en": "Health post / unit",
+     "ar": "وحدة/نقطة صحية"
+    },
+    "sourceRow": 24
+   },
+   {
+    "name": "hc",
+    "labels": {
+     "en": "Health centre",
+     "ar": "مركز صحي"
+    },
+    "sourceRow": 25
+   },
+   {
+    "name": "chc",
+    "labels": {
+     "en": "Comprehensive health centre",
+     "ar": "مركز صحي شامل"
+    },
+    "sourceRow": 26
+   },
+   {
+    "name": "poly",
+    "labels": {
+     "en": "Polyclinic",
+     "ar": "مجمع عيادات"
+    },
+    "sourceRow": 27
+   },
+   {
+    "name": "hosp",
+    "labels": {
+     "en": "Rural/district hospital",
+     "ar": "مستشفى ريفي/بلدية"
+    },
+    "sourceRow": 28
+   }
+  ],
+  "owner": [
+   {
+    "name": "public",
+    "labels": {
+     "en": "Public (MoH)",
+     "ar": "حكومي (وزارة الصحة)"
+    },
+    "sourceRow": 29
+   },
+   {
+    "name": "private",
+    "labels": {
+     "en": "Private",
+     "ar": "خاص"
+    },
+    "sourceRow": 30
+   },
+   {
+    "name": "ngo",
+    "labels": {
+     "en": "NGO / charitable",
+     "ar": "أهلي/خيري"
+    },
+    "sourceRow": 31
+   },
+   {
+    "name": "other",
+    "labels": {
+     "en": "Other",
+     "ar": "أخرى"
+    },
+    "sourceRow": 32
+   }
+  ],
+  "ur": [
+   {
+    "name": "urban",
+    "labels": {
+     "en": "Urban",
+     "ar": "حضري"
+    },
+    "sourceRow": 33
+   },
+   {
+    "name": "rural",
+    "labels": {
+     "en": "Rural",
+     "ar": "ريفي"
+    },
+    "sourceRow": 34
+   }
+  ],
+  "status": [
+   {
+    "name": "functional",
+    "labels": {
+     "en": "Functional",
+     "ar": "يعمل"
+    },
+    "sourceRow": 35
+   },
+   {
+    "name": "partial",
+    "labels": {
+     "en": "Partially functional",
+     "ar": "يعمل جزئياً"
+    },
+    "sourceRow": 36
+   },
+   {
+    "name": "closed",
+    "labels": {
+     "en": "Closed",
+     "ar": "مغلق"
+    },
+    "sourceRow": 37
+   },
+   {
+    "name": "notfound",
+    "labels": {
+     "en": "Not found / does not exist",
+     "ar": "غير موجود"
+    },
+    "sourceRow": 38
+   }
+  ],
+  "closed_reason": [
+   {
+    "name": "staff",
+    "labels": {
+     "en": "No staff",
+     "ar": "لا توجد كوادر"
+    },
+    "sourceRow": 39
+   },
+   {
+    "name": "damage",
+    "labels": {
+     "en": "Building damaged/unsafe",
+     "ar": "المبنى متضرر/غير آمن"
+    },
+    "sourceRow": 40
+   },
+   {
+    "name": "supplies",
+    "labels": {
+     "en": "No supplies/utilities",
+     "ar": "لا إمدادات/خدمات"
+    },
+    "sourceRow": 41
+   },
+   {
+    "name": "security",
+    "labels": {
+     "en": "Security situation",
+     "ar": "الوضع الأمني"
+    },
+    "sourceRow": 42
+   },
+   {
+    "name": "admin",
+    "labels": {
+     "en": "Administrative decision",
+     "ar": "قرار إداري"
+    },
+    "sourceRow": 43
+   },
+   {
+    "name": "other",
+    "labels": {
+     "en": "Other (specify)",
+     "ar": "أخرى (حدد)"
+    },
+    "sourceRow": 44
+   }
+  ],
+  "position": [
+   {
+    "name": "director",
+    "labels": {
+     "en": "Facility director/manager",
+     "ar": "مدير المرفق"
+    },
+    "sourceRow": 45
+   },
+   {
+    "name": "physician",
+    "labels": {
+     "en": "Physician in charge",
+     "ar": "الطبيب المسؤول"
+    },
+    "sourceRow": 46
+   },
+   {
+    "name": "nurse",
+    "labels": {
+     "en": "Senior nurse",
+     "ar": "رئيس التمريض"
+    },
+    "sourceRow": 47
+   },
+   {
+    "name": "admin",
+    "labels": {
+     "en": "Administrator",
+     "ar": "إداري"
+    },
+    "sourceRow": 48
+   },
+   {
+    "name": "other",
+    "labels": {
+     "en": "Other",
+     "ar": "أخرى"
+    },
+    "sourceRow": 49
+   }
+  ],
+  "water_src": [
+   {
+    "name": "piped",
+    "labels": {
+     "en": "Piped into facility",
+     "ar": "شبكة داخل المرفق"
+    },
+    "sourceRow": 50
+   },
+   {
+    "name": "tank",
+    "labels": {
+     "en": "Protected tank/trucked",
+     "ar": "خزان محمي/صهريج"
+    },
+    "sourceRow": 51
+   },
+   {
+    "name": "well",
+    "labels": {
+     "en": "Protected well/borehole",
+     "ar": "بئر محمية"
+    },
+    "sourceRow": 52
+   },
+   {
+    "name": "unprotected",
+    "labels": {
+     "en": "Unprotected source",
+     "ar": "مصدر غير محمي"
+    },
+    "sourceRow": 53
+   },
+   {
+    "name": "none",
+    "labels": {
+     "en": "No water source",
+     "ar": "لا يوجد مصدر ماء"
+    },
+    "sourceRow": 54
+   }
+  ],
+  "services": [
+   {
+    "name": "opd",
+    "labels": {
+     "en": "General outpatient care",
+     "ar": "العيادات الخارجية العامة"
+    },
+    "sourceRow": 55
+   },
+   {
+    "name": "imm",
+    "labels": {
+     "en": "Immunization",
+     "ar": "التطعيم"
+    },
+    "sourceRow": 56
+   },
+   {
+    "name": "anc",
+    "labels": {
+     "en": "Antenatal care",
+     "ar": "رعاية الحمل"
+    },
+    "sourceRow": 57
+   },
+   {
+    "name": "delivery",
+    "labels": {
+     "en": "Delivery care",
+     "ar": "رعاية الولادة"
+    },
+    "sourceRow": 58
+   },
+   {
+    "name": "pnc",
+    "labels": {
+     "en": "Postnatal care",
+     "ar": "رعاية ما بعد الولادة"
+    },
+    "sourceRow": 59
+   },
+   {
+    "name": "fp",
+    "labels": {
+     "en": "Family planning",
+     "ar": "تنظيم الأسرة"
+    },
+    "sourceRow": 60
+   },
+   {
+    "name": "child",
+    "labels": {
+     "en": "Child health (IMCI)",
+     "ar": "صحة الطفل"
+    },
+    "sourceRow": 61
+   },
+   {
+    "name": "nutrition",
+    "labels": {
+     "en": "Nutrition & growth monitoring",
+     "ar": "التغذية ومتابعة النمو"
+    },
+    "sourceRow": 62
+   },
+   {
+    "name": "ncd",
+    "labels": {
+     "en": "Hypertension & diabetes care",
+     "ar": "رعاية الضغط والسكري"
+    },
+    "sourceRow": 63
+   },
+   {
+    "name": "mh",
+    "labels": {
+     "en": "Mental health care",
+     "ar": "الصحة النفسية"
+    },
+    "sourceRow": 64
+   },
+   {
+    "name": "tb",
+    "labels": {
+     "en": "TB screening/referral",
+     "ar": "تقصي/إحالة السل"
+    },
+    "sourceRow": 65
+   },
+   {
+    "name": "hiv",
+    "labels": {
+     "en": "HIV testing",
+     "ar": "فحص فيروس نقص المناعة"
+    },
+    "sourceRow": 66
+   },
+   {
+    "name": "sti",
+    "labels": {
+     "en": "STI management",
+     "ar": "علاج الأمراض المنقولة جنسياً"
+    },
+    "sourceRow": 67
+   },
+   {
+    "name": "emergency",
+    "labels": {
+     "en": "Emergency & first aid",
+     "ar": "الطوارئ والإسعاف الأولي"
+    },
+    "sourceRow": 68
+   },
+   {
+    "name": "lab",
+    "labels": {
+     "en": "Laboratory services",
+     "ar": "خدمات المختبر"
+    },
+    "sourceRow": 69
+   },
+   {
+    "name": "outreach",
+    "labels": {
+     "en": "Outreach services",
+     "ar": "الخدمات المجتمعية الخارجية"
+    },
+    "sourceRow": 70
+   }
+  ],
+  "medlist": [
+   {
+    "name": "amoxdt",
+    "labels": {
+     "en": "Amoxicillin dispersible tablet",
+     "ar": "أموكسيسيلين أقراص قابلة للتشتت"
+    },
+    "sourceRow": 71
+   },
+   {
+    "name": "ors",
+    "labels": {
+     "en": "ORS + zinc",
+     "ar": "أملاح الإماهة + الزنك"
+    },
+    "sourceRow": 72
+   },
+   {
+    "name": "amlodipine",
+    "labels": {
+     "en": "Amlodipine",
+     "ar": "أملوديبين"
+    },
+    "sourceRow": 73
+   },
+   {
+    "name": "metformin",
+    "labels": {
+     "en": "Metformin",
+     "ar": "ميتفورمين"
+    },
+    "sourceRow": 74
+   },
+   {
+    "name": "insulin",
+    "labels": {
+     "en": "Insulin (any)",
+     "ar": "الإنسولين"
+    },
+    "sourceRow": 75
+   },
+   {
+    "name": "salbutamol",
+    "labels": {
+     "en": "Salbutamol inhaler",
+     "ar": "بخاخ سالبوتامول"
+    },
+    "sourceRow": 76
+   },
+   {
+    "name": "oxytocin",
+    "labels": {
+     "en": "Oxytocin",
+     "ar": "أوكسيتوسين"
+    },
+    "sourceRow": 77
+   },
+   {
+    "name": "mgso4",
+    "labels": {
+     "en": "Magnesium sulfate",
+     "ar": "كبريتات المغنيسيوم"
+    },
+    "sourceRow": 78
+   },
+   {
+    "name": "adrenaline",
+    "labels": {
+     "en": "Adrenaline (epinephrine)",
+     "ar": "الأدرينالين"
+    },
+    "sourceRow": 79
+   },
+   {
+    "name": "ferrous",
+    "labels": {
+     "en": "Ferrous salt + folic acid",
+     "ar": "الحديد + حمض الفوليك"
+    },
+    "sourceRow": 80
+   }
+  ],
+  "wait": [
+   {
+    "name": "lt30",
+    "labels": {
+     "en": "Less than 30 minutes",
+     "ar": "أقل من ٣٠ دقيقة"
+    },
+    "sourceRow": 81
+   },
+   {
+    "name": "w30_60",
+    "labels": {
+     "en": "30–60 minutes",
+     "ar": "٣٠–٦٠ دقيقة"
+    },
+    "sourceRow": 82
+   },
+   {
+    "name": "w60_120",
+    "labels": {
+     "en": "1–2 hours",
+     "ar": "ساعة إلى ساعتين"
+    },
+    "sourceRow": 83
+   },
+   {
+    "name": "gt120",
+    "labels": {
+     "en": "More than 2 hours",
+     "ar": "أكثر من ساعتين"
+    },
+    "sourceRow": 84
+   }
+  ],
+  "agree4": [
+   {
+    "name": "yes_always",
+    "labels": {
+     "en": "Yes, completely",
+     "ar": "نعم تماماً"
+    },
+    "sourceRow": 85
+   },
+   {
+    "name": "mostly",
+    "labels": {
+     "en": "Mostly",
+     "ar": "إلى حد كبير"
+    },
+    "sourceRow": 86
+   },
+   {
+    "name": "partly",
+    "labels": {
+     "en": "Partly",
+     "ar": "جزئياً"
+    },
+    "sourceRow": 87
+   },
+   {
+    "name": "no",
+    "labels": {
+     "en": "No",
+     "ar": "لا"
+    },
+    "sourceRow": 88
+   }
+  ],
+  "sat5": [
+   {
+    "name": "5",
+    "labels": {
+     "en": "Very satisfied",
+     "ar": "راضٍ جداً"
+    },
+    "sourceRow": 89
+   },
+   {
+    "name": "4",
+    "labels": {
+     "en": "Satisfied",
+     "ar": "راضٍ"
+    },
+    "sourceRow": 90
+   },
+   {
+    "name": "3",
+    "labels": {
+     "en": "Neutral",
+     "ar": "محايد"
+    },
+    "sourceRow": 91
+   },
+   {
+    "name": "2",
+    "labels": {
+     "en": "Dissatisfied",
+     "ar": "غير راضٍ"
+    },
+    "sourceRow": 92
+   },
+   {
+    "name": "1",
+    "labels": {
+     "en": "Very dissatisfied",
+     "ar": "غير راضٍ إطلاقاً"
+    },
+    "sourceRow": 93
+   }
+  ],
+  "sex": [
+   {
+    "name": "female",
+    "labels": {
+     "en": "Female",
+     "ar": "أنثى"
+    },
+    "sourceRow": 94
+   },
+   {
+    "name": "male",
+    "labels": {
+     "en": "Male",
+     "ar": "ذكر"
+    },
+    "sourceRow": 95
+   }
+  ],
+  "payto": [
+   {
+    "name": "none",
+    "labels": {
+     "en": "Paid nothing",
+     "ar": "لم أدفع شيئاً"
+    },
+    "sourceRow": 96
+   },
+   {
+    "name": "official",
+    "labels": {
+     "en": "Official fee with receipt",
+     "ar": "رسوم رسمية بإيصال"
+    },
+    "sourceRow": 97
+   },
+   {
+    "name": "noreceipt",
+    "labels": {
+     "en": "Payment without receipt",
+     "ar": "دفع دون إيصال"
+    },
+    "sourceRow": 98
+   },
+   {
+    "name": "both",
+    "labels": {
+     "en": "Both",
+     "ar": "كلاهما"
+    },
+    "sourceRow": 99
+   },
+   {
+    "name": "refuse",
+    "labels": {
+     "en": "Prefer not to say",
+     "ar": "أفضّل عدم الإجابة"
+    },
+    "sourceRow": 100
+   }
+  ]
+ },
+ "warnings": [],
+ "counts": {
+  "surveyRows": 23,
+  "choiceRows": 99,
+  "questions": 23,
+  "choiceLists": 20
+ },
+ "source": {
+  "fileName": "PHC_I07_Patient_Exit_Interview_EN_AR.xlsx",
+  "sha256": "fab30e8b82cdb0d642bd3da824b8ac8f1f387f445845319a50e1f6c54a33a7ee",
+  "bytes": 14376,
+  "importedAt": "2026-08-11T23:24:28.328Z",
+  "importerVersion": "1.0.0",
+  "note": "Form definition compiled from the source XLSForm. Contains no submitted data."
+ }
+}

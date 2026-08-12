@@ -1,0 +1,80 @@
+[
+ {
+  "id": "zone1",
+  "nameAr": "المنطقة الصحية الأولى — إقليم طرابلس",
+  "nameEn": "First zone — Tripoli region",
+  "sourceReportedPopulation": null,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "integrated health zone",
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "zone2",
+  "nameAr": "المنطقة الصحية الثانية — المنطقة الغربية",
+  "nameEn": "Second zone — West region",
+  "sourceReportedPopulation": null,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "integrated health zone",
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "zone3",
+  "nameAr": "المنطقة الصحية الثالثة — المنطقة الوسطى",
+  "nameEn": "Third zone — Middle region",
+  "sourceReportedPopulation": null,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "integrated health zone",
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "zone4",
+  "nameAr": "المنطقة الصحية الرابعة — المنطقة الجنوبية",
+  "nameEn": "Fourth zone — South region",
+  "sourceReportedPopulation": null,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "integrated health zone",
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "zone5",
+  "nameAr": "المنطقة الصحية الخامسة — المنطقة الشرقية",
+  "nameEn": "Fifth zone — East region",
+  "sourceReportedPopulation": {
+   "value": 1061516,
+   "source": {
+    "sheet": "Fifth Zone )",
+    "row": 3
+   }
+  },
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "integrated health zone",
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "zone6",
+  "nameAr": "المنطقة الصحية السادسة — بنغازي الكبرى",
+  "nameEn": "Sixth zone — Great Benghazi",
+  "sourceReportedPopulation": {
+   "value": 1009258,
+   "source": {
+    "sheet": "Sixth Zone (GREAB Benghazi)",
+    "row": 3
+   }
+  },
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "integrated health zone",
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ }
+]

@@ -1,0 +1,1103 @@
+{
+ "directoryVersion": "328b5f0d2bf3.7b5ea70460cf.r2",
+ "sourceFile": "Adel Laswed .xlsx",
+ "workbookSha256": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+ "importedAt": "2026-08-07T20:16:28.489Z",
+ "sheetsUsed": [
+  "جميع المرافق الصحية ",
+  "Names and codes of Medical faci",
+  "Name of Hospitals ",
+  "Name of Polyclinic English and ",
+  "integrated health zone",
+  "TOTAL POPULATION"
+ ],
+ "sheetsExcluded": {
+  "مدراء الخدمات الصحية ": "EXCLUDED — personal names and phone numbers; never imported",
+  "Sheet2": "derived subset of TOTAL POPULATION (duplicate demographics)",
+  "Number of inpatient beds by typ": "aggregate report — reference only",
+  "type and numbers of facilites ": "aggregate report — reference only",
+  "Number Of Facility PAGE 1": "aggregate report — reference only",
+  "Number Of Facility PAGE 2": "aggregate report — reference only",
+  "Number Of Facility PAGE 3": "aggregate report — reference only",
+  "Number Of Facility PAGE 4 ": "aggregate report — reference only",
+  "Fifth Zone )": "zone questionnaire — only source-reported population is read",
+  "Sixth Zone (GREAB Benghazi)": "zone questionnaire — only source-reported population is read",
+  "قائمة مخازن الأمداد": "warehouse list — duplicates master-sheet records (cross-reference only)",
+  "فروع جهاز الامداد ": "supply branches — duplicates master-sheet records",
+  "فروع ومكاتب جهاز الاسعاف والطوا": "ambulance branches — duplicates master-sheet records",
+  "Sheet1": "empty/scratch",
+  "ALL ": "scratch",
+  "ALL 2": "scratch",
+  " health facilities with their t": "scratch",
+  "Page061": "page scan",
+  "Page062": "page scan",
+  "Page063": "page scan",
+  "Page064": "page scan",
+  "Table011 (Page 12)": "page scan",
+  "Table012 (Page 13)": "page scan"
+ },
+ "facilityTypeReference": [
+  {
+   "code": "0-1",
+   "nameAr": "وحدات الرعاية الصحية الأولية",
+   "nameEn": "Primary health care unite -PHCU",
+   "row": 3
+  },
+  {
+   "code": "0-2",
+   "nameAr": "مراكز الرعاية الصحية الأولية",
+   "nameEn": "Primary health care Centers -PHCC",
+   "row": 4
+  },
+  {
+   "code": "0-3",
+   "nameAr": "العيادات المُجمعة",
+   "nameEn": "Polyclinic",
+   "row": 5
+  },
+  {
+   "code": "0-4",
+   "nameAr": "المُستشفيات القروية",
+   "nameEn": "Rural hospital",
+   "row": 6
+  },
+  {
+   "code": "0-5",
+   "nameAr": "المراكز الطبية والمستشفىات العامة",
+   "nameEn": "Medical centers and General Hospital",
+   "row": 7
+  },
+  {
+   "code": "0-6",
+   "nameAr": "المستشفيات التخصصيية و المراكز التخصصية",
+   "nameEn": "Specialized Hoapitals and centers",
+   "row": 8
+  },
+  {
+   "code": "0-7",
+   "nameAr": "عيادات الأسنان المركزية",
+   "nameEn": "Central dental Clinics",
+   "row": 9
+  },
+  {
+   "code": "0-8",
+   "nameAr": "فروع المراكز الوطني لمُكافحة الأمراض",
+   "nameEn": "NCDC",
+   "row": 10
+  },
+  {
+   "code": "0-9",
+   "nameAr": "مراكز غسيل الكلى",
+   "nameEn": "Dilaysis Centers",
+   "row": 11
+  },
+  {
+   "code": "0-10",
+   "nameAr": "مخازن الإمداد الطبي",
+   "nameEn": "Medical supply warehouses",
+   "row": 12
+  },
+  {
+   "code": "0-11",
+   "nameAr": "جهاز الإسعاف و الطوارئ",
+   "nameEn": "Emergency and Ambulance service",
+   "row": 13
+  },
+  {
+   "code": "0-12",
+   "nameAr": "المُختبرات الطبية المرجعية",
+   "nameEn": "Refernce Medical Laboratory",
+   "row": 14
+  },
+  {
+   "code": "0-13",
+   "nameAr": "مصارف الدم المركزية",
+   "nameEn": "Central Blood Bank",
+   "row": 15
+  },
+  {
+   "code": "0-14",
+   "nameAr": "مراكز تشخيص وعلاج العقُم",
+   "nameEn": "Diagnostic centers of infertility",
+   "row": 16
+  },
+  {
+   "code": "0-15",
+   "nameAr": "مراكز علاج السكر و الغدد الصماء",
+   "nameEn": "Endocrine and Diabetic Centers",
+   "row": 17
+  },
+  {
+   "code": "0-16",
+   "nameAr": "مراكز العلاج الطبيعي",
+   "nameEn": "Phsiotherapy Centers",
+   "row": 18
+  },
+  {
+   "code": "0-17",
+   "nameAr": "مراكز الأشعة التشخيصية",
+   "nameEn": "Radiology Diagnostic centers",
+   "row": 19
+  }
+ ],
+ "counts": {
+  "facilities": 1748,
+  "withCode": 1745,
+  "verified": 1670,
+  "needsReview": 19,
+  "incomplete": 37,
+  "duplicateCode": 22,
+  "duplicateGroups": 11,
+  "municipalities": 100,
+  "municipalitiesInZones": 95,
+  "populationProfiles": 100,
+  "healthZones": 6,
+  "facilitiesFromMasterSheet": 1530,
+  "facilitiesFromHospitalSheet": 218,
+  "hospitalRowsEnriched": 3,
+  "polyclinicRowsEnriched": 7,
+  "polyclinicRowsLinkedCurated": 11,
+  "facilitiesWithCoordinates": 18,
+  "facilitiesWithMapUrl": 226,
+  "issues": 33,
+  "subtotalRowsDetected": 102,
+  "subtotalMismatches": 3
+ },
+ "validation": {
+  "subtotalChecks": [
+   {
+    "municipalityRaw": "بلدية أمساعد",
+    "rows": [
+     13
+    ],
+    "declared": 8,
+    "actual": 8,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "بلدية طبرق",
+    "rows": [
+     56
+    ],
+    "declared": 40,
+    "actual": 40,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "بلدية بئر الاشهب",
+    "rows": [
+     71
+    ],
+    "declared": 11,
+    "actual": 11,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "بلدية الجغبوب",
+    "rows": [
+     76
+    ],
+    "declared": 1,
+    "actual": 1,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "بلدية درنة",
+    "rows": [
+     107
+    ],
+    "declared": 26,
+    "actual": 26,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "بلدية القبة",
+    "rows": [
+     122
+    ],
+    "declared": 8,
+    "actual": 9,
+    "ok": false
+   },
+   {
+    "municipalityRaw": "بلدية القيقب",
+    "rows": [
+     129
+    ],
+    "declared": 2,
+    "actual": 2,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "بلدية الابرق",
+    "rows": [
+     137
+    ],
+    "declared": 3,
+    "actual": 3,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "أم الرزم",
+    "rows": [
+     154
+    ],
+    "declared": 11,
+    "actual": 11,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "بلدية البيضاء",
+    "rows": [
+     194
+    ],
+    "declared": 34,
+    "actual": 0,
+    "ok": false
+   },
+   {
+    "municipalityRaw": "شحات",
+    "rows": [
+     228
+    ],
+    "declared": 29,
+    "actual": 29,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "المرج",
+    "rows": [
+     246
+    ],
+    "declared": 12,
+    "actual": 13,
+    "ok": false
+   },
+   {
+    "municipalityRaw": "جردس العبيد",
+    "rows": [
+     262
+    ],
+    "declared": 12,
+    "actual": 12,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "الساحل",
+    "rows": [
+     296
+    ],
+    "declared": 30,
+    "actual": 30,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "توكرة",
+    "rows": [
+     310
+    ],
+    "declared": 10,
+    "actual": 10,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "الأبيار",
+    "rows": [
+     336
+    ],
+    "declared": 21,
+    "actual": 21,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "قمينس",
+    "rows": [
+     351
+    ],
+    "declared": 11,
+    "actual": 11,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "سلوق",
+    "rows": [
+     360
+    ],
+    "declared": 5,
+    "actual": 5,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "بنغازي",
+    "rows": [
+     413
+    ],
+    "declared": 48,
+    "actual": 48,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "جالو",
+    "rows": [
+     429
+    ],
+    "declared": 12,
+    "actual": 12,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "أوجله",
+    "rows": [
+     443
+    ],
+    "declared": 10,
+    "actual": 10,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "إجخره",
+    "rows": [
+     453
+    ],
+    "declared": 6,
+    "actual": 6,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "مرادة",
+    "rows": [
+     461
+    ],
+    "declared": 4,
+    "actual": 4,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "البريقه",
+    "rows": [
+     471
+    ],
+    "declared": 6,
+    "actual": 6,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "اجدابيا",
+    "rows": [
+     495
+    ],
+    "declared": 20,
+    "actual": 20,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "تازربو",
+    "rows": [
+     500
+    ],
+    "declared": 1,
+    "actual": 1,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "الـكفرة",
+    "rows": [
+     526
+    ],
+    "declared": 22,
+    "actual": 22,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "خليج السدرة",
+    "rows": [
+     540
+    ],
+    "declared": 10,
+    "actual": 10,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "سرت",
+    "rows": [
+     580
+    ],
+    "declared": 36,
+    "actual": 36,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "زمزم",
+    "rows": [
+     590
+    ],
+    "declared": 5,
+    "actual": 5,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "الماية",
+    "rows": [
+     605
+    ],
+    "declared": 11,
+    "actual": 11,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "الزهراء",
+    "rows": [
+     630
+    ],
+    "declared": 20,
+    "actual": 20,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "جنزور",
+    "rows": [
+     657
+    ],
+    "declared": 23,
+    "actual": 23,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "اسبيعه",
+    "rows": [
+     669
+    ],
+    "declared": 8,
+    "actual": 8,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "سوق الخميس",
+    "rows": [
+     680
+    ],
+    "declared": 7,
+    "actual": 7,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "سيدي السائح",
+    "rows": [
+     688
+    ],
+    "declared": 4,
+    "actual": 4,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "السواني",
+    "rows": [
+     705
+    ],
+    "declared": 13,
+    "actual": 13,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "قصر بن غشير",
+    "rows": [
+     717
+    ],
+    "declared": 8,
+    "actual": 8,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "العزيزية",
+    "rows": [
+     738
+    ],
+    "declared": 16,
+    "actual": 16,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "القطرون",
+    "rows": [
+     750
+    ],
+    "declared": 8,
+    "actual": 8,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "وادي عتبه",
+    "rows": [
+     767
+    ],
+    "declared": 13,
+    "actual": 13,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "الشرقية / ام الارانب",
+    "rows": [
+     783
+    ],
+    "declared": 12,
+    "actual": 12,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "مرزق",
+    "rows": [
+     801
+    ],
+    "declared": 14,
+    "actual": 14,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "تراغن",
+    "rows": [
+     818
+    ],
+    "declared": 13,
+    "actual": 13,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "سبهـــا",
+    "rows": [
+     856
+    ],
+    "declared": 34,
+    "actual": 34,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "البوانيس",
+    "rows": [
+     866
+    ],
+    "declared": 6,
+    "actual": 6,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "غـــــات",
+    "rows": [
+     885
+    ],
+    "declared": 15,
+    "actual": 15,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "أوباري",
+    "rows": [
+     897,
+     1161
+    ],
+    "declared": 16,
+    "actual": 16,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "الغريفة",
+    "rows": [
+     912
+    ],
+    "declared": 11,
+    "actual": 11,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "بنت بيه",
+    "rows": [
+     932
+    ],
+    "declared": 15,
+    "actual": 15,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "الشاطئ الشرقي",
+    "rows": [
+     958
+    ],
+    "declared": 22,
+    "actual": 22,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "القرضة",
+    "rows": [
+     982
+    ],
+    "declared": 20,
+    "actual": 20,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "الشاطئ الغربي",
+    "rows": [
+     1006
+    ],
+    "declared": 20,
+    "actual": 20,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "بني وليد",
+    "rows": [
+     1028
+    ],
+    "declared": 17,
+    "actual": 17,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "زليتن",
+    "rows": [
+     1064
+    ],
+    "declared": 31,
+    "actual": 31,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "مصراته",
+    "rows": [
+     1108
+    ],
+    "declared": 39,
+    "actual": 39,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "مسلاته",
+    "rows": [
+     1132
+    ],
+    "declared": 19,
+    "actual": 19,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "قصر الأخيار",
+    "rows": [
+     1149
+    ],
+    "declared": 13,
+    "actual": 13,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "العجيلات",
+    "rows": [
+     1190
+    ],
+    "declared": 25,
+    "actual": 25,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "زوارة",
+    "rows": [
+     1204
+    ],
+    "declared": 10,
+    "actual": 10,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "زلطن",
+    "rows": [
+     1217
+    ],
+    "declared": 9,
+    "actual": 9,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "رقدالين",
+    "rows": [
+     1229
+    ],
+    "declared": 7,
+    "actual": 7,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "صرمان",
+    "rows": [
+     1251
+    ],
+    "declared": 17,
+    "actual": 17,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "الجفرة",
+    "rows": [
+     1272
+    ],
+    "declared": 16,
+    "actual": 16,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "الزاوية",
+    "rows": [
+     1310
+    ],
+    "declared": 32,
+    "actual": 32,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "حي الاندلس",
+    "rows": [
+     1340
+    ],
+    "declared": 25,
+    "actual": 25,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "عين زارة",
+    "rows": [
+     1360
+    ],
+    "declared": 15,
+    "actual": 15,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "أبوسليم",
+    "rows": [
+     1383
+    ],
+    "declared": 18,
+    "actual": 18,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "تاجوراء",
+    "rows": [
+     1406
+    ],
+    "declared": 18,
+    "actual": 18,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "طرابلس المركز",
+    "rows": [
+     1428
+    ],
+    "declared": 17,
+    "actual": 17,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "سوق الجمعة",
+    "rows": [
+     1457
+    ],
+    "declared": 24,
+    "actual": 24,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "الداوون",
+    "rows": [
+     1466
+    ],
+    "declared": 4,
+    "actual": 4,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "ترهونة",
+    "rows": [
+     1519
+    ],
+    "declared": 48,
+    "actual": 48,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "الخمس",
+    "rows": [
+     1565
+    ],
+    "declared": 41,
+    "actual": 41,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "القره بولي",
+    "rows": [
+     1592
+    ],
+    "declared": 23,
+    "actual": 23,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "الجميل",
+    "rows": [
+     1617
+    ],
+    "declared": 21,
+    "actual": 21,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "صبراتة",
+    "rows": [
+     1646
+    ],
+    "declared": 24,
+    "actual": 24,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "الأصابعة",
+    "rows": [
+     1671
+    ],
+    "declared": 20,
+    "actual": 20,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "ككلة",
+    "rows": [
+     1688
+    ],
+    "declared": 13,
+    "actual": 13,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "جادو",
+    "rows": [
+     1705
+    ],
+    "declared": 13,
+    "actual": 13,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "مزدة",
+    "rows": [
+     1715
+    ],
+    "declared": 6,
+    "actual": 6,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "الشقيقة",
+    "rows": [
+     1723
+    ],
+    "declared": 4,
+    "actual": 4,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "الزنتان",
+    "rows": [
+     1745
+    ],
+    "declared": 18,
+    "actual": 18,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "غريان",
+    "rows": [
+     1804
+    ],
+    "declared": 54,
+    "actual": 54,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "الرحيبات",
+    "rows": [
+     1815
+    ],
+    "declared": 6,
+    "actual": 6,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "الرجبان",
+    "rows": [
+     1830
+    ],
+    "declared": 11,
+    "actual": 11,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "يفرن",
+    "rows": [
+     1847
+    ],
+    "declared": 13,
+    "actual": 13,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "ظاهر الجبل",
+    "rows": [
+     1857
+    ],
+    "declared": 6,
+    "actual": 6,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "الرياينة",
+    "rows": [
+     1865
+    ],
+    "declared": 4,
+    "actual": 4,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "القلعة",
+    "rows": [
+     1872
+    ],
+    "declared": 4,
+    "actual": 4,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "نسمة",
+    "rows": [
+     1882
+    ],
+    "declared": 6,
+    "actual": 6,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "تاورغاء",
+    "rows": [
+     1889
+    ],
+    "declared": 3,
+    "actual": 3,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "نـــالـــوت",
+    "rows": [
+     1899
+    ],
+    "declared": 6,
+    "actual": 6,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "كاباو",
+    "rows": [
+     1910
+    ],
+    "declared": 7,
+    "actual": 7,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "باطن الجبل",
+    "rows": [
+     1927
+    ],
+    "declared": 12,
+    "actual": 12,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "الحوامد",
+    "rows": [
+     1934
+    ],
+    "declared": 3,
+    "actual": 3,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "غدامس",
+    "rows": [
+     1941
+    ],
+    "declared": 3,
+    "actual": 3,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "وازن",
+    "rows": [
+     1946
+    ],
+    "declared": 1,
+    "actual": 1,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "درج",
+    "rows": [
+     1960
+    ],
+    "declared": 10,
+    "actual": 10,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "الزاوية الجنوب",
+    "rows": [
+     1973
+    ],
+    "declared": 8,
+    "actual": 8,
+    "ok": true
+   },
+   {
+    "municipalityRaw": "الشويرف",
+    "rows": [
+     1978
+    ],
+    "declared": 1,
+    "actual": 1,
+    "ok": true
+   }
+  ],
+  "unmatchedMunicipalities": [
+   {
+    "name": "الجغبوب",
+    "facilities": 1
+   },
+   {
+    "name": "زمزم",
+    "facilities": 5
+   },
+   {
+    "name": "الداوون",
+    "facilities": 4
+   },
+   {
+    "name": "مزدة",
+    "facilities": 6
+   },
+   {
+    "name": "تاورغاء",
+    "facilities": 3
+   }
+  ]
+ },
+ "note": "Source-imported reference data. The workbook is a working document, not an authoritative national registry: duplicates and gaps are preserved and flagged, never silently merged or invented."
+}

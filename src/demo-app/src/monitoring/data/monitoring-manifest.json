@@ -1,0 +1,147 @@
+{
+ "importerVersion": "1.0.0",
+ "importedAt": "2026-08-12T00:37:42.624Z",
+ "workbookVersion": "v1.1",
+ "configVersion": "v1.1+7e478153e2ed",
+ "sourceDirectory": "source-data/monitoring/",
+ "activeSchemaSource": "PHC_Monitoring_Workbook_v1.1_Production_CLEAN.xlsx",
+ "artifacts": {
+  "production": {
+   "fileName": "PHC_Monitoring_Workbook_v1.1_Production_CLEAN.xlsx",
+   "sha256": "7e478153e2ed57e7a27e28d06adf8f6387a5ceaa74e222bea7fb8211eb7eeb68",
+   "bytes": 328963
+  },
+  "demo": {
+   "fileName": "PHC_Monitoring_Workbook_v1.1_Demo.xlsx",
+   "sha256": "dca2c72ab3ad22430ec630668ec17980c24fbd0270cfbb68f7787922f888eb76",
+   "bytes": 495294,
+   "usage": "Training-only synthetic dataset. Item vocabularies extracted; NO records imported. Never mixed with operational data."
+  },
+  "legacy": {
+   "fileName": "PHC_Monitoring_Workbook_v1.0.xlsx",
+   "sha256": "5823e5f1b8c83b811995990764153c730c6156479800306680dbf308c5041c9e",
+   "bytes": 339489,
+   "usage": "Legacy v1.0 reference only. Not the active schema; retained for a future documented migration/crosswalk."
+  },
+  "technicalGuide": {
+   "fileName": "PHC_Monitoring_Workbook_Technical_Guide.docx",
+   "sha256": "9daa956fe3dcd50873d523228b8cdd0eab1b7d4a5fae004a67a6a97a2bd4af03",
+   "bytes": 19513,
+   "usage": "Specification context. Not parsed into app data."
+  },
+  "paperForm": {
+   "fileName": "PHC_Monthly_Paper_Form_EN_AR.docx",
+   "sha256": "6575a8a0277e3c05ffbdbf385235afbae804578e86f80f38206307259bc74649",
+   "bytes": 14732,
+   "usage": "Field specification for the monthly digital form and its printout (transcribed into monitoring-spec.mjs)."
+  },
+  "quickStartAr": {
+   "fileName": "PHC_Workbook_QuickStart_AR.docx",
+   "sha256": "6e5d5ffcea12140f17e75524c14de6d547006a2a3f66479a5bf2b8ac8ceffdd2",
+   "bytes": 13181,
+   "usage": "Arabic terminology, RAG semantics and monthly workflow (transcribed into monitoring-spec.mjs)."
+  }
+ },
+ "sheetNames": [
+  "Instructions",
+  "Facility_Master_List",
+  "Facility_Profile",
+  "Monthly_Service_Data",
+  "Workforce",
+  "Infrastructure_Utilities",
+  "Medicines_Commodities",
+  "Equipment_Diagnostics",
+  "Service_Readiness",
+  "Maternal_Newborn_Child",
+  "Immunization",
+  "NCD_Mental_Health",
+  "Communicable_Diseases",
+  "Referral_Continuity",
+  "IPC_Patient_Safety",
+  "Community_Engagement",
+  "Patient_Experience",
+  "Health_Information_Systems",
+  "Emergency_Resilience",
+  "Quality_Improvement",
+  "Action_Plan",
+  "Supervision_Log",
+  "Indicator_Dictionary",
+  "Targets_Benchmarks",
+  "Data_Validation",
+  "Column_Glossary_AR",
+  "Calculations",
+  "Chart_Data",
+  "National_Dashboard",
+  "Regional_Dashboard",
+  "District_Dashboard",
+  "Facility_Dashboard",
+  "Data_Quality_Report"
+ ],
+ "sheetsCompiled": {
+  "operational": [
+   "Facility_Master_List",
+   "Monthly_Service_Data",
+   "Workforce",
+   "Medicines_Commodities",
+   "Equipment_Diagnostics",
+   "Service_Readiness",
+   "Quality_Improvement",
+   "Action_Plan",
+   "Supervision_Log"
+  ],
+  "assessmentDomains": [
+   "Facility_Profile",
+   "Infrastructure_Utilities",
+   "Maternal_Newborn_Child",
+   "Immunization",
+   "NCD_Mental_Health",
+   "Communicable_Diseases",
+   "Referral_Continuity",
+   "IPC_Patient_Safety",
+   "Community_Engagement",
+   "Patient_Experience",
+   "Health_Information_Systems",
+   "Emergency_Resilience"
+  ],
+  "reference": [
+   "Indicator_Dictionary",
+   "Targets_Benchmarks",
+   "Data_Validation",
+   "Column_Glossary_AR",
+   "Instructions"
+  ]
+ },
+ "sheetsExcluded": {
+  "Calculations": "Formula engine — reproduced in code as monitoring-engine.js, with the formulas transcribed into monitoring-spec.mjs.",
+  "Chart_Data": "Pre-shaped chart blocks — the app computes its own from stored records.",
+  "National_Dashboard": "Presentation sheet — reproduced as a React view.",
+  "Regional_Dashboard": "Presentation sheet — reproduced as a React view.",
+  "District_Dashboard": "Presentation sheet — reproduced as a React view.",
+  "Facility_Dashboard": "Presentation sheet — reproduced as a React view.",
+  "Data_Quality_Report": "Computed output — reproduced by the DQ engine."
+ },
+ "counts": {
+  "sheets": 33,
+  "entities": 21,
+  "indicators": 20,
+  "validationLists": 14,
+  "glossaryTerms": 68,
+  "dqRules": 14,
+  "domainWeights": 14,
+  "indicatorTargets": 15
+ },
+ "placeholder": {
+  "id": "EXAMPLE-0001",
+  "present": true,
+  "imported": false,
+  "realFacilityRows": 0
+ },
+ "warnings": [],
+ "policy": {
+  "productionWorkbook": "Authoritative schema. Compiled here.",
+  "demoWorkbook": "Training-only. Vocabularies extracted; records never imported and never mixed with operational data.",
+  "legacyWorkbook": "v1.0 reference only. Not active.",
+  "userData": "No monitoring records are compiled at build time. All operational data is entered or imported by the user at runtime, with a dry-run first.",
+  "patientData": "No monitoring entity holds any patient identifier. No names, health numbers, phone numbers, notes or diagnoses."
+ }
+}

@@ -1,0 +1,129 @@
+{
+ "importerVersion": "1.0.0",
+ "importedAt": "2026-08-11T23:24:28.328Z",
+ "sourceDirectory": "source-data/phc-assessment/",
+ "artifacts": {
+  "i01": {
+   "fileName": "PHC_I01_Facility_Manager_Core_EN_AR.xlsx",
+   "sha256": "6b1c1019c2709c27adf20bb1868cc0ccf5d3832096384337bcfea28c6e62cb41",
+   "bytes": 23972
+  },
+  "i07": {
+   "fileName": "PHC_I07_Patient_Exit_Interview_EN_AR.xlsx",
+   "sha256": "fab30e8b82cdb0d642bd3da824b8ac8f1f387f445845319a50e1f6c54a33a7ee",
+   "bytes": 14376
+  },
+  "budget": {
+   "fileName": "PHC_Assessment_Budget_Model.xlsx",
+   "sha256": "00fb6aebce363a43036e9f581e78ef68c73adba444eca5f466b1e2749b765d6b",
+   "bytes": 21878
+  },
+  "execSummary": {
+   "fileName": "PHC_Assessment_Executive_Summary_AR.docx",
+   "sha256": "3bd96870ccbb09de2230f3784f31f38bf72bfecda29596481e1f82d9777937b0",
+   "bytes": 22555,
+   "usage": "Context only — narrative guidance. Not parsed, no results extracted."
+  },
+  "rStarter": {
+   "fileName": "phc_assessment_analysis_starter.R",
+   "sha256": "85652bdad87bf10430ba4520c9610a9979a5bc9ce720f9e2de8cd397028b1703",
+   "bytes": 11648,
+   "usage": "Context only — analysis starter template with TODO mappings. Not executed; not authoritative."
+  }
+ },
+ "forms": [
+  {
+   "key": "i01",
+   "formId": "phc_i01_manager_core",
+   "formVersion": "2026080801",
+   "title": "PHC Assessment — Facility Manager Core (I-01)",
+   "counts": {
+    "surveyRows": 116,
+    "choiceRows": 99,
+    "questions": 116,
+    "choiceLists": 20
+   },
+   "warnings": 10
+  },
+  {
+   "key": "i07",
+   "formId": "phc_i07_exit_interview",
+   "formVersion": "2026080801",
+   "title": "PHC Assessment — Patient Exit Interview (I-07)",
+   "counts": {
+    "surveyRows": 23,
+    "choiceRows": 99,
+    "questions": 23,
+    "choiceLists": 20
+   },
+   "warnings": 0
+  }
+ ],
+ "warnings": [
+  {
+   "form": "phc_i01_manager_core",
+   "kind": "hint_violates_constraint",
+   "detail": "\"so_amoxdt\" hint says enter 98, but the constraint allows only 0–90",
+   "sourceRow": 65
+  },
+  {
+   "form": "phc_i01_manager_core",
+   "kind": "hint_violates_constraint",
+   "detail": "\"so_ors\" hint says enter 98, but the constraint allows only 0–90",
+   "sourceRow": 67
+  },
+  {
+   "form": "phc_i01_manager_core",
+   "kind": "hint_violates_constraint",
+   "detail": "\"so_amlodipine\" hint says enter 98, but the constraint allows only 0–90",
+   "sourceRow": 69
+  },
+  {
+   "form": "phc_i01_manager_core",
+   "kind": "hint_violates_constraint",
+   "detail": "\"so_metformin\" hint says enter 98, but the constraint allows only 0–90",
+   "sourceRow": 71
+  },
+  {
+   "form": "phc_i01_manager_core",
+   "kind": "hint_violates_constraint",
+   "detail": "\"so_insulin\" hint says enter 98, but the constraint allows only 0–90",
+   "sourceRow": 73
+  },
+  {
+   "form": "phc_i01_manager_core",
+   "kind": "hint_violates_constraint",
+   "detail": "\"so_salbutamol\" hint says enter 98, but the constraint allows only 0–90",
+   "sourceRow": 75
+  },
+  {
+   "form": "phc_i01_manager_core",
+   "kind": "hint_violates_constraint",
+   "detail": "\"so_oxytocin\" hint says enter 98, but the constraint allows only 0–90",
+   "sourceRow": 77
+  },
+  {
+   "form": "phc_i01_manager_core",
+   "kind": "hint_violates_constraint",
+   "detail": "\"so_mgso4\" hint says enter 98, but the constraint allows only 0–90",
+   "sourceRow": 79
+  },
+  {
+   "form": "phc_i01_manager_core",
+   "kind": "hint_violates_constraint",
+   "detail": "\"so_adrenaline\" hint says enter 98, but the constraint allows only 0–90",
+   "sourceRow": 81
+  },
+  {
+   "form": "phc_i01_manager_core",
+   "kind": "hint_violates_constraint",
+   "detail": "\"so_ferrous\" hint says enter 98, but the constraint allows only 0–90",
+   "sourceRow": 83
+  }
+ ],
+ "privacy": {
+  "submittedData": "none — form definitions only",
+  "exitInterviewIdentifiers": "I-07 collects no name, phone, health number or patient linkage by design",
+  "committed": "compiled schemas and the budget model only"
+ }
+}
