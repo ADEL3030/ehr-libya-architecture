@@ -1,0 +1,2002 @@
+[
+ {
+  "id": "pop-LY021403",
+  "municipalityId": "LY021403",
+  "girlsUnder18": 4246,
+  "boysUnder18": 4137,
+  "womenOver18": 5289,
+  "menOver18": 5688,
+  "idps": 415,
+  "returnees": 0,
+  "nonDisplaced": 17972,
+  "migrants": 950,
+  "refugees": 24,
+  "totalPopulation": 19361,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 6,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY021105",
+  "municipalityId": "LY021105",
+  "girlsUnder18": 62605,
+  "boysUnder18": 62496,
+  "womenOver18": 78738,
+  "menOver18": 89056,
+  "idps": 5675,
+  "returnees": 30,
+  "nonDisplaced": 262966,
+  "migrants": 21310,
+  "refugees": 2914,
+  "totalPopulation": 292895,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 7,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY021103",
+  "municipalityId": "LY021103",
+  "girlsUnder18": 23333,
+  "boysUnder18": 26936,
+  "womenOver18": 30518,
+  "menOver18": 47241,
+  "idps": 165,
+  "returnees": 0,
+  "nonDisplaced": 96933,
+  "migrants": 29086,
+  "refugees": 1844,
+  "totalPopulation": 128028,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 8,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY021501",
+  "municipalityId": "LY021501",
+  "girlsUnder18": 28594,
+  "boysUnder18": 27430,
+  "womenOver18": 34927,
+  "menOver18": 34941,
+  "idps": 140,
+  "returnees": 25850,
+  "nonDisplaced": 98202,
+  "migrants": 1570,
+  "refugees": 130,
+  "totalPopulation": 125892,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 9,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY021207",
+  "municipalityId": "LY021207",
+  "girlsUnder18": 12340,
+  "boysUnder18": 11803,
+  "womenOver18": 15020,
+  "menOver18": 16057,
+  "idps": 300,
+  "returnees": 0,
+  "nonDisplaced": 53283,
+  "migrants": 1500,
+  "refugees": 138,
+  "totalPopulation": 55221,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 10,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY021208",
+  "municipalityId": "LY021208",
+  "girlsUnder18": 12151,
+  "boysUnder18": 11697,
+  "womenOver18": 14848,
+  "menOver18": 15474,
+  "idps": 350,
+  "returnees": 0,
+  "nonDisplaced": 52406,
+  "migrants": 1380,
+  "refugees": 34,
+  "totalPopulation": 54170,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 11,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY021604",
+  "municipalityId": "LY021604",
+  "girlsUnder18": 2040,
+  "boysUnder18": 1951,
+  "womenOver18": 2498,
+  "menOver18": 2697,
+  "idps": 0,
+  "returnees": 0,
+  "nonDisplaced": 8869,
+  "migrants": 316,
+  "refugees": 1,
+  "totalPopulation": 9186,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 12,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY010301",
+  "municipalityId": "LY010301",
+  "girlsUnder18": 12098,
+  "boysUnder18": 11637,
+  "womenOver18": 14818,
+  "menOver18": 16275,
+  "idps": 675,
+  "returnees": 2067,
+  "nonDisplaced": 49787,
+  "migrants": 2275,
+  "refugees": 24,
+  "totalPopulation": 54828,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 13,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY021603",
+  "municipalityId": "LY021603",
+  "girlsUnder18": 11032,
+  "boysUnder18": 10737,
+  "womenOver18": 13735,
+  "menOver18": 15920,
+  "idps": 0,
+  "returnees": 0,
+  "nonDisplaced": 47851,
+  "migrants": 3573,
+  "refugees": 0,
+  "totalPopulation": 51424,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 14,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY031902",
+  "municipalityId": "LY031902",
+  "girlsUnder18": 2491,
+  "boysUnder18": 2438,
+  "womenOver18": 3091,
+  "menOver18": 4198,
+  "idps": 275,
+  "returnees": 0,
+  "nonDisplaced": 10507,
+  "migrants": 1425,
+  "refugees": 11,
+  "totalPopulation": 12218,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 15,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY010602",
+  "municipalityId": "LY010602",
+  "girlsUnder18": 47199,
+  "boysUnder18": 45573,
+  "womenOver18": 57933,
+  "menOver18": 65135,
+  "idps": 600,
+  "returnees": 25998,
+  "nonDisplaced": 178266,
+  "migrants": 10870,
+  "refugees": 106,
+  "totalPopulation": 215840,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 16,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY010506",
+  "municipalityId": "LY010506",
+  "girlsUnder18": 8434,
+  "boysUnder18": 8084,
+  "womenOver18": 10297,
+  "menOver18": 10983,
+  "idps": 265,
+  "returnees": 0,
+  "nonDisplaced": 36396,
+  "migrants": 1135,
+  "refugees": 3,
+  "totalPopulation": 37799,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 17,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY032202",
+  "municipalityId": "LY032202",
+  "girlsUnder18": 3594,
+  "boysUnder18": 5242,
+  "womenOver18": 4981,
+  "menOver18": 16385,
+  "idps": 590,
+  "returnees": 0,
+  "nonDisplaced": 13938,
+  "migrants": 15655,
+  "refugees": 19,
+  "totalPopulation": 30202,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 18,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY032002",
+  "municipalityId": "LY032002",
+  "girlsUnder18": 8664,
+  "boysUnder18": 8438,
+  "womenOver18": 10641,
+  "menOver18": 12300,
+  "idps": 1040,
+  "returnees": 0,
+  "nonDisplaced": 36512,
+  "migrants": 2485,
+  "refugees": 6,
+  "totalPopulation": 40043,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 19,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY031803",
+  "municipalityId": "LY031803",
+  "girlsUnder18": 7160,
+  "boysUnder18": 7021,
+  "womenOver18": 8803,
+  "menOver18": 10611,
+  "idps": 515,
+  "returnees": 670,
+  "nonDisplaced": 29821,
+  "migrants": 2580,
+  "refugees": 9,
+  "totalPopulation": 33595,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 20,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY020902",
+  "municipalityId": "LY020902",
+  "girlsUnder18": 2898,
+  "boysUnder18": 2772,
+  "womenOver18": 3528,
+  "menOver18": 3600,
+  "idps": 0,
+  "returnees": 2000,
+  "nonDisplaced": 10600,
+  "migrants": 198,
+  "refugees": 0,
+  "totalPopulation": 12798,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 21,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY020904",
+  "municipalityId": "LY020904",
+  "girlsUnder18": 1690,
+  "boysUnder18": 1628,
+  "womenOver18": 2070,
+  "menOver18": 2270,
+  "idps": 0,
+  "returnees": 0,
+  "nonDisplaced": 7341,
+  "migrants": 318,
+  "refugees": 0,
+  "totalPopulation": 7659,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 22,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY021504",
+  "municipalityId": "LY021504",
+  "girlsUnder18": 18687,
+  "boysUnder18": 18009,
+  "womenOver18": 22797,
+  "menOver18": 22990,
+  "idps": 350,
+  "returnees": 1842,
+  "nonDisplaced": 78867,
+  "migrants": 1275,
+  "refugees": 148,
+  "totalPopulation": 82482,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 23,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY031701",
+  "municipalityId": "LY031701",
+  "girlsUnder18": 14269,
+  "boysUnder18": 14083,
+  "womenOver18": 19234,
+  "menOver18": 26712,
+  "idps": 875,
+  "returnees": 0,
+  "nonDisplaced": 60885,
+  "migrants": 12505,
+  "refugees": 33,
+  "totalPopulation": 74298,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 24,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY021001",
+  "municipalityId": "LY021001",
+  "girlsUnder18": 44001,
+  "boysUnder18": 42253,
+  "womenOver18": 54221,
+  "menOver18": 55224,
+  "idps": 3301,
+  "returnees": 5274,
+  "nonDisplaced": 182248,
+  "migrants": 4385,
+  "refugees": 492,
+  "totalPopulation": 195700,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 25,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY010701",
+  "municipalityId": "LY010701",
+  "girlsUnder18": 15703,
+  "boysUnder18": 16093,
+  "womenOver18": 22049,
+  "menOver18": 29308,
+  "idps": 1850,
+  "returnees": 19849,
+  "nonDisplaced": 45916,
+  "migrants": 15530,
+  "refugees": 9,
+  "totalPopulation": 83154,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 26,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY010202",
+  "municipalityId": "LY010202",
+  "girlsUnder18": 22778,
+  "boysUnder18": 21986,
+  "womenOver18": 28087,
+  "menOver18": 31111,
+  "idps": 325,
+  "returnees": 1465,
+  "nonDisplaced": 97088,
+  "migrants": 5020,
+  "refugees": 64,
+  "totalPopulation": 103962,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 27,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY010104",
+  "municipalityId": "LY010104",
+  "girlsUnder18": 2154,
+  "boysUnder18": 2067,
+  "womenOver18": 2645,
+  "menOver18": 3080,
+  "idps": 0,
+  "returnees": 0,
+  "nonDisplaced": 9362,
+  "migrants": 575,
+  "refugees": 9,
+  "totalPopulation": 9946,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 28,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY010103",
+  "municipalityId": "LY010103",
+  "girlsUnder18": 26404,
+  "boysUnder18": 25461,
+  "womenOver18": 32372,
+  "menOver18": 35738,
+  "idps": 170,
+  "returnees": 74500,
+  "nonDisplaced": 40000,
+  "migrants": 5305,
+  "refugees": 0,
+  "totalPopulation": 119975,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 29,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY032201",
+  "municipalityId": "LY032201",
+  "girlsUnder18": 4937,
+  "boysUnder18": 5834,
+  "womenOver18": 6286,
+  "menOver18": 11559,
+  "idps": 425,
+  "returnees": 0,
+  "nonDisplaced": 20354,
+  "migrants": 7825,
+  "refugees": 13,
+  "totalPopulation": 28617,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 30,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY021608",
+  "municipalityId": "LY021608",
+  "girlsUnder18": 2868,
+  "boysUnder18": 2743,
+  "womenOver18": 3500,
+  "menOver18": 3782,
+  "idps": 0,
+  "returnees": 0,
+  "nonDisplaced": 12468,
+  "migrants": 425,
+  "refugees": 0,
+  "totalPopulation": 12893,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 31,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY021611",
+  "municipalityId": "LY021611",
+  "girlsUnder18": 3478,
+  "boysUnder18": 3330,
+  "womenOver18": 4235,
+  "menOver18": 4341,
+  "idps": 75,
+  "returnees": 0,
+  "nonDisplaced": 15048,
+  "migrants": 255,
+  "refugees": 7,
+  "totalPopulation": 15385,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 32,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY021610",
+  "municipalityId": "LY021610",
+  "girlsUnder18": 2730,
+  "boysUnder18": 2616,
+  "womenOver18": 3337,
+  "menOver18": 3598,
+  "idps": 0,
+  "returnees": 0,
+  "nonDisplaced": 11851,
+  "migrants": 423,
+  "refugees": 7,
+  "totalPopulation": 12281,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 33,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY021612",
+  "municipalityId": "LY021612",
+  "girlsUnder18": 2183,
+  "boysUnder18": 2290,
+  "womenOver18": 2675,
+  "menOver18": 3056,
+  "idps": 100,
+  "returnees": 35,
+  "nonDisplaced": 9235,
+  "migrants": 833,
+  "refugees": 1,
+  "totalPopulation": 10204,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 34,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY021613",
+  "municipalityId": "LY021613",
+  "girlsUnder18": 1122,
+  "boysUnder18": 1419,
+  "womenOver18": 1629,
+  "menOver18": 3718,
+  "idps": 0,
+  "returnees": 0,
+  "nonDisplaced": 4668,
+  "migrants": 3220,
+  "refugees": 0,
+  "totalPopulation": 7888,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 35,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY010203",
+  "municipalityId": "LY010203",
+  "girlsUnder18": 31445,
+  "boysUnder18": 30219,
+  "womenOver18": 38436,
+  "menOver18": 40118,
+  "idps": 250,
+  "returnees": 92605,
+  "nonDisplaced": 43774,
+  "migrants": 3585,
+  "refugees": 4,
+  "totalPopulation": 140218,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 36,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY010503",
+  "municipalityId": "LY010503",
+  "girlsUnder18": 2252,
+  "boysUnder18": 2302,
+  "womenOver18": 2998,
+  "menOver18": 11529,
+  "idps": 255,
+  "returnees": 0,
+  "nonDisplaced": 9450,
+  "migrants": 9377,
+  "refugees": 0,
+  "totalPopulation": 19082,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 37,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY021209",
+  "municipalityId": "LY021209",
+  "girlsUnder18": 10774,
+  "boysUnder18": 10486,
+  "womenOver18": 13311,
+  "menOver18": 15302,
+  "idps": 2025,
+  "returnees": 0,
+  "nonDisplaced": 44636,
+  "migrants": 3100,
+  "refugees": 113,
+  "totalPopulation": 49874,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 38,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY021301",
+  "municipalityId": "LY021301",
+  "girlsUnder18": 43012,
+  "boysUnder18": 45038,
+  "womenOver18": 53523,
+  "menOver18": 76156,
+  "idps": 5865,
+  "returnees": 0,
+  "nonDisplaced": 177994,
+  "migrants": 32540,
+  "refugees": 1329,
+  "totalPopulation": 217728,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 39,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY021602",
+  "municipalityId": "LY021602",
+  "girlsUnder18": 13875,
+  "boysUnder18": 15135,
+  "womenOver18": 18975,
+  "menOver18": 27128,
+  "idps": 350,
+  "returnees": 0,
+  "nonDisplaced": 58770,
+  "migrants": 15900,
+  "refugees": 93,
+  "totalPopulation": 75113,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 40,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY021404",
+  "municipalityId": "LY021404",
+  "girlsUnder18": 19981,
+  "boysUnder18": 19225,
+  "womenOver18": 24555,
+  "menOver18": 25087,
+  "idps": 4465,
+  "returnees": 165,
+  "nonDisplaced": 81965,
+  "migrants": 2064,
+  "refugees": 188,
+  "totalPopulation": 88847,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 41,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY020908",
+  "municipalityId": "LY020908",
+  "girlsUnder18": 6033,
+  "boysUnder18": 5807,
+  "womenOver18": 7357,
+  "menOver18": 7510,
+  "idps": 2085,
+  "returnees": 2125,
+  "nonDisplaced": 21968,
+  "migrants": 500,
+  "refugees": 29,
+  "totalPopulation": 26707,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 42,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY010304",
+  "municipalityId": "LY010304",
+  "girlsUnder18": 167086,
+  "boysUnder18": 161316,
+  "womenOver18": 208923,
+  "menOver18": 222975,
+  "idps": 36215,
+  "returnees": 0,
+  "nonDisplaced": 688661,
+  "migrants": 34402,
+  "refugees": 1022,
+  "totalPopulation": 760300,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 43,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY032001",
+  "municipalityId": "LY032001",
+  "girlsUnder18": 5261,
+  "boysUnder18": 5110,
+  "womenOver18": 6452,
+  "menOver18": 7279,
+  "idps": 260,
+  "returnees": 354,
+  "nonDisplaced": 22209,
+  "migrants": 1276,
+  "refugees": 4,
+  "totalPopulation": 24103,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 44,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY010402",
+  "municipalityId": "LY010402",
+  "girlsUnder18": 5660,
+  "boysUnder18": 5450,
+  "womenOver18": 6945,
+  "menOver18": 7428,
+  "idps": 25,
+  "returnees": 0,
+  "nonDisplaced": 24557,
+  "migrants": 885,
+  "refugees": 16,
+  "totalPopulation": 25483,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 45,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY031801",
+  "municipalityId": "LY031801",
+  "girlsUnder18": 9391,
+  "boysUnder18": 9250,
+  "womenOver18": 11593,
+  "menOver18": 14155,
+  "idps": 910,
+  "returnees": 825,
+  "nonDisplaced": 38882,
+  "migrants": 3695,
+  "refugees": 76,
+  "totalPopulation": 44388,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 46,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY020907",
+  "municipalityId": "LY020907",
+  "girlsUnder18": 3919,
+  "boysUnder18": 3812,
+  "womenOver18": 4867,
+  "menOver18": 5821,
+  "idps": 35,
+  "returnees": 4810,
+  "nonDisplaced": 12157,
+  "migrants": 1411,
+  "refugees": 6,
+  "totalPopulation": 18419,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 47,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY010102",
+  "municipalityId": "LY010102",
+  "girlsUnder18": 25943,
+  "boysUnder18": 24968,
+  "womenOver18": 31753,
+  "menOver18": 33887,
+  "idps": 220,
+  "returnees": 200,
+  "nonDisplaced": 112283,
+  "migrants": 3840,
+  "refugees": 7,
+  "totalPopulation": 116550,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 48,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY031802",
+  "municipalityId": "LY031802",
+  "girlsUnder18": 7236,
+  "boysUnder18": 7105,
+  "womenOver18": 8858,
+  "menOver18": 10687,
+  "idps": 610,
+  "returnees": 2095,
+  "nonDisplaced": 28599,
+  "migrants": 2555,
+  "refugees": 27,
+  "totalPopulation": 33886,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 49,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY010504",
+  "municipalityId": "LY010504",
+  "girlsUnder18": 35731,
+  "boysUnder18": 35336,
+  "womenOver18": 44523,
+  "menOver18": 74971,
+  "idps": 12500,
+  "returnees": 0,
+  "nonDisplaced": 142132,
+  "migrants": 35898,
+  "refugees": 31,
+  "totalPopulation": 190561,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 50,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY010501",
+  "municipalityId": "LY010501",
+  "girlsUnder18": 1185,
+  "boysUnder18": 1171,
+  "womenOver18": 1484,
+  "menOver18": 5960,
+  "idps": 225,
+  "returnees": 0,
+  "nonDisplaced": 4898,
+  "migrants": 4659,
+  "refugees": 19,
+  "totalPopulation": 9801,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 51,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY010401",
+  "municipalityId": "LY010401",
+  "girlsUnder18": 3566,
+  "boysUnder18": 3452,
+  "womenOver18": 4431,
+  "menOver18": 5099,
+  "idps": 80,
+  "returnees": 0,
+  "nonDisplaced": 15399,
+  "migrants": 1070,
+  "refugees": 0,
+  "totalPopulation": 16549,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 52,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY021204",
+  "municipalityId": "LY021204",
+  "girlsUnder18": 6123,
+  "boysUnder18": 5857,
+  "womenOver18": 7454,
+  "menOver18": 8129,
+  "idps": 0,
+  "returnees": 167,
+  "nonDisplaced": 26455,
+  "migrants": 941,
+  "refugees": 0,
+  "totalPopulation": 27563,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 53,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY021004",
+  "municipalityId": "LY021004",
+  "girlsUnder18": 14154,
+  "boysUnder18": 14240,
+  "womenOver18": 18573,
+  "menOver18": 20186,
+  "idps": 4910,
+  "returnees": 0,
+  "nonDisplaced": 56170,
+  "migrants": 5880,
+  "refugees": 193,
+  "totalPopulation": 67153,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 54,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY010305",
+  "municipalityId": "LY010305",
+  "girlsUnder18": 5091,
+  "boysUnder18": 4970,
+  "womenOver18": 6308,
+  "menOver18": 8325,
+  "idps": 375,
+  "returnees": 0,
+  "nonDisplaced": 21675,
+  "migrants": 2625,
+  "refugees": 18,
+  "totalPopulation": 24693,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 55,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY020901",
+  "municipalityId": "LY020901",
+  "girlsUnder18": 4097,
+  "boysUnder18": 3970,
+  "womenOver18": 5044,
+  "menOver18": 6273,
+  "idps": 0,
+  "returnees": 7000,
+  "nonDisplaced": 10783,
+  "migrants": 1602,
+  "refugees": 0,
+  "totalPopulation": 19385,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 56,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY021303",
+  "municipalityId": "LY021303",
+  "girlsUnder18": 23778,
+  "boysUnder18": 23903,
+  "womenOver18": 29863,
+  "menOver18": 32292,
+  "idps": 2165,
+  "returnees": 0,
+  "nonDisplaced": 100377,
+  "migrants": 7005,
+  "refugees": 289,
+  "totalPopulation": 109836,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 57,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY032101",
+  "municipalityId": "LY032101",
+  "girlsUnder18": 7155,
+  "boysUnder18": 7167,
+  "womenOver18": 9956,
+  "menOver18": 15140,
+  "idps": 2011,
+  "returnees": 0,
+  "nonDisplaced": 28904,
+  "migrants": 8500,
+  "refugees": 4,
+  "totalPopulation": 39419,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 58,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY021606",
+  "municipalityId": "LY021606",
+  "girlsUnder18": 29856,
+  "boysUnder18": 28806,
+  "womenOver18": 36937,
+  "menOver18": 37336,
+  "idps": 1290,
+  "returnees": 0,
+  "nonDisplaced": 128259,
+  "migrants": 3204,
+  "refugees": 182,
+  "totalPopulation": 132935,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 59,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY021106",
+  "municipalityId": "LY021106",
+  "girlsUnder18": 66703,
+  "boysUnder18": 65236,
+  "womenOver18": 82275,
+  "menOver18": 85115,
+  "idps": 5100,
+  "returnees": 4550,
+  "nonDisplaced": 278240,
+  "migrants": 4890,
+  "refugees": 6549,
+  "totalPopulation": 299329,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 60,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY020802",
+  "municipalityId": "LY020802",
+  "girlsUnder18": 1601,
+  "boysUnder18": 1582,
+  "womenOver18": 2048,
+  "menOver18": 2368,
+  "idps": 975,
+  "returnees": 0,
+  "nonDisplaced": 5949,
+  "migrants": 675,
+  "refugees": 0,
+  "totalPopulation": 7599,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 61,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY021609",
+  "municipalityId": "LY021609",
+  "girlsUnder18": 3197,
+  "boysUnder18": 3068,
+  "womenOver18": 3906,
+  "menOver18": 4119,
+  "idps": 0,
+  "returnees": 0,
+  "nonDisplaced": 13884,
+  "migrants": 377,
+  "refugees": 29,
+  "totalPopulation": 14290,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 62,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY010502",
+  "municipalityId": "LY010502",
+  "girlsUnder18": 4838,
+  "boysUnder18": 4836,
+  "womenOver18": 6389,
+  "menOver18": 20848,
+  "idps": 1650,
+  "returnees": 0,
+  "nonDisplaced": 19260,
+  "migrants": 15995,
+  "refugees": 6,
+  "totalPopulation": 36911,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 63,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY021304",
+  "municipalityId": "LY021304",
+  "girlsUnder18": 3082,
+  "boysUnder18": 3166,
+  "womenOver18": 3885,
+  "menOver18": 5349,
+  "idps": 325,
+  "returnees": 0,
+  "nonDisplaced": 12946,
+  "migrants": 2200,
+  "refugees": 11,
+  "totalPopulation": 15482,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 64,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY021206",
+  "municipalityId": "LY021206",
+  "girlsUnder18": 37732,
+  "boysUnder18": 37900,
+  "womenOver18": 47336,
+  "menOver18": 56723,
+  "idps": 4400,
+  "returnees": 2245,
+  "nonDisplaced": 154257,
+  "migrants": 15200,
+  "refugees": 3589,
+  "totalPopulation": 179691,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 65,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY010201",
+  "municipalityId": "LY010201",
+  "girlsUnder18": 6270,
+  "boysUnder18": 6090,
+  "womenOver18": 7735,
+  "menOver18": 9494,
+  "idps": 175,
+  "returnees": 2499,
+  "nonDisplaced": 24531,
+  "migrants": 2385,
+  "refugees": 0,
+  "totalPopulation": 29590,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 66,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY020903",
+  "municipalityId": "LY020903",
+  "girlsUnder18": 1994,
+  "boysUnder18": 1916,
+  "womenOver18": 2425,
+  "menOver18": 2689,
+  "idps": 25,
+  "returnees": 1110,
+  "nonDisplaced": 7523,
+  "migrants": 359,
+  "refugees": 7,
+  "totalPopulation": 9024,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 67,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY020801",
+  "municipalityId": "LY020801",
+  "girlsUnder18": 5738,
+  "boysUnder18": 5700,
+  "womenOver18": 7478,
+  "menOver18": 9641,
+  "idps": 1320,
+  "returnees": 0,
+  "nonDisplaced": 23498,
+  "migrants": 3739,
+  "refugees": 0,
+  "totalPopulation": 28557,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 68,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY021607",
+  "municipalityId": "LY021607",
+  "girlsUnder18": 3931,
+  "boysUnder18": 3777,
+  "womenOver18": 4794,
+  "menOver18": 4903,
+  "idps": 0,
+  "returnees": 0,
+  "nonDisplaced": 17083,
+  "migrants": 321,
+  "refugees": 2,
+  "totalPopulation": 17406,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 69,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY010105",
+  "municipalityId": "LY010105",
+  "girlsUnder18": 5741,
+  "boysUnder18": 5510,
+  "womenOver18": 7021,
+  "menOver18": 7902,
+  "idps": 50,
+  "returnees": 8500,
+  "nonDisplaced": 16399,
+  "migrants": 1225,
+  "refugees": 0,
+  "totalPopulation": 26174,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 70,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY010505",
+  "municipalityId": "LY010505",
+  "girlsUnder18": 745,
+  "boysUnder18": 714,
+  "womenOver18": 908,
+  "menOver18": 932,
+  "idps": 0,
+  "returnees": 0,
+  "nonDisplaced": 3240,
+  "migrants": 59,
+  "refugees": 0,
+  "totalPopulation": 3299,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 71,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY021401",
+  "municipalityId": "LY021401",
+  "girlsUnder18": 84608,
+  "boysUnder18": 82137,
+  "womenOver18": 104896,
+  "menOver18": 142668,
+  "idps": 16625,
+  "returnees": 720,
+  "nonDisplaced": 346453,
+  "migrants": 46755,
+  "refugees": 3756,
+  "totalPopulation": 414309,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 72,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY021002",
+  "municipalityId": "LY021002",
+  "girlsUnder18": 18596,
+  "boysUnder18": 17814,
+  "womenOver18": 22706,
+  "menOver18": 22554,
+  "idps": 434,
+  "returnees": 70,
+  "nonDisplaced": 80269,
+  "migrants": 840,
+  "refugees": 57,
+  "totalPopulation": 81670,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 73,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY032204",
+  "municipalityId": "LY032204",
+  "girlsUnder18": 3758,
+  "boysUnder18": 3652,
+  "womenOver18": 4636,
+  "menOver18": 5733,
+  "idps": 2850,
+  "returnees": 0,
+  "nonDisplaced": 13430,
+  "migrants": 1480,
+  "refugees": 19,
+  "totalPopulation": 17779,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 74,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY020905",
+  "municipalityId": "LY020905",
+  "girlsUnder18": 8114,
+  "boysUnder18": 7956,
+  "womenOver18": 9925,
+  "menOver18": 10474,
+  "idps": 265,
+  "returnees": 1150,
+  "nonDisplaced": 33697,
+  "migrants": 1320,
+  "refugees": 37,
+  "totalPopulation": 36469,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 75,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY021601",
+  "municipalityId": "LY021601",
+  "girlsUnder18": 1555,
+  "boysUnder18": 1493,
+  "womenOver18": 1975,
+  "menOver18": 2648,
+  "idps": 0,
+  "returnees": 0,
+  "nonDisplaced": 6756,
+  "migrants": 915,
+  "refugees": 0,
+  "totalPopulation": 7671,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 76,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY021003",
+  "municipalityId": "LY021003",
+  "girlsUnder18": 16628,
+  "boysUnder18": 16125,
+  "womenOver18": 20507,
+  "menOver18": 21601,
+  "idps": 3840,
+  "returnees": 0,
+  "nonDisplaced": 68125,
+  "migrants": 2630,
+  "refugees": 266,
+  "totalPopulation": 74861,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 77,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY021203",
+  "municipalityId": "LY021203",
+  "girlsUnder18": 32098,
+  "boysUnder18": 30737,
+  "womenOver18": 39104,
+  "menOver18": 41548,
+  "idps": 75,
+  "returnees": 33265,
+  "nonDisplaced": 105713,
+  "migrants": 3650,
+  "refugees": 784,
+  "totalPopulation": 143487,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 78,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY021505",
+  "municipalityId": "LY021505",
+  "girlsUnder18": 9667,
+  "boysUnder18": 9514,
+  "womenOver18": 11808,
+  "menOver18": 13392,
+  "idps": 155,
+  "returnees": 620,
+  "nonDisplaced": 41046,
+  "migrants": 2505,
+  "refugees": 54,
+  "totalPopulation": 44380,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 79,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY021502",
+  "municipalityId": "LY021502",
+  "girlsUnder18": 48942,
+  "boysUnder18": 47851,
+  "womenOver18": 61217,
+  "menOver18": 65462,
+  "idps": 3615,
+  "returnees": 112531,
+  "nonDisplaced": 95702,
+  "migrants": 11205,
+  "refugees": 419,
+  "totalPopulation": 223472,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 80,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY031901",
+  "municipalityId": "LY031901",
+  "girlsUnder18": 39049,
+  "boysUnder18": 39381,
+  "womenOver18": 51971,
+  "menOver18": 65580,
+  "idps": 9670,
+  "returnees": 0,
+  "nonDisplaced": 158777,
+  "migrants": 27400,
+  "refugees": 134,
+  "totalPopulation": 195981,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 81,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY010601",
+  "municipalityId": "LY010601",
+  "girlsUnder18": 26266,
+  "boysUnder18": 25280,
+  "womenOver18": 32147,
+  "menOver18": 34446,
+  "idps": 800,
+  "returnees": 43931,
+  "nonDisplaced": 69327,
+  "migrants": 4040,
+  "refugees": 41,
+  "totalPopulation": 118139,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 82,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY021201",
+  "municipalityId": "LY021201",
+  "girlsUnder18": 7689,
+  "boysUnder18": 7372,
+  "womenOver18": 9393,
+  "menOver18": 9278,
+  "idps": 1090,
+  "returnees": 4005,
+  "nonDisplaced": 28324,
+  "migrants": 297,
+  "refugees": 17,
+  "totalPopulation": 33733,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 83,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY020803",
+  "municipalityId": "LY020803",
+  "girlsUnder18": 28544,
+  "boysUnder18": 27625,
+  "womenOver18": 35140,
+  "menOver18": 38184,
+  "idps": 12250,
+  "returnees": 0,
+  "nonDisplaced": 111559,
+  "migrants": 5500,
+  "refugees": 184,
+  "totalPopulation": 129493,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 84,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY010303",
+  "municipalityId": "LY010303",
+  "girlsUnder18": 6223,
+  "boysUnder18": 6060,
+  "womenOver18": 7696,
+  "menOver18": 9752,
+  "idps": 300,
+  "returnees": 0,
+  "nonDisplaced": 26683,
+  "migrants": 2735,
+  "refugees": 14,
+  "totalPopulation": 29732,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 85,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY021101",
+  "municipalityId": "LY021101",
+  "girlsUnder18": 88637,
+  "boysUnder18": 85624,
+  "womenOver18": 108645,
+  "menOver18": 110614,
+  "idps": 14400,
+  "returnees": 85925,
+  "nonDisplaced": 282982,
+  "migrants": 8075,
+  "refugees": 2137,
+  "totalPopulation": 393519,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 86,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY021202",
+  "municipalityId": "LY021202",
+  "girlsUnder18": 7670,
+  "boysUnder18": 7419,
+  "womenOver18": 9425,
+  "menOver18": 10128,
+  "idps": 0,
+  "returnees": 3740,
+  "nonDisplaced": 29531,
+  "migrants": 1352,
+  "refugees": 19,
+  "totalPopulation": 34642,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 87,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY021302",
+  "municipalityId": "LY021302",
+  "girlsUnder18": 20043,
+  "boysUnder18": 19412,
+  "womenOver18": 24707,
+  "menOver18": 26619,
+  "idps": 305,
+  "returnees": 4250,
+  "nonDisplaced": 82155,
+  "migrants": 3720,
+  "refugees": 351,
+  "totalPopulation": 90781,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 88,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY021205",
+  "municipalityId": "LY021205",
+  "girlsUnder18": 13989,
+  "boysUnder18": 13850,
+  "womenOver18": 17544,
+  "menOver18": 21009,
+  "idps": 150,
+  "returnees": 3185,
+  "nonDisplaced": 56613,
+  "migrants": 4725,
+  "refugees": 1719,
+  "totalPopulation": 66392,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 89,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY021102",
+  "municipalityId": "LY021102",
+  "girlsUnder18": 41652,
+  "boysUnder18": 41486,
+  "womenOver18": 55613,
+  "menOver18": 61474,
+  "idps": 10228,
+  "returnees": 27750,
+  "nonDisplaced": 140340,
+  "migrants": 19315,
+  "refugees": 2592,
+  "totalPopulation": 200225,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 90,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY032203",
+  "municipalityId": "LY032203",
+  "girlsUnder18": 3103,
+  "boysUnder18": 4716,
+  "womenOver18": 3480,
+  "menOver18": 8576,
+  "idps": 1445,
+  "returnees": 0,
+  "nonDisplaced": 10985,
+  "migrants": 7445,
+  "refugees": 0,
+  "totalPopulation": 19875,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 91,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY021005",
+  "municipalityId": "LY021005",
+  "girlsUnder18": 35426,
+  "boysUnder18": 34766,
+  "womenOver18": 43347,
+  "menOver18": 45946,
+  "idps": 124,
+  "returnees": 4155,
+  "nonDisplaced": 148997,
+  "migrants": 5895,
+  "refugees": 314,
+  "totalPopulation": 159485,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 92,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY010702",
+  "municipalityId": "LY010702",
+  "girlsUnder18": 2280,
+  "boysUnder18": 2191,
+  "womenOver18": 2793,
+  "menOver18": 3250,
+  "idps": 0,
+  "returnees": 1500,
+  "nonDisplaced": 8409,
+  "migrants": 605,
+  "refugees": 0,
+  "totalPopulation": 10514,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 93,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY021614",
+  "municipalityId": "LY021614",
+  "girlsUnder18": 2901,
+  "boysUnder18": 2774,
+  "womenOver18": 3533,
+  "menOver18": 3552,
+  "idps": 0,
+  "returnees": 0,
+  "nonDisplaced": 12602,
+  "migrants": 148,
+  "refugees": 10,
+  "totalPopulation": 12760,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 94,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY010403",
+  "municipalityId": "LY010403",
+  "girlsUnder18": 40643,
+  "boysUnder18": 39372,
+  "womenOver18": 49976,
+  "menOver18": 52608,
+  "idps": 1497,
+  "returnees": 8665,
+  "nonDisplaced": 166241,
+  "migrants": 6188,
+  "refugees": 7,
+  "totalPopulation": 182598,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 95,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY010302",
+  "municipalityId": "LY010302",
+  "girlsUnder18": 8453,
+  "boysUnder18": 8171,
+  "womenOver18": 10388,
+  "menOver18": 11906,
+  "idps": 250,
+  "returnees": 1725,
+  "nonDisplaced": 34723,
+  "migrants": 2210,
+  "refugees": 10,
+  "totalPopulation": 38918,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 96,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY021104",
+  "municipalityId": "LY021104",
+  "girlsUnder18": 31474,
+  "boysUnder18": 31106,
+  "womenOver18": 41624,
+  "menOver18": 44865,
+  "idps": 1825,
+  "returnees": 6630,
+  "nonDisplaced": 123440,
+  "migrants": 8640,
+  "refugees": 8533,
+  "totalPopulation": 149068,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 97,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY032003",
+  "municipalityId": "LY032003",
+  "girlsUnder18": 7335,
+  "boysUnder18": 9721,
+  "womenOver18": 8474,
+  "menOver18": 16199,
+  "idps": 2300,
+  "returnees": 0,
+  "nonDisplaced": 27945,
+  "migrants": 11470,
+  "refugees": 14,
+  "totalPopulation": 41729,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 98,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY010101",
+  "municipalityId": "LY010101",
+  "girlsUnder18": 8974,
+  "boysUnder18": 8609,
+  "womenOver18": 10995,
+  "menOver18": 11960,
+  "idps": 115,
+  "returnees": 7000,
+  "nonDisplaced": 31883,
+  "migrants": 1540,
+  "refugees": 0,
+  "totalPopulation": 40538,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 99,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY032205",
+  "municipalityId": "LY032205",
+  "girlsUnder18": 5337,
+  "boysUnder18": 5178,
+  "womenOver18": 6578,
+  "menOver18": 7957,
+  "idps": 5500,
+  "returnees": 0,
+  "nonDisplaced": 17661,
+  "migrants": 1890,
+  "refugees": 0,
+  "totalPopulation": 25051,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 100,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY020906",
+  "municipalityId": "LY020906",
+  "girlsUnder18": 1134,
+  "boysUnder18": 1095,
+  "womenOver18": 1379,
+  "menOver18": 1578,
+  "idps": 0,
+  "returnees": 105,
+  "nonDisplaced": 4819,
+  "migrants": 262,
+  "refugees": 0,
+  "totalPopulation": 5186,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 101,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY021605",
+  "municipalityId": "LY021605",
+  "girlsUnder18": 5625,
+  "boysUnder18": 5392,
+  "womenOver18": 6880,
+  "menOver18": 6836,
+  "idps": 60,
+  "returnees": 0,
+  "nonDisplaced": 24336,
+  "migrants": 266,
+  "refugees": 71,
+  "totalPopulation": 24733,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 102,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY021506",
+  "municipalityId": "LY021506",
+  "girlsUnder18": 3632,
+  "boysUnder18": 3532,
+  "womenOver18": 4432,
+  "menOver18": 4625,
+  "idps": 100,
+  "returnees": 15,
+  "nonDisplaced": 15583,
+  "migrants": 460,
+  "refugees": 63,
+  "totalPopulation": 16221,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 103,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY021402",
+  "municipalityId": "LY021402",
+  "girlsUnder18": 54498,
+  "boysUnder18": 53197,
+  "womenOver18": 66894,
+  "menOver18": 71803,
+  "idps": 12390,
+  "returnees": 350,
+  "nonDisplaced": 222914,
+  "migrants": 10030,
+  "refugees": 708,
+  "totalPopulation": 246392,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 104,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ },
+ {
+  "id": "pop-LY021503",
+  "municipalityId": "LY021503",
+  "girlsUnder18": 9529,
+  "boysUnder18": 9534,
+  "womenOver18": 11788,
+  "menOver18": 14340,
+  "idps": 313,
+  "returnees": 3006,
+  "nonDisplaced": 37129,
+  "migrants": 3962,
+  "refugees": 781,
+  "totalPopulation": 45191,
+  "source": {
+   "workbookHash": "328b5f0d2bf3e5db57684893fea5b9b25ead6d629bac8f9b265c19f00dd03a67",
+   "sheet": "TOTAL POPULATION",
+   "row": 105,
+   "importedAt": "2026-08-07T20:16:28.489Z"
+  }
+ }
+]

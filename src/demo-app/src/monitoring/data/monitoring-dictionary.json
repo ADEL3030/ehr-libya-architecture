@@ -1,0 +1,701 @@
+{
+ "indicators": [
+  {
+   "sourceRow": 2,
+   "Indicator": "Reporting completeness",
+   "Definition": "Share of open facilities submitting the monthly report",
+   "Numerator": "Facilities with a report in the month",
+   "Denominator": "Functional + partially functional facilities",
+   "Unit": "%",
+   "Target": "95",
+   "Minimum_Standard": "80",
+   "Data_Source": "Monthly_Service_Data",
+   "Frequency": "Monthly",
+   "Interpretation": "Low values invalidate all service statistics; chase before analysing",
+   "Limitations": "A submitted report is not necessarily accurate"
+  },
+  {
+   "sourceRow": 3,
+   "Indicator": "Reporting timeliness",
+   "Definition": "Reports submitted by the monthly deadline",
+   "Numerator": "On-time reports",
+   "Denominator": "Reports expected",
+   "Unit": "%",
+   "Target": "90",
+   "Minimum_Standard": "75",
+   "Data_Source": "Monthly_Service_Data",
+   "Frequency": "Monthly",
+   "Interpretation": "Late data delays decisions",
+   "Limitations": "Deadline definition must be enforced consistently"
+  },
+  {
+   "sourceRow": 4,
+   "Indicator": "Staff vacancy rate",
+   "Definition": "Unfilled share of approved posts",
+   "Numerator": "Approved − filled positions",
+   "Denominator": "Approved positions",
+   "Unit": "%",
+   "Target": "10",
+   "Minimum_Standard": "25",
+   "Data_Source": "Workforce",
+   "Frequency": "Quarterly",
+   "Interpretation": "High vacancy = structural HR gap for recruitment, not supervision",
+   "Limitations": "Approved establishment may itself be outdated"
+  },
+  {
+   "sourceRow": 5,
+   "Indicator": "Staff absenteeism rate",
+   "Definition": "Expected staff-days lost",
+   "Numerator": "Days absent (unapproved)",
+   "Denominator": "Expected staff-days",
+   "Unit": "%",
+   "Target": "5",
+   "Minimum_Standard": "10",
+   "Data_Source": "Workforce / Monthly",
+   "Frequency": "Monthly",
+   "Interpretation": "Distinguish from vacancy: present-but-absent is a management issue",
+   "Limitations": "Depends on honest attendance records; spot-verify"
+  },
+  {
+   "sourceRow": 6,
+   "Indicator": "Essential medicine availability",
+   "Definition": "Mean availability of tracer medicines on the day",
+   "Numerator": "Tracers observed in stock",
+   "Denominator": "Tracers assessed (Yes+No)",
+   "Unit": "%",
+   "Target": "90",
+   "Minimum_Standard": "80",
+   "Data_Source": "Medicines_Commodities",
+   "Frequency": "Quarterly",
+   "Interpretation": "Below 80% compromises basic care",
+   "Limitations": "Day-of-visit snapshot; combine with stock-out days"
+  },
+  {
+   "sourceRow": 7,
+   "Indicator": "Stock-out rate",
+   "Definition": "Average share of tracer-days out of stock (90d)",
+   "Numerator": "Stock-out days across tracers",
+   "Denominator": "90 × tracers with data",
+   "Unit": "%",
+   "Target": "5",
+   "Minimum_Standard": "10",
+   "Data_Source": "Medicines_Commodities",
+   "Frequency": "Quarterly",
+   "Interpretation": "Persistent stock-outs point to supply chain, not facility",
+   "Limitations": "Recall bias without stock cards"
+  },
+  {
+   "sourceRow": 8,
+   "Indicator": "Functional equipment rate",
+   "Definition": "Tracer equipment present and functional",
+   "Numerator": "Items functional",
+   "Denominator": "Items assessed (Yes+No)",
+   "Unit": "%",
+   "Target": "90",
+   "Minimum_Standard": "80",
+   "Data_Source": "Equipment_Diagnostics",
+   "Frequency": "Quarterly",
+   "Interpretation": "Presence without function is a maintenance gap",
+   "Limitations": "Function test limited for some devices"
+  },
+  {
+   "sourceRow": 9,
+   "Indicator": "Basic infrastructure readiness",
+   "Definition": "Share of 12 basic amenities present",
+   "Numerator": "Items Yes",
+   "Denominator": "Items Yes+No",
+   "Unit": "%",
+   "Target": "80",
+   "Minimum_Standard": "60",
+   "Data_Source": "Infrastructure_Utilities",
+   "Frequency": "Annual",
+   "Interpretation": "Water/power/sanitation dominate patient safety",
+   "Limitations": "Seasonal utilities vary"
+  },
+  {
+   "sourceRow": 10,
+   "Indicator": "General service readiness",
+   "Definition": "Mean readiness across offered services",
+   "Numerator": "Sum of service readiness %",
+   "Denominator": "Offered services with data",
+   "Unit": "%",
+   "Target": "80",
+   "Minimum_Standard": "70",
+   "Data_Source": "Service_Readiness",
+   "Frequency": "Annual",
+   "Interpretation": "Readiness gates quality; unread services fail patients silently",
+   "Limitations": "Composite hides single blocking items — read components"
+  },
+  {
+   "sourceRow": 11,
+   "Indicator": "Referral completion rate",
+   "Definition": "Referrals arriving at destination",
+   "Numerator": "Referrals completed",
+   "Denominator": "Referrals made",
+   "Unit": "%",
+   "Target": "80",
+   "Minimum_Standard": "60",
+   "Data_Source": "Monthly_Service_Data",
+   "Frequency": "Monthly",
+   "Interpretation": "Low completion = transport/communication failure",
+   "Limitations": "Completion capture depends on counter-referral"
+  },
+  {
+   "sourceRow": 12,
+   "Indicator": "Complaint resolution rate",
+   "Definition": "Complaints resolved within the month",
+   "Numerator": "Complaints resolved",
+   "Denominator": "Complaints received",
+   "Unit": "%",
+   "Target": "90",
+   "Minimum_Standard": "70",
+   "Data_Source": "Monthly_Service_Data",
+   "Frequency": "Monthly",
+   "Interpretation": "Trust signal; zero complaints may mean a dead channel",
+   "Limitations": "Under-reporting common"
+  },
+  {
+   "sourceRow": 13,
+   "Indicator": "Patient experience score",
+   "Definition": "Share of positive exit-interview items",
+   "Numerator": "Positive responses",
+   "Denominator": "Yes+No responses",
+   "Unit": "%",
+   "Target": "85",
+   "Minimum_Standard": "70",
+   "Data_Source": "Patient_Experience",
+   "Frequency": "Quarterly",
+   "Interpretation": "Courtesy bias inflates — interpret trends not levels",
+   "Limitations": "Small samples per facility"
+  },
+  {
+   "sourceRow": 14,
+   "Indicator": "HTN control rate",
+   "Definition": "Hypertensives seen with BP at target",
+   "Numerator": "Controlled patients",
+   "Denominator": "HTN patients seen",
+   "Unit": "%",
+   "Target": "50",
+   "Minimum_Standard": "35",
+   "Data_Source": "Monthly_Service_Data",
+   "Frequency": "Monthly",
+   "Interpretation": "The single best NCD outcome proxy at PHC",
+   "Limitations": "Seen-patients denominator ≠ registered cohort"
+  },
+  {
+   "sourceRow": 15,
+   "Indicator": "DM control rate",
+   "Definition": "Diabetics seen meeting glycaemic target",
+   "Numerator": "Controlled patients",
+   "Denominator": "DM patients seen",
+   "Unit": "%",
+   "Target": "50",
+   "Minimum_Standard": "35",
+   "Data_Source": "Monthly_Service_Data",
+   "Frequency": "Monthly",
+   "Interpretation": "Pair with medicine availability",
+   "Limitations": "Control definition must be standardised"
+  },
+  {
+   "sourceRow": 16,
+   "Indicator": "Penta3 coverage (proxy)",
+   "Definition": "Penta doses ÷3 vs monthly birth cohort",
+   "Numerator": "Penta doses ÷ 3",
+   "Denominator": "Under-5 pop ÷ 60",
+   "Unit": "%",
+   "Target": "90",
+   "Minimum_Standard": "80",
+   "Data_Source": "Monthly + Master list",
+   "Frequency": "Monthly",
+   "Interpretation": "Proxy only — denominators are estimates",
+   "Limitations": "Catchment error can exceed 100%; capped at 150"
+  },
+  {
+   "sourceRow": 17,
+   "Indicator": "ANC1 coverage (proxy)",
+   "Definition": "First ANC visits vs expected pregnancies",
+   "Numerator": "ANC first visits",
+   "Denominator": "WRA × 3.3% ÷ 12",
+   "Unit": "%",
+   "Target": "90",
+   "Minimum_Standard": "75",
+   "Data_Source": "Monthly + Master list",
+   "Frequency": "Monthly",
+   "Interpretation": "Early booking signal",
+   "Limitations": "Fertility assumption is national, not local"
+  },
+  {
+   "sourceRow": 18,
+   "Indicator": "IPC score",
+   "Definition": "Share of IPC/safety practices in place",
+   "Numerator": "Items Yes",
+   "Denominator": "Items Yes+No",
+   "Unit": "%",
+   "Target": "90",
+   "Minimum_Standard": "80",
+   "Data_Source": "IPC_Patient_Safety",
+   "Frequency": "Quarterly",
+   "Interpretation": "Any gate item failing overrides the composite",
+   "Limitations": "Observation snapshot"
+  },
+  {
+   "sourceRow": 19,
+   "Indicator": "Facility management score",
+   "Definition": "Governance functions operating",
+   "Numerator": "Items Yes",
+   "Denominator": "Items Yes+No",
+   "Unit": "%",
+   "Target": "80",
+   "Minimum_Standard": "60",
+   "Data_Source": "Facility_Profile",
+   "Frequency": "Annual",
+   "Interpretation": "Management strength predicts sustained improvement",
+   "Limitations": "Documents can be pro-forma"
+  },
+  {
+   "sourceRow": 20,
+   "Indicator": "Data quality score",
+   "Definition": "Share of DQ checks passed",
+   "Numerator": "Checks passed",
+   "Denominator": "Checks run",
+   "Unit": "%",
+   "Target": "95",
+   "Minimum_Standard": "85",
+   "Data_Source": "Data_Quality_Report",
+   "Frequency": "Monthly",
+   "Interpretation": "Poor DQ invalidates the dashboard — fix first",
+   "Limitations": "Automated checks catch structure, not truth"
+  },
+  {
+   "sourceRow": 21,
+   "Indicator": "Overall PHC performance",
+   "Definition": "Weighted mean of 14 domain scores",
+   "Numerator": "Σ weight × domain score",
+   "Denominator": "Σ weights (scored domains)",
+   "Unit": "0–100",
+   "Target": "80",
+   "Minimum_Standard": "60",
+   "Data_Source": "Calculations",
+   "Frequency": "Quarterly",
+   "Interpretation": "Never read without the domain profile and critical flags",
+   "Limitations": "Weights are policy choices — documented in Targets"
+  }
+ ],
+ "glossary": [
+  {
+   "sheet": "Answer values",
+   "term": "Yes",
+   "ar": "نعم",
+   "sourceRow": 5
+  },
+  {
+   "sheet": "Answer values",
+   "term": "No",
+   "ar": "لا",
+   "sourceRow": 6
+  },
+  {
+   "sheet": "Answer values",
+   "term": "Unknown",
+   "ar": "غير معروف",
+   "sourceRow": 7
+  },
+  {
+   "sheet": "Answer values",
+   "term": "Not applicable",
+   "ar": "لا ينطبق",
+   "sourceRow": 8
+  },
+  {
+   "sheet": "Answer values",
+   "term": "Not assessed",
+   "ar": "لم يُقيَّم",
+   "sourceRow": 9
+  },
+  {
+   "sheet": "Answer values",
+   "term": "Verified / Reported only",
+   "ar": "مُتحقَّق منه / مُبلَّغ فقط",
+   "sourceRow": 10
+  },
+  {
+   "sheet": "RAG",
+   "term": "Green / Yellow / Orange / Red / CRITICAL",
+   "ar": "أخضر / أصفر / برتقالي / أحمر / حرِج",
+   "sourceRow": 11
+  },
+  {
+   "sheet": "Facility_Master_List",
+   "term": "Facility_ID",
+   "ar": "رمز المرفق",
+   "sourceRow": 12
+  },
+  {
+   "sheet": "Facility_Master_List",
+   "term": "Facility_Name",
+   "ar": "اسم المرفق",
+   "sourceRow": 13
+  },
+  {
+   "sheet": "Facility_Master_List",
+   "term": "Facility_Level",
+   "ar": "مستوى المرفق",
+   "sourceRow": 14
+  },
+  {
+   "sheet": "Facility_Master_List",
+   "term": "Ownership",
+   "ar": "الملكية",
+   "sourceRow": 15
+  },
+  {
+   "sheet": "Facility_Master_List",
+   "term": "Region / District / Municipality",
+   "ar": "المنطقة / البلدية / المحلة",
+   "sourceRow": 16
+  },
+  {
+   "sheet": "Facility_Master_List",
+   "term": "Urban_Rural",
+   "ar": "حضري / ريفي",
+   "sourceRow": 17
+  },
+  {
+   "sheet": "Facility_Master_List",
+   "term": "GPS_Latitude / GPS_Longitude",
+   "ar": "خط العرض / خط الطول",
+   "sourceRow": 18
+  },
+  {
+   "sheet": "Facility_Master_List",
+   "term": "Catchment_Population",
+   "ar": "سكان منطقة الخدمة",
+   "sourceRow": 19
+  },
+  {
+   "sheet": "Facility_Master_List",
+   "term": "Population_Under_5",
+   "ar": "الأطفال دون الخامسة",
+   "sourceRow": 20
+  },
+  {
+   "sheet": "Facility_Master_List",
+   "term": "Women_of_Reproductive_Age",
+   "ar": "النساء في سن الإنجاب",
+   "sourceRow": 21
+  },
+  {
+   "sheet": "Facility_Master_List",
+   "term": "Opening_Days / Opening_Hours",
+   "ar": "أيام وساعات العمل",
+   "sourceRow": 22
+  },
+  {
+   "sheet": "Facility_Master_List",
+   "term": "Referral_Hospital",
+   "ar": "مستشفى الإحالة",
+   "sourceRow": 23
+  },
+  {
+   "sheet": "Facility_Master_List",
+   "term": "Facility_Status",
+   "ar": "حالة المرفق",
+   "sourceRow": 24
+  },
+  {
+   "sheet": "Monthly_Service_Data",
+   "term": "Reporting_Month",
+   "ar": "شهر الإبلاغ",
+   "sourceRow": 25
+  },
+  {
+   "sheet": "Monthly_Service_Data",
+   "term": "Total_Outpatient_Visits",
+   "ar": "إجمالي زيارات العيادات الخارجية",
+   "sourceRow": 26
+  },
+  {
+   "sheet": "Monthly_Service_Data",
+   "term": "Children_Under_5_Visits",
+   "ar": "زيارات الأطفال دون الخامسة",
+   "sourceRow": 27
+  },
+  {
+   "sheet": "Monthly_Service_Data",
+   "term": "Antenatal_First_Visits",
+   "ar": "زيارات رعاية الحمل الأولى",
+   "sourceRow": 28
+  },
+  {
+   "sheet": "Monthly_Service_Data",
+   "term": "Deliveries / Postnatal_Visits",
+   "ar": "الولادات / زيارات ما بعد الولادة",
+   "sourceRow": 29
+  },
+  {
+   "sheet": "Monthly_Service_Data",
+   "term": "Family_Planning_Clients",
+   "ar": "منتفعات تنظيم الأسرة",
+   "sourceRow": 30
+  },
+  {
+   "sheet": "Monthly_Service_Data",
+   "term": "Fully_Immunized_Children",
+   "ar": "الأطفال مكتملو التطعيم",
+   "sourceRow": 31
+  },
+  {
+   "sheet": "Monthly_Service_Data",
+   "term": "DPT_or_Penta_Doses / Measles_Doses",
+   "ar": "جرعات الخماسي / الحصبة",
+   "sourceRow": 32
+  },
+  {
+   "sheet": "Monthly_Service_Data",
+   "term": "Hypertension/Diabetes_Patients_Seen",
+   "ar": "مرضى الضغط/السكري المراجعون",
+   "sourceRow": 33
+  },
+  {
+   "sheet": "Monthly_Service_Data",
+   "term": "Patients_Controlled",
+   "ar": "المرضى المنضبطون",
+   "sourceRow": 34
+  },
+  {
+   "sheet": "Monthly_Service_Data",
+   "term": "TB_Suspects_Tested / TB_Cases_Identified",
+   "ar": "المشتبه بالسل المفحوصون / الحالات المكتشفة",
+   "sourceRow": 35
+  },
+  {
+   "sheet": "Monthly_Service_Data",
+   "term": "Referrals_Made / Referrals_Completed",
+   "ar": "الإحالات الصادرة / المكتملة",
+   "sourceRow": 36
+  },
+  {
+   "sheet": "Monthly_Service_Data",
+   "term": "Emergency_Cases",
+   "ar": "حالات الطوارئ",
+   "sourceRow": 37
+  },
+  {
+   "sheet": "Monthly_Service_Data",
+   "term": "Patient_Complaints / Complaints_Resolved",
+   "ar": "شكاوى المرضى / الشكاوى المحلولة",
+   "sourceRow": 38
+  },
+  {
+   "sheet": "Monthly_Service_Data",
+   "term": "Stockout_Days",
+   "ar": "أيام نفاد المخزون",
+   "sourceRow": 39
+  },
+  {
+   "sheet": "Monthly_Service_Data",
+   "term": "Staff_Days_Absent / Total_Staff_Days_Expected",
+   "ar": "أيام غياب الموظفين / أيام العمل المتوقعة",
+   "sourceRow": 40
+  },
+  {
+   "sheet": "Monthly_Service_Data",
+   "term": "Reports_Submitted_On_Time",
+   "ar": "التقارير المقدمة في موعدها",
+   "sourceRow": 41
+  },
+  {
+   "sheet": "Workforce",
+   "term": "Cadre",
+   "ar": "الفئة الوظيفية",
+   "sourceRow": 42
+  },
+  {
+   "sheet": "Workforce",
+   "term": "Approved / Filled Positions",
+   "ar": "الوظائف المعتمدة / المشغولة",
+   "sourceRow": 43
+  },
+  {
+   "sheet": "Workforce",
+   "term": "Present_On_Assessment_Day",
+   "ar": "الحاضرون يوم التقييم",
+   "sourceRow": 44
+  },
+  {
+   "sheet": "Workforce",
+   "term": "Trained_Last_12m",
+   "ar": "المدرَّبون خلال ١٢ شهراً",
+   "sourceRow": 45
+  },
+  {
+   "sheet": "Workforce",
+   "term": "Days_Absent_Last_Month",
+   "ar": "أيام الغياب في الشهر الماضي",
+   "sourceRow": 46
+  },
+  {
+   "sheet": "Infrastructure_Utilities",
+   "term": "Improved_Water_On_Premises",
+   "ar": "مياه مأمونة داخل المرفق",
+   "sourceRow": 47
+  },
+  {
+   "sheet": "Infrastructure_Utilities",
+   "term": "Backup_Power_Functional",
+   "ar": "طاقة احتياطية عاملة",
+   "sourceRow": 48
+  },
+  {
+   "sheet": "Infrastructure_Utilities",
+   "term": "Improved_Sanitation_Patients",
+   "ar": "صرف صحي ملائم للمرضى",
+   "sourceRow": 49
+  },
+  {
+   "sheet": "Infrastructure_Utilities",
+   "term": "Safe_Waste_Segregation_Disposal",
+   "ar": "فرز وتخلص آمن من النفايات",
+   "sourceRow": 50
+  },
+  {
+   "sheet": "Infrastructure_Utilities",
+   "term": "Cold_Chain_Functional",
+   "ar": "سلسلة تبريد عاملة",
+   "sourceRow": 51
+  },
+  {
+   "sheet": "Medicines_Commodities",
+   "term": "Tracer_Item / Available_Today",
+   "ar": "الصنف الدليلي / متوفر اليوم",
+   "sourceRow": 52
+  },
+  {
+   "sheet": "Medicines_Commodities",
+   "term": "Stockout_Days_Last_90d",
+   "ar": "أيام النفاد خلال ٩٠ يوماً",
+   "sourceRow": 53
+  },
+  {
+   "sheet": "Medicines_Commodities",
+   "term": "Expired_Stock_On_Shelf",
+   "ar": "مخزون منتهي الصلاحية",
+   "sourceRow": 54
+  },
+  {
+   "sheet": "Medicines_Commodities",
+   "term": "Stock_Card_Accurate",
+   "ar": "بطاقة الصنف مطابقة",
+   "sourceRow": 55
+  },
+  {
+   "sheet": "Equipment_Diagnostics",
+   "term": "Available / Functional",
+   "ar": "متوفر / يعمل",
+   "sourceRow": 56
+  },
+  {
+   "sheet": "Equipment_Diagnostics",
+   "term": "Calibrated_Or_Checked",
+   "ar": "معايَر أو مفحوص",
+   "sourceRow": 57
+  },
+  {
+   "sheet": "Service_Readiness",
+   "term": "Service_Offered",
+   "ar": "الخدمة مقدَّمة",
+   "sourceRow": 58
+  },
+  {
+   "sheet": "Service_Readiness",
+   "term": "Trained_Staff / Guidelines / Equipment / Medicines / Diagnostics",
+   "ar": "كوادر مدرّبة / أدلة / تجهيزات / أدوية / فحوصات",
+   "sourceRow": 59
+  },
+  {
+   "sheet": "Service_Readiness",
+   "term": "Readiness_Percent",
+   "ar": "نسبة الجاهزية",
+   "sourceRow": 60
+  },
+  {
+   "sheet": "Action_Plan",
+   "term": "Problem / Root_Cause / Intervention",
+   "ar": "المشكلة / السبب الجذري / التدخل",
+   "sourceRow": 61
+  },
+  {
+   "sheet": "Action_Plan",
+   "term": "Responsible_Person / Responsible_Level",
+   "ar": "المسؤول / المستوى المسؤول",
+   "sourceRow": 62
+  },
+  {
+   "sheet": "Action_Plan",
+   "term": "Baseline / Target",
+   "ar": "خط الأساس / المستهدف",
+   "sourceRow": 63
+  },
+  {
+   "sheet": "Action_Plan",
+   "term": "Start_Date / Due_Date",
+   "ar": "تاريخ البدء / تاريخ الاستحقاق",
+   "sourceRow": 64
+  },
+  {
+   "sheet": "Action_Plan",
+   "term": "Status / Completion_Percentage",
+   "ar": "الحالة / نسبة الإنجاز",
+   "sourceRow": 65
+  },
+  {
+   "sheet": "Action_Plan",
+   "term": "OVERDUE / NO OWNER / NO TARGET / NO BUDGET / REPEAT",
+   "ar": "متأخر / بلا مسؤول / بلا مستهدف / بلا ميزانية / مشكلة متكررة",
+   "sourceRow": 66
+  },
+  {
+   "sheet": "Supervision_Log",
+   "term": "Checklist_Score_Percent",
+   "ar": "نسبة درجة قائمة الإشراف",
+   "sourceRow": 67
+  },
+  {
+   "sheet": "Supervision_Log",
+   "term": "Key_Findings / Actions_Agreed",
+   "ar": "أبرز الملاحظات / الإجراءات المتفق عليها",
+   "sourceRow": 68
+  },
+  {
+   "sheet": "Dashboards",
+   "term": "Overall PHC score",
+   "ar": "الدرجة الكلية لأداء الرعاية الأولية",
+   "sourceRow": 69
+  },
+  {
+   "sheet": "Dashboards",
+   "term": "Critical-failure gates",
+   "ar": "بوابات الإخفاق الحرج",
+   "sourceRow": 70
+  },
+  {
+   "sheet": "Dashboards",
+   "term": "Equity gap (districts)",
+   "ar": "فجوة الإنصاف بين البلديات",
+   "sourceRow": 71
+  },
+  {
+   "sheet": "Data_Quality_Report",
+   "term": "DQ_Score / Checks_Failed",
+   "ar": "درجة جودة البيانات / الفحوص المخفقة",
+   "sourceRow": 72
+  }
+ ],
+ "source": {
+  "fileName": "PHC_Monitoring_Workbook_v1.1_Production_CLEAN.xlsx",
+  "sha256": "7e478153e2ed57e7a27e28d06adf8f6387a5ceaa74e222bea7fb8211eb7eeb68",
+  "bytes": 328963,
+  "importedAt": "2026-08-12T00:37:42.624Z",
+  "importerVersion": "1.0.0"
+ }
+}

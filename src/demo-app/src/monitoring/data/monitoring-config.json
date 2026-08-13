@@ -1,0 +1,1120 @@
+{
+ "configVersion": "v1.1+7e478153e2ed",
+ "effectiveDate": "2026-08-12",
+ "approvalStatus": "workbook_baseline",
+ "approvalNote": "Imported unchanged from the production workbook. Local edits create a draft that must be explicitly approved before becoming active.",
+ "sourceHash": "7e478153e2ed57e7a27e28d06adf8f6387a5ceaa74e222bea7fb8211eb7eeb68",
+ "ragThresholds": {
+  "green": 80,
+  "yellow": 60,
+  "orange": 40,
+  "sourceRows": [
+   6,
+   7,
+   8
+  ]
+ },
+ "ragBands": [
+  {
+   "id": "green",
+   "labels": {
+    "en": "Green",
+    "ar": "أخضر"
+   },
+   "gloss": {
+    "en": "Good",
+    "ar": "جيد"
+   },
+   "symbol": "●"
+  },
+  {
+   "id": "yellow",
+   "labels": {
+    "en": "Yellow",
+    "ar": "أصفر"
+   },
+   "gloss": {
+    "en": "Needs attention",
+    "ar": "يحتاج انتباهاً"
+   },
+   "symbol": "◐"
+  },
+  {
+   "id": "orange",
+   "labels": {
+    "en": "Orange",
+    "ar": "برتقالي"
+   },
+   "gloss": {
+    "en": "Weak",
+    "ar": "ضعيف"
+   },
+   "symbol": "◔"
+  },
+  {
+   "id": "red",
+   "labels": {
+    "en": "Red",
+    "ar": "أحمر"
+   },
+   "gloss": {
+    "en": "Serious",
+    "ar": "حرج"
+   },
+   "symbol": "○"
+  },
+  {
+   "id": "critical",
+   "labels": {
+    "en": "CRITICAL",
+    "ar": "حرِج"
+   },
+   "gloss": {
+    "en": "Safety override",
+    "ar": "إنذار سلامة يتجاوز الدرجة"
+   },
+   "symbol": "⛔",
+   "override": true
+  }
+ ],
+ "currentReportingMonth": "2026-08",
+ "domains": [
+  {
+   "id": "infrastructure",
+   "calcColumn": "I",
+   "weightRow": 12,
+   "weightLabel": "Infrastructure",
+   "labels": {
+    "en": "Infrastructure",
+    "ar": "البنية التحتية"
+   },
+   "method": "sheet_score_percent",
+   "sheet": "Infrastructure_Utilities",
+   "weight": 1,
+   "weightLabelInWorkbook": "Infrastructure"
+  },
+  {
+   "id": "workforce",
+   "calcColumn": "J",
+   "weightRow": 13,
+   "weightLabel": "Workforce",
+   "labels": {
+    "en": "Workforce",
+    "ar": "الكوادر"
+   },
+   "method": "workforce_composite",
+   "sheet": "Workforce",
+   "detail": "0.6 × (filled ÷ approved × 100) + 0.4 × (100 − absenteeism%). N/A when approved posts total zero.",
+   "formula": "IF(SUMIFS(Workforce!$C:$C,...)=0,\"N/A\",ROUND(0.6*100*SUMIFS(filled)/SUMIFS(approved)+0.4*(100-IF(SUMIFS(expected)=0,0,100*SUMIFS(absent)/SUMIFS(expected))),1))",
+   "weight": 1,
+   "weightLabelInWorkbook": "Workforce"
+  },
+  {
+   "id": "medicines",
+   "calcColumn": "K",
+   "weightRow": 14,
+   "weightLabel": "Medicines",
+   "labels": {
+    "en": "Medicines",
+    "ar": "الأدوية"
+   },
+   "method": "yes_no_share",
+   "sheet": "Medicines_Commodities",
+   "column": "Available_Today",
+   "weight": 1,
+   "weightLabelInWorkbook": "Medicines"
+  },
+  {
+   "id": "equipment",
+   "calcColumn": "L",
+   "weightRow": 15,
+   "weightLabel": "Equipment",
+   "labels": {
+    "en": "Equipment",
+    "ar": "التجهيزات"
+   },
+   "method": "yes_no_share",
+   "sheet": "Equipment_Diagnostics",
+   "column": "Functional",
+   "weight": 1,
+   "weightLabelInWorkbook": "Equipment"
+  },
+  {
+   "id": "service_availability",
+   "calcColumn": "M",
+   "weightRow": 16,
+   "weightLabel": "Service availability",
+   "labels": {
+    "en": "Service availability",
+    "ar": "توافر الخدمات"
+   },
+   "method": "yes_no_share",
+   "sheet": "Service_Readiness",
+   "column": "Service_Offered",
+   "weight": 1,
+   "weightLabelInWorkbook": "Service availability"
+  },
+  {
+   "id": "service_readiness",
+   "calcColumn": "N",
+   "weightRow": 17,
+   "weightLabel": "Service readiness",
+   "labels": {
+    "en": "Service readiness",
+    "ar": "جاهزية الخدمات"
+   },
+   "method": "mean_readiness_percent",
+   "sheet": "Service_Readiness",
+   "column": "Readiness_Percent",
+   "detail": "Mean of Readiness_Percent across offered services, excluding N/A and blanks.",
+   "weight": 1,
+   "weightLabelInWorkbook": "Service readiness"
+  },
+  {
+   "id": "quality_safety",
+   "calcColumn": "O",
+   "weightRow": 18,
+   "weightLabel": "Quality & safety",
+   "labels": {
+    "en": "Quality & safety",
+    "ar": "الجودة والسلامة"
+   },
+   "method": "sheet_score_percent",
+   "sheet": "IPC_Patient_Safety",
+   "weight": 1,
+   "weightLabelInWorkbook": "Quality & safety"
+  },
+  {
+   "id": "infection_prevention",
+   "calcColumn": "P",
+   "weightRow": 19,
+   "weightLabel": "Infection prevention",
+   "labels": {
+    "en": "Infection prevention",
+    "ar": "مكافحة العدوى"
+   },
+   "method": "sheet_score_percent",
+   "sheet": "IPC_Patient_Safety",
+   "duplicateOf": "quality_safety",
+   "note": {
+    "en": "The workbook sets this column to =O5, so \"Quality & safety\" and \"Infection prevention\" are the SAME IPC score counted twice, each carrying its own weight. Reproduced faithfully and flagged — it is a workbook design question, not a defect to fix silently.",
+    "ar": "يضبط المصنف هذا العمود ليساوي عمود الجودة والسلامة، فتُحتسب درجة مكافحة العدوى مرتين. أُعيد إنتاج السلوك كما هو مع الإشارة إليه."
+   },
+   "weight": 1,
+   "weightLabelInWorkbook": "Infection prevention"
+  },
+  {
+   "id": "information_systems",
+   "calcColumn": "Q",
+   "weightRow": 20,
+   "weightLabel": "Information systems",
+   "labels": {
+    "en": "Information systems",
+    "ar": "نظم المعلومات"
+   },
+   "method": "sheet_score_percent",
+   "sheet": "Health_Information_Systems",
+   "weight": 1,
+   "weightLabelInWorkbook": "Information systems"
+  },
+  {
+   "id": "patient_experience",
+   "calcColumn": "R",
+   "weightRow": 21,
+   "weightLabel": "Patient experience",
+   "labels": {
+    "en": "Patient experience",
+    "ar": "تجربة المريض"
+   },
+   "method": "sheet_score_percent",
+   "sheet": "Patient_Experience",
+   "weight": 1,
+   "weightLabelInWorkbook": "Patient experience"
+  },
+  {
+   "id": "referral_system",
+   "calcColumn": "S",
+   "weightRow": 22,
+   "weightLabel": "Referral system",
+   "labels": {
+    "en": "Referral system",
+    "ar": "نظام الإحالة"
+   },
+   "method": "sheet_score_percent",
+   "sheet": "Referral_Continuity",
+   "weight": 1,
+   "weightLabelInWorkbook": "Referral system"
+  },
+  {
+   "id": "emergency_resilience",
+   "calcColumn": "T",
+   "weightRow": 23,
+   "weightLabel": "Emergency resilience",
+   "labels": {
+    "en": "Emergency resilience",
+    "ar": "الجاهزية للطوارئ"
+   },
+   "method": "sheet_score_percent",
+   "sheet": "Emergency_Resilience",
+   "weight": 1,
+   "weightLabelInWorkbook": "Emergency resilience"
+  },
+  {
+   "id": "management",
+   "calcColumn": "U",
+   "weightRow": 24,
+   "weightLabel": "Management",
+   "labels": {
+    "en": "Management",
+    "ar": "الإدارة"
+   },
+   "method": "sheet_score_percent",
+   "sheet": "Facility_Profile",
+   "weight": 1,
+   "weightLabelInWorkbook": "Management"
+  },
+  {
+   "id": "mnch_immunization",
+   "calcColumn": "V",
+   "weightRow": 25,
+   "weightLabel": "MNCH & immunization",
+   "labels": {
+    "en": "MNCH & immunization",
+    "ar": "صحة الأم والطفل والتطعيم"
+   },
+   "method": "mean_of_two_sheet_scores",
+   "sheets": [
+    "Maternal_Newborn_Child",
+    "Immunization"
+   ],
+   "detail": "Mean of the two sheet Score_Percent values; N/A if either is missing (the workbook wraps the sum in IFERROR).",
+   "weight": 1,
+   "weightLabelInWorkbook": "MNCH & immunization"
+  }
+ ],
+ "gates": [
+  {
+   "id": "gate_water",
+   "order": 1,
+   "labels": {
+    "en": "Safe water",
+    "ar": "مياه آمنة"
+   },
+   "sheet": "Infrastructure_Utilities",
+   "column": "Improved_Water_On_Premises",
+   "failValue": "No",
+   "calcColumn": "Y",
+   "formula": "IF($A5=\"\",\"\",IF(IFERROR(INDEX(Infrastructure_Utilities!$C$2:$C$400,MATCH($A5,Infrastructure_Utilities!$A$2:$A$400,0)),\"x\")=\"No\",1,0))",
+   "failWhen": {
+    "en": "No improved water source on the premises",
+    "ar": "لا يوجد مصدر مياه محسّن داخل المرفق"
+   },
+   "workbookFormula": "IF($A5=\"\",\"\",IF(IFERROR(INDEX(Infrastructure_Utilities!$C$2:$C$400,MATCH($A5,Infrastructure_Utilities!$A$2:$A$400,0)),\"x\")=\"No\",1,0))"
+  },
+  {
+   "id": "gate_ipc",
+   "order": 2,
+   "labels": {
+    "en": "IPC basics",
+    "ar": "أساسيات مكافحة العدوى"
+   },
+   "sheet": "IPC_Patient_Safety",
+   "column": "Hand_Hygiene_Stations_Care_Points",
+   "failValue": "No",
+   "calcColumn": "Z",
+   "formula": "IF($A5=\"\",\"\",IF(IFERROR(INDEX(IPC_Patient_Safety!$C$2:$C$400,MATCH($A5,IPC_Patient_Safety!$A$2:$A$400,0)),\"x\")=\"No\",1,0))",
+   "failWhen": {
+    "en": "No hand-hygiene station at care points",
+    "ar": "لا توجد نقطة لغسل اليدين عند مواضع الرعاية"
+   },
+   "workbookFormula": "IF($A5=\"\",\"\",IF(IFERROR(INDEX(IPC_Patient_Safety!$C$2:$C$400,MATCH($A5,IPC_Patient_Safety!$A$2:$A$400,0)),\"x\")=\"No\",1,0))"
+  },
+  {
+   "id": "gate_emergency_medicines",
+   "order": 3,
+   "labels": {
+    "en": "Emergency medicines",
+    "ar": "أدوية الطوارئ"
+   },
+   "sheet": "Medicines_Commodities",
+   "column": "Available_Today",
+   "tracerItems": [
+    "Adrenaline",
+    "Oxytocin"
+   ],
+   "failValue": "No",
+   "calcColumn": "AA",
+   "formula": "IF($A5=\"\",\"\",IF(COUNTIFS(Medicines_Commodities!$A$2:$A$3500,$A5,Medicines_Commodities!$B$2:$B$3500,\"Adrenaline\",Medicines_Commodities!$D$2:$D$3500,\"No\")+COUNTIFS(Medicines_Commodities!$A$2:$A$3500,$A5,Medicines_Commodities!$B$2:$B$3500,\"Oxytocin\",Medicines_Commodities!$D$2:$D$3500,\"No\")>0,1,0))",
+   "failWhen": {
+    "en": "Adrenaline or oxytocin not available today",
+    "ar": "الأدرينالين أو الأوكسيتوسين غير متوفر اليوم"
+   },
+   "workbookFormula": "IF($A5=\"\",\"\",IF(COUNTIFS(Medicines_Commodities!$A$2:$A$3500,$A5,Medicines_Commodities!$B$2:$B$3500,\"Adrenaline\",Medicines_Commodities!$D$2:$D$3500,\"No\")+COUNTIFS(Medicines_Commodities!$A$2:$A$3500,$A5,Medicines_Commodities!$B$2:$B$3500,\"Oxytocin\",Medicines_Commodities!$D$2:$D$3500,\"No\")>0,1,0))"
+  },
+  {
+   "id": "gate_referral",
+   "order": 4,
+   "labels": {
+    "en": "Referral/communication",
+    "ar": "الإحالة والاتصال"
+   },
+   "sheet": "Referral_Continuity",
+   "column": "Transport_Arrangement_24h",
+   "failValue": "No",
+   "calcColumn": "AB",
+   "formula": "IF($A5=\"\",\"\",IF(IFERROR(INDEX(Referral_Continuity!$F$2:$F$400,MATCH($A5,Referral_Continuity!$A$2:$A$400,0)),\"x\")=\"No\",1,0))",
+   "failWhen": {
+    "en": "No 24-hour emergency transport arrangement",
+    "ar": "لا يوجد ترتيب لنقل الطوارئ على مدار الساعة"
+   },
+   "workbookFormula": "IF($A5=\"\",\"\",IF(IFERROR(INDEX(Referral_Continuity!$F$2:$F$400,MATCH($A5,Referral_Continuity!$A$2:$A$400,0)),\"x\")=\"No\",1,0))"
+  },
+  {
+   "id": "gate_waste",
+   "order": 5,
+   "labels": {
+    "en": "Waste disposal",
+    "ar": "التخلص من النفايات"
+   },
+   "sheet": "Infrastructure_Utilities",
+   "column": "Safe_Waste_Segregation_Disposal",
+   "failValue": "No",
+   "calcColumn": "AC",
+   "formula": "IF($A5=\"\",\"\",IF(IFERROR(INDEX(Infrastructure_Utilities!$J$2:$J$400,MATCH($A5,Infrastructure_Utilities!$A$2:$A$400,0)),\"x\")=\"No\",1,0))",
+   "failWhen": {
+    "en": "Clinical waste not safely segregated and disposed of",
+    "ar": "النفايات الطبية لا تُفرز ويُتخلص منها بأمان"
+   },
+   "workbookFormula": "IF($A5=\"\",\"\",IF(IFERROR(INDEX(Infrastructure_Utilities!$J$2:$J$400,MATCH($A5,Infrastructure_Utilities!$A$2:$A$400,0)),\"x\")=\"No\",1,0))"
+  },
+  {
+   "id": "gate_documentation",
+   "order": 6,
+   "labels": {
+    "en": "Documentation",
+    "ar": "التوثيق"
+   },
+   "sheet": "Health_Information_Systems",
+   "column": "Registers_Complete",
+   "failValue": "No",
+   "calcColumn": "AD",
+   "formula": "IF($A5=\"\",\"\",IF(IFERROR(INDEX(Health_Information_Systems!$E$2:$E$400,MATCH($A5,Health_Information_Systems!$A$2:$A$400,0)),\"x\")=\"No\",1,0))",
+   "failWhen": {
+    "en": "Registers not complete",
+    "ar": "السجلات غير مكتملة"
+   },
+   "workbookFormula": "IF($A5=\"\",\"\",IF(IFERROR(INDEX(Health_Information_Systems!$E$2:$E$400,MATCH($A5,Health_Information_Systems!$A$2:$A$400,0)),\"x\")=\"No\",1,0))"
+  },
+  {
+   "id": "gate_staffing",
+   "order": 7,
+   "labels": {
+    "en": "Minimum staffing",
+    "ar": "الحد الأدنى من الكوادر"
+   },
+   "sheet": "Workforce",
+   "column": "Present_On_Assessment_Day",
+   "cadres": [
+    "Physician",
+    "Nurse",
+    "Midwife"
+   ],
+   "calcColumn": "AE",
+   "formula": "IF($A5=\"\",\"\",IF(COUNTIF(Workforce!$A$2:$A$2500,$A5)=0,0,IF(SUMIFS(Workforce!$D$2:$D$2500,Workforce!$A$2:$A$2500,$A5,Workforce!$B$2:$B$2500,\"Physician\")+SUMIFS(Workforce!$D$2:$D$2500,Workforce!$A$2:$A$2500,$A5,Workforce!$B$2:$B$2500,\"Nurse\")+SUMIFS(Workforce!$D$2:$D$2500,Workforce!$A$2:$A$2500,$A5,Workforce!$B$2:$B$2500,\"Midwife\")=0,1,0)))",
+   "failWhen": {
+    "en": "No physician, nurse or midwife present on the assessment day",
+    "ar": "لا يوجد طبيب أو ممرض أو قابلة حاضر يوم التقييم"
+   },
+   "note": {
+    "en": "The workbook returns 0 (not failed) when a facility has no Workforce rows at all. This app reports that case as \"unknown\" instead, so absent data is never displayed as a pass.",
+    "ar": "يعيد المصنف صفراً عند غياب صفوف الكوادر تماماً؛ يعرضها هذا التطبيق «غير معروف» بدل اعتبارها ناجحة."
+   },
+   "workbookFormula": "IF($A5=\"\",\"\",IF(COUNTIF(Workforce!$A$2:$A$2500,$A5)=0,0,IF(SUMIFS(Workforce!$D$2:$D$2500,Workforce!$A$2:$A$2500,$A5,Workforce!$B$2:$B$2500,\"Physician\")+SUMIFS(Workforce!$D$2:$D$2500,Workforce!$A$2:$A$2500,$A5,Workforce!$B$2:$B$2500,\"Nurse\")+SUMIFS(Workforce!$D$2:$D$2500,Workforce!$A$2:$A$2500,$A5,Workforce!$B$2:$B$2500,\"Midwife\")=0,1,0)))"
+  }
+ ],
+ "monthlyIndicators": [
+  {
+   "id": "absenteeism_pct",
+   "labels": {
+    "en": "Staff absenteeism rate",
+    "ar": "معدل غياب الكوادر"
+   },
+   "numerator": "Staff_Days_Absent",
+   "denominator": "Total_Staff_Days_Expected",
+   "direction": "lower_better"
+  },
+  {
+   "id": "referral_completion_pct",
+   "labels": {
+    "en": "Referral completion",
+    "ar": "إتمام الإحالة"
+   },
+   "numerator": "Referrals_Completed",
+   "denominator": "Referrals_Made",
+   "direction": "higher_better"
+  },
+  {
+   "id": "complaint_resolution_pct",
+   "labels": {
+    "en": "Complaint resolution",
+    "ar": "حل الشكاوى"
+   },
+   "numerator": "Complaints_Resolved",
+   "denominator": "Patient_Complaints",
+   "direction": "higher_better"
+  },
+  {
+   "id": "htn_control_pct",
+   "labels": {
+    "en": "HTN control rate",
+    "ar": "انضباط ضغط الدم"
+   },
+   "numerator": "Hypertension_Patients_Controlled",
+   "denominator": "Hypertension_Patients_Seen",
+   "direction": "higher_better"
+  },
+  {
+   "id": "dm_control_pct",
+   "labels": {
+    "en": "DM control rate",
+    "ar": "انضباط السكري"
+   },
+   "numerator": "Diabetes_Patients_Controlled",
+   "denominator": "Diabetes_Patients_Seen",
+   "direction": "higher_better"
+  },
+  {
+   "id": "penta3_coverage_pct",
+   "labels": {
+    "en": "Penta3 coverage (proxy)",
+    "ar": "تغطية الخماسي (تقديري)"
+   },
+   "numerator": "DPT_or_Penta_Doses",
+   "numeratorDivisor": 3,
+   "denominatorFrom": "facility.populationUnder5",
+   "denominatorDivisor": 60,
+   "cap": 150,
+   "direction": "higher_better",
+   "detail": "Penta doses ÷ 3 against (under-5 population ÷ 60). Proxy only; capped at 150 per the indicator dictionary."
+  },
+  {
+   "id": "anc1_coverage_pct",
+   "labels": {
+    "en": "ANC1 coverage (proxy)",
+    "ar": "تغطية الحمل الأولى (تقديري)"
+   },
+   "numerator": "Antenatal_First_Visits",
+   "denominatorFrom": "facility.womenOfReproductiveAge",
+   "denominatorFactor": 0.033,
+   "denominatorDivisor": 12,
+   "cap": 150,
+   "direction": "higher_better",
+   "detail": "ANC first visits against (WRA × 3.3% ÷ 12). Fertility assumption is national, not local."
+  },
+  {
+   "id": "stockout_rate_pct",
+   "labels": {
+    "en": "Stock-out rate",
+    "ar": "معدل نفاد المخزون"
+   },
+   "method": "stockout_days_over_tracer_days",
+   "direction": "lower_better",
+   "detail": "Stock-out days across tracers ÷ (90 × tracers with data)."
+  }
+ ],
+ "indicatorTargets": [
+  {
+   "indicator": "Reporting completeness",
+   "target": 95,
+   "minimumStandard": 80,
+   "unit": "%",
+   "sourceRow": 29
+  },
+  {
+   "indicator": "Reporting timeliness",
+   "target": 90,
+   "minimumStandard": 75,
+   "unit": "%",
+   "sourceRow": 30
+  },
+  {
+   "indicator": "Essential medicine availability",
+   "target": 90,
+   "minimumStandard": 80,
+   "unit": "%",
+   "sourceRow": 31
+  },
+  {
+   "indicator": "Staff vacancy rate",
+   "target": 10,
+   "minimumStandard": 25,
+   "unit": "%",
+   "sourceRow": 32
+  },
+  {
+   "indicator": "Staff absenteeism rate",
+   "target": 5,
+   "minimumStandard": 10,
+   "unit": "%",
+   "sourceRow": 33
+  },
+  {
+   "indicator": "Functional equipment rate",
+   "target": 90,
+   "minimumStandard": 80,
+   "unit": "%",
+   "sourceRow": 34
+  },
+  {
+   "indicator": "General service readiness",
+   "target": 80,
+   "minimumStandard": 70,
+   "unit": "%",
+   "sourceRow": 35
+  },
+  {
+   "indicator": "IPC score",
+   "target": 90,
+   "minimumStandard": 80,
+   "unit": "%",
+   "sourceRow": 36
+  },
+  {
+   "indicator": "Referral completion",
+   "target": 80,
+   "minimumStandard": 60,
+   "unit": "%",
+   "sourceRow": 37
+  },
+  {
+   "indicator": "Complaint resolution",
+   "target": 90,
+   "minimumStandard": 70,
+   "unit": "%",
+   "sourceRow": 38
+  },
+  {
+   "indicator": "HTN control rate",
+   "target": 50,
+   "minimumStandard": 35,
+   "unit": "%",
+   "sourceRow": 39
+  },
+  {
+   "indicator": "DM control rate",
+   "target": 50,
+   "minimumStandard": 35,
+   "unit": "%",
+   "sourceRow": 40
+  },
+  {
+   "indicator": "Penta3 coverage (proxy)",
+   "target": 90,
+   "minimumStandard": 80,
+   "unit": "%",
+   "sourceRow": 41
+  },
+  {
+   "indicator": "ANC1 coverage (proxy)",
+   "target": 90,
+   "minimumStandard": 75,
+   "unit": "%",
+   "sourceRow": 42
+  },
+  {
+   "indicator": "Patient experience score",
+   "target": 85,
+   "minimumStandard": 70,
+   "unit": "%",
+   "sourceRow": 43
+  }
+ ],
+ "dqRules": [
+  {
+   "id": "R01",
+   "workbookText": "Duplicate or missing Facility_ID",
+   "severity": "critical",
+   "labels": {
+    "en": "Duplicate or missing Facility_ID",
+    "ar": "رمز مرفق مكرر أو مفقود"
+   },
+   "remediation": {
+    "en": "Resolve the facility mapping before submitting.",
+    "ar": "عالج ربط المرفق قبل الإرسال."
+   },
+   "implemented": true,
+   "workbookRow": 35
+  },
+  {
+   "id": "R02",
+   "workbookText": "Invalid or future dates",
+   "severity": "major",
+   "labels": {
+    "en": "Invalid or future dates",
+    "ar": "تواريخ غير صحيحة أو مستقبلية"
+   },
+   "remediation": {
+    "en": "Correct the date at source.",
+    "ar": "صحّح التاريخ في المصدر."
+   },
+   "implemented": true,
+   "workbookRow": 36
+  },
+  {
+   "id": "R03",
+   "workbookText": "Percentages outside 0–100",
+   "severity": "major",
+   "labels": {
+    "en": "Percentages outside 0–100",
+    "ar": "نسب خارج النطاق ٠–١٠٠"
+   },
+   "remediation": {
+    "en": "Check the entered percentage.",
+    "ar": "راجع النسبة المُدخلة."
+   },
+   "implemented": true,
+   "workbookRow": 37
+  },
+  {
+   "id": "R04",
+   "workbookText": "Numerator greater than denominator",
+   "severity": "critical",
+   "labels": {
+    "en": "Numerator greater than denominator",
+    "ar": "البسط أكبر من المقام"
+   },
+   "remediation": {
+    "en": "Recount both figures from the register.",
+    "ar": "أعد العد من السجل."
+   },
+   "implemented": true,
+   "workbookRow": 38
+  },
+  {
+   "id": "R05",
+   "workbookText": "Denominator zero → indicator shows N/A, never an error",
+   "severity": "info",
+   "labels": {
+    "en": "Zero denominator handled as N/A",
+    "ar": "المقام صفر يظهر N/A"
+   },
+   "remediation": {
+    "en": "No action — the indicator is correctly withheld.",
+    "ar": "لا إجراء — المؤشر محجوب بشكل صحيح."
+   },
+   "implemented": true,
+   "isConvention": true,
+   "workbookRow": 39
+  },
+  {
+   "id": "R06",
+   "workbookText": "Missing mandatory fields",
+   "severity": "major",
+   "labels": {
+    "en": "Missing mandatory fields",
+    "ar": "حقول إلزامية مفقودة"
+   },
+   "remediation": {
+    "en": "Complete the required fields.",
+    "ar": "أكمل الحقول المطلوبة."
+   },
+   "implemented": true,
+   "workbookRow": 40
+  },
+  {
+   "id": "R07",
+   "workbookText": "Facility level inconsistent with services reported",
+   "severity": "warning",
+   "labels": {
+    "en": "Facility level inconsistent with services",
+    "ar": "مستوى المرفق لا يتفق مع الخدمات"
+   },
+   "remediation": {
+    "en": "Confirm the level or the reported service.",
+    "ar": "أكّد المستوى أو الخدمة."
+   },
+   "implemented": true,
+   "detail": "A Health Post reporting delivery care is flagged for review, not blocked.",
+   "workbookRow": 41
+  },
+  {
+   "id": "R08",
+   "workbookText": "Duplicate facility-month rows in Monthly_Service_Data",
+   "severity": "critical",
+   "labels": {
+    "en": "Duplicate facility-month report",
+    "ar": "تكرار تقرير المرفق للشهر نفسه"
+   },
+   "remediation": {
+    "en": "Keep one report per facility per month.",
+    "ar": "تقرير واحد لكل مرفق لكل شهر."
+   },
+   "implemented": true,
+   "workbookRow": 42
+  },
+  {
+   "id": "R09",
+   "workbookText": "Service volume outliers (>3× facility median or 0 with prior activity)",
+   "severity": "warning",
+   "labels": {
+    "en": "Service volume outlier",
+    "ar": "قيمة شاذة في حجم الخدمة"
+   },
+   "remediation": {
+    "en": "Verify against the register before accepting.",
+    "ar": "تحقق من السجل قبل القبول."
+   },
+   "implemented": true,
+   "workbookRow": 43
+  },
+  {
+   "id": "R10",
+   "workbookText": "Service reported without minimum readiness",
+   "severity": "warning",
+   "labels": {
+    "en": "Service reported without minimum readiness",
+    "ar": "خدمة مُبلَّغ عنها دون الحد الأدنى من الجاهزية"
+   },
+   "remediation": {
+    "en": "Check readiness components for that service.",
+    "ar": "راجع مكونات الجاهزية لتلك الخدمة."
+   },
+   "implemented": true,
+   "workbookRow": 44
+  },
+  {
+   "id": "R11",
+   "workbookText": "Stock availability inconsistent with stock-out days",
+   "severity": "major",
+   "labels": {
+    "en": "Stock availability inconsistent with stock-out days",
+    "ar": "التوفر لا يتفق مع أيام النفاد"
+   },
+   "remediation": {
+    "en": "Reconcile against the stock card.",
+    "ar": "طابق مع بطاقة الصنف."
+   },
+   "implemented": true,
+   "detail": "Available today = Yes with 90 stock-out days, or = No with 0 stock-out days.",
+   "workbookRow": 45
+  },
+  {
+   "id": "R12",
+   "workbookText": "Staff present > approved establishment",
+   "severity": "major",
+   "labels": {
+    "en": "Staff present exceeds approved posts",
+    "ar": "الحاضرون أكثر من الوظائف المعتمدة"
+   },
+   "remediation": {
+    "en": "Recount by walking the facility.",
+    "ar": "أعد العد بالجولة الميدانية."
+   },
+   "implemented": true,
+   "workbookRow": 46
+  },
+  {
+   "id": "R13",
+   "workbookText": "GPS outside the expected regional bounds",
+   "severity": "major",
+   "labels": {
+    "en": "GPS outside regional bounds",
+    "ar": "الإحداثيات خارج حدود المنطقة"
+   },
+   "remediation": {
+    "en": "Recapture coordinates at the main entrance.",
+    "ar": "أعد التقاط الإحداثيات عند المدخل."
+   },
+   "implemented": true,
+   "workbookRow": 47
+  },
+  {
+   "id": "R14",
+   "workbookText": "Missing verification status",
+   "severity": "major",
+   "labels": {
+    "en": "Missing verification status",
+    "ar": "حالة التحقق مفقودة"
+   },
+   "remediation": {
+    "en": "Record whether the value was verified or reported only.",
+    "ar": "سجّل ما إذا كانت القيمة متحقَّقاً منها أم مُبلَّغة فقط."
+   },
+   "implemented": true,
+   "workbookRow": 48
+  }
+ ],
+ "dqBands": [
+  {
+   "id": "green",
+   "min": 95,
+   "labels": {
+    "en": "Green",
+    "ar": "أخضر"
+   }
+  },
+  {
+   "id": "yellow",
+   "min": 85,
+   "labels": {
+    "en": "Yellow",
+    "ar": "أصفر"
+   }
+  },
+  {
+   "id": "orange",
+   "min": 70,
+   "labels": {
+    "en": "Orange",
+    "ar": "برتقالي"
+   }
+  },
+  {
+   "id": "red",
+   "min": 0,
+   "labels": {
+    "en": "Red",
+    "ar": "أحمر"
+   }
+  }
+ ],
+ "answerSemantics": {
+  "scored": [
+   "Yes",
+   "No"
+  ],
+  "excluded": [
+   "Unknown",
+   "Not applicable",
+   "Not assessed"
+  ],
+  "rule": {
+   "en": "Scores count only Yes and No. Unknown, Not applicable and Not assessed are excluded from both numerator and denominator, so honesty is never punished. Zero denominators display N/A, never an error or a fake 0%.",
+   "ar": "تُحتسب الدرجات من إجابات «نعم» و«لا» فقط — أما «غير معروف» و«لا ينطبق» و«لم يُقيَّم» فتُستبعد من البسط والمقام معاً، فلا يُعاقَب الصدق أبداً. وعند انعدام المقام تظهر N/A وليس خطأً أو صفراً زائفاً."
+  }
+ },
+ "monthlyWorkflow": [
+  {
+   "days": "1–5",
+   "en": "Collect facility reports and enter them",
+   "ar": "جمع وإدخال التقارير"
+  },
+  {
+   "days": "6",
+   "en": "Run data quality; clear every red cell before the monthly meeting",
+   "ar": "فحص جودة البيانات قبل الاجتماع الشهري"
+  },
+  {
+   "days": "7",
+   "en": "Review the district dashboard and update the action plan",
+   "ar": "مراجعة لوحة البلدية وتحديث الإجراءات"
+  },
+  {
+   "days": "8",
+   "en": "Print facility scorecards and send them as feedback",
+   "ar": "طباعة بطاقات المرافق وإرسالها"
+  },
+  {
+   "days": "48h",
+   "en": "Any CRITICAL facility requires action within 48 hours, before any other improvement",
+   "ar": "أي مرفق حرِج يستوجب إجراءً خلال ٤٨ ساعة قبل أي تحسين آخر",
+   "critical": true
+  }
+ ],
+ "lists": {
+  "L_YesNo": [
+   "Yes",
+   "No"
+  ],
+  "L_YN4": [
+   "Yes",
+   "No",
+   "Unknown",
+   "Not applicable",
+   "Not assessed",
+   "East",
+   "Benghazi",
+   "Albayda",
+   "Lat_Min",
+   "31.8",
+   "31",
+   "24.5",
+   "Duplicate or missing Facility_ID",
+   "Invalid or future dates",
+   "Percentages outside 0–100",
+   "Numerator greater than denominator",
+   "Denominator zero → indicator shows N/A, never an error",
+   "Missing mandatory fields",
+   "Facility level inconsistent with services reported",
+   "Duplicate facility-month rows in Monthly_Service_Data",
+   "Service volume outliers (>3× facility median or 0 with prior activity)",
+   "Service reported without minimum readiness",
+   "Stock availability inconsistent with stock-out days",
+   "Staff present > approved establishment",
+   "GPS outside the expected regional bounds",
+   "Missing verification status"
+  ],
+  "L_Level": [
+   "Health Post",
+   "Health Centre",
+   "Polyclinic",
+   "South",
+   "Sebha",
+   "Murzuq",
+   "Lat_Max",
+   "33",
+   "33",
+   "28.5"
+  ],
+  "L_Owner": [
+   "Public",
+   "Private",
+   "NGO",
+   "Lon_Min",
+   "12",
+   "19.5",
+   "13"
+  ],
+  "L_Region": [
+   "West",
+   "East",
+   "South",
+   "Lon_Max",
+   "15.3",
+   "23.5",
+   "17.5"
+  ],
+  "L_UR": [
+   "Urban",
+   "Rural"
+  ],
+  "L_Status": [
+   "Functional",
+   "Partially functional",
+   "Closed"
+  ],
+  "L_Month": [
+   "2026-01",
+   "2026-02",
+   "2026-03",
+   "2026-04",
+   "2026-05",
+   "2026-06",
+   "2026-07",
+   "2026-08",
+   "2026-09",
+   "2026-10",
+   "2026-11",
+   "2026-12"
+  ],
+  "L_Verify": [
+   "Verified",
+   "Reported only",
+   "Not assessed"
+  ],
+  "L_ActStatus": [
+   "Not started",
+   "In progress",
+   "Completed",
+   "Verified",
+   "Cancelled"
+  ],
+  "L_RespLevel": [
+   "Facility",
+   "District",
+   "Region",
+   "National"
+  ],
+  "L_Cadre": [
+   "Physician",
+   "Nurse",
+   "Midwife",
+   "Pharmacist/Assistant",
+   "Lab technician",
+   "Community health worker"
+  ],
+  "L_District": [
+   "Tripoli",
+   "Zawiya",
+   "Misrata",
+   "Benghazi",
+   "Albayda",
+   "Sebha",
+   "Murzuq"
+  ],
+  "L_Service": [
+   "Outpatient care",
+   "Immunization",
+   "Antenatal care",
+   "Delivery care",
+   "Postnatal care",
+   "Family planning",
+   "Newborn care",
+   "Child health (IMCI)",
+   "Nutrition/growth monitoring",
+   "Adolescent health",
+   "Hypertension care",
+   "Diabetes care",
+   "CVD risk screening",
+   "Cervical cancer screening",
+   "Mental health care",
+   "TB screening/referral",
+   "HIV testing",
+   "Hepatitis testing",
+   "STI management",
+   "Emergency & first aid",
+   "Rehabilitation (basic)",
+   "Palliative care (basic)",
+   "Health promotion",
+   "Outreach services"
+  ]
+ },
+ "regionDistricts": {
+  "West": [
+   "Tripoli",
+   "Zawiya",
+   "Misrata"
+  ],
+  "East": [
+   "Benghazi",
+   "Albayda"
+  ],
+  "South": [
+   "Sebha",
+   "Murzuq"
+  ]
+ },
+ "gpsBounds": [
+  {
+   "region": "West",
+   "latMin": 31.8,
+   "latMax": 33,
+   "lonMin": 12,
+   "lonMax": 15.3,
+   "sourceRow": 29
+  },
+  {
+   "region": "East",
+   "latMin": 31,
+   "latMax": 33,
+   "lonMin": 19.5,
+   "lonMax": 23.5,
+   "sourceRow": 30
+  },
+  {
+   "region": "South",
+   "latMin": 24.5,
+   "latMax": 28.5,
+   "lonMin": 13,
+   "lonMax": 17.5,
+   "sourceRow": 31
+  }
+ ],
+ "source": {
+  "fileName": "PHC_Monitoring_Workbook_v1.1_Production_CLEAN.xlsx",
+  "sha256": "7e478153e2ed57e7a27e28d06adf8f6387a5ceaa74e222bea7fb8211eb7eeb68",
+  "bytes": 328963,
+  "importedAt": "2026-08-12T00:37:42.624Z",
+  "importerVersion": "1.0.0"
+ }
+}

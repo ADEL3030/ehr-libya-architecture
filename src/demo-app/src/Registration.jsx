@@ -1,12 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { db, queueOutbox } from './db.js';
 import { searchScore, normalizeArabicName, formatAge } from './clinical.js';
+import MunicipalityPicker from './directory/MunicipalityPicker.jsx';
 
 export default function Registration({ t, openPatient }) {
   const [q, setQ] = useState('');
   const [results, setResults] = useState([]);
   const [showNew, setShowNew] = useState(false);
-  const [form, setForm] = useState({ given: '', father: '', grand: '', family: '', sex: 'M', birthDate: '', phone: '', municipality: '' });
+  const [form, setForm] = useState({ given: '', father: '', grand: '', family: '', sex: 'M', birthDate: '', phone: '', municipality: '', municipalityId: null });
   const [dupWarn, setDupWarn] = useState(null);
   const [savedId, setSavedId] = useState(null);
 
@@ -102,7 +103,11 @@ export default function Registration({ t, openPatient }) {
               </select></div>
             <div><label>{t('تاريخ الميلاد', 'Birth date')}</label><input type="date" value={form.birthDate} onChange={set('birthDate')} /></div>
             <div><label>{t('الهاتف', 'Phone')}</label><input value={form.phone} onChange={set('phone')} inputMode="tel" /></div>
-            <div><label>{t('البلدية', 'Municipality')}</label><input value={form.municipality} onChange={set('municipality')} /></div>
+            {/* Municipality comes from the imported directory; manual entry stays
+                possible so registration is never blocked. Choosing a municipality
+                does NOT assign the patient to any facility. */}
+            <MunicipalityPicker t={t} value={form.municipality} municipalityId={form.municipalityId}
+              onChange={({ text, municipalityId }) => setForm(f => ({ ...f, municipality: text, municipalityId }))} />
           </div>
           <div style={{ display: 'flex', gap: 10, alignItems: 'center', marginTop: 14, flexWrap: 'wrap' }}>
             <button className="btn" disabled={!form.given || !form.family || !form.birthDate} onClick={save}>

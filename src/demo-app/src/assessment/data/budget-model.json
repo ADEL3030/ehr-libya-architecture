@@ -1,0 +1,597 @@
+{
+ "currency": "USD",
+ "indicative": true,
+ "readMe": [
+  "PHC Facility Assessment — Budget Model (Section 16)",
+  "Purpose: turn the assessment design into a negotiable budget. Yellow cells are inputs; grey cells are formulas; the Summary and Sensitivity sheets follow the design option chosen in Assumptions!B4.",
+  "Every figure is INDICATIVE (Libya assumptions labelled in the design document, Section 16). Replace unit costs with procurement-verified values before submission to the Ministry of Finance or partners.",
+  "Structure: Assumptions (drivers & unit costs) → Model (three options in parallel) → Budget_Summary (selected option, funding map, charts) → Sensitivity (which drivers matter).",
+  "Consistency with the design document: phases 1–8 map one-to-one to Section 16; the default hybrid option (~700 facilities, 20 teams) reproduces the US$1.6–2.4M indicative envelope."
+ ],
+ "options": [
+  "Hybrid",
+  "Census",
+  "Sample-only"
+ ],
+ "selectedOptionInWorkbook": "Hybrid",
+ "levelVisits": [
+  {
+   "level": "Health posts / units (L1)",
+   "hybrid": 240,
+   "census": 550,
+   "sampleOnly": 300,
+   "visitDays": 0.75,
+   "sourceRow": 8
+  },
+  {
+   "level": "Health centres (L2)",
+   "hybrid": 180,
+   "census": 460,
+   "sampleOnly": 260,
+   "visitDays": 1,
+   "sourceRow": 9
+  },
+  {
+   "level": "Polyclinics / comprehensive (L3)",
+   "hybrid": 100,
+   "census": 100,
+   "sampleOnly": 40,
+   "visitDays": 2,
+   "sourceRow": 10
+  },
+  {
+   "level": "Hospitals & referral units (L4)",
+   "hybrid": 120,
+   "census": 130,
+   "sampleOnly": 0,
+   "visitDays": 3,
+   "sourceRow": 11
+  },
+  {
+   "level": "Diagnostics/support (labs, blood, ambulance)",
+   "hybrid": 60,
+   "census": 80,
+   "sampleOnly": 0,
+   "visitDays": 1,
+   "sourceRow": 12
+  }
+ ],
+ "drivers": [
+  {
+   "label": "Number of field teams",
+   "raw": "20",
+   "value": 20,
+   "isPercent": false,
+   "sourceRow": 16
+  },
+  {
+   "label": "Travel/logistics overhead on team-days (%)",
+   "raw": "15%",
+   "value": 0.15,
+   "isPercent": true,
+   "sourceRow": 17
+  },
+  {
+   "label": "Security & access premium on fieldwork cost (%)",
+   "raw": "10%",
+   "value": 0.1,
+   "isPercent": true,
+   "sourceRow": 18
+  },
+  {
+   "label": "Working days per month",
+   "raw": "22",
+   "value": 22,
+   "isPercent": false,
+   "sourceRow": 19
+  },
+  {
+   "label": "Supervisor cost per day (salary+per-diem)",
+   "raw": "$140",
+   "value": 140,
+   "isPercent": false,
+   "sourceRow": 20
+  },
+  {
+   "label": "Clinical assessor cost per day (×2 per team)",
+   "raw": "$110",
+   "value": 110,
+   "isPercent": false,
+   "sourceRow": 21
+  },
+  {
+   "label": "Data/logistics officer cost per day",
+   "raw": "$90",
+   "value": 90,
+   "isPercent": false,
+   "sourceRow": 22
+  },
+  {
+   "label": "Vehicle rental + fuel per team-day",
+   "raw": "$120",
+   "value": 120,
+   "isPercent": false,
+   "sourceRow": 23
+  },
+  {
+   "label": "Driver cost per day",
+   "raw": "$60",
+   "value": 60,
+   "isPercent": false,
+   "sourceRow": 24
+  },
+  {
+   "label": "Tablets & power banks — number of kits",
+   "raw": "95",
+   "value": 95,
+   "isPercent": false,
+   "sourceRow": 27
+  },
+  {
+   "label": "Cost per tablet kit",
+   "raw": "$260",
+   "value": 260,
+   "isPercent": false,
+   "sourceRow": 28
+  },
+  {
+   "label": "Server, hosting, digital setup (lump)",
+   "raw": "$25,000",
+   "value": 25000,
+   "isPercent": false,
+   "sourceRow": 29
+  },
+  {
+   "label": "Instrument adaptation, translation & cognitive testing (lump)",
+   "raw": "$45,000",
+   "value": 45000,
+   "isPercent": false,
+   "sourceRow": 30
+  },
+  {
+   "label": "Ethics, approvals, MFL reconciliation (lump)",
+   "raw": "$35,000",
+   "value": 35000,
+   "isPercent": false,
+   "sourceRow": 31
+  },
+  {
+   "label": "Training — days",
+   "raw": "10",
+   "value": 10,
+   "isPercent": false,
+   "sourceRow": 32
+  },
+  {
+   "label": "Training — participants",
+   "raw": "100",
+   "value": 100,
+   "isPercent": false,
+   "sourceRow": 33
+  },
+  {
+   "label": "Training cost per participant-day (venue, per-diem, materials)",
+   "raw": "$65",
+   "value": 65,
+   "isPercent": false,
+   "sourceRow": 34
+  },
+  {
+   "label": "Pilot — facilities",
+   "raw": "30",
+   "value": 30,
+   "isPercent": false,
+   "sourceRow": 35
+  },
+  {
+   "label": "Pilot — cost per facility (all-in)",
+   "raw": "$1,400",
+   "value": 1400,
+   "isPercent": false,
+   "sourceRow": 36
+  },
+  {
+   "label": "Central team — person-months (management, data, analysis)",
+   "raw": "60",
+   "value": 60,
+   "isPercent": false,
+   "sourceRow": 37
+  },
+  {
+   "label": "Central team — cost per person-month",
+   "raw": "$2,500",
+   "value": 2500,
+   "isPercent": false,
+   "sourceRow": 38
+  },
+  {
+   "label": "Dissemination — national + 3 regional events (lump)",
+   "raw": "$60,000",
+   "value": 60000,
+   "isPercent": false,
+   "sourceRow": 39
+  },
+  {
+   "label": "QI follow-through year 1 (scorecards, district planning, sentinel)",
+   "raw": "$120,000",
+   "value": 120000,
+   "isPercent": false,
+   "sourceRow": 40
+  },
+  {
+   "label": "Contingency (%)",
+   "raw": "10%",
+   "value": 0.1,
+   "isPercent": true,
+   "sourceRow": 41
+  }
+ ],
+ "modelLines": [
+  {
+   "label": "Facilities visited",
+   "hybrid": 700,
+   "census": 1320,
+   "sampleOnly": 600,
+   "rawHybrid": "700",
+   "rawCensus": "1,320",
+   "rawSampleOnly": "600",
+   "formula": "Sum of level counts",
+   "sourceRow": 5
+  },
+  {
+   "label": "Assessment team-days (visits × days/level)",
+   "hybrid": 980,
+   "census": 1543,
+   "sampleOnly": 565,
+   "rawHybrid": "980",
+   "rawCensus": "1,543",
+   "rawSampleOnly": "565",
+   "formula": "Σ facilities × visit-days",
+   "sourceRow": 6
+  },
+  {
+   "label": "Team-days incl. travel overhead",
+   "hybrid": 1127,
+   "census": 1774,
+   "sampleOnly": 650,
+   "rawHybrid": "1,127",
+   "rawCensus": "1,774",
+   "rawSampleOnly": "650",
+   "formula": "× (1+travel %)",
+   "sourceRow": 7
+  },
+  {
+   "label": "Field duration (working days)",
+   "hybrid": 57,
+   "census": 89,
+   "sampleOnly": 33,
+   "rawHybrid": "57",
+   "rawCensus": "89",
+   "rawSampleOnly": "33",
+   "formula": "÷ number of teams",
+   "sourceRow": 8
+  },
+  {
+   "label": "Field duration (months)",
+   "hybrid": 2.6,
+   "census": 4,
+   "sampleOnly": 1.5,
+   "rawHybrid": "2.6",
+   "rawCensus": "4.0",
+   "rawSampleOnly": "1.5",
+   "formula": "÷ working days/month",
+   "sourceRow": 9
+  },
+  {
+   "label": "Team cost per day (4 staff + vehicle + driver)",
+   "hybrid": 630,
+   "census": 630,
+   "sampleOnly": 630,
+   "rawHybrid": "$630",
+   "rawCensus": "$630",
+   "rawSampleOnly": "$630",
+   "formula": "Role day-costs summed",
+   "sourceRow": 10
+  },
+  {
+   "label": "1. Preparation & design",
+   "hybrid": 102500,
+   "census": 102500,
+   "sampleOnly": 102500,
+   "rawHybrid": "$102,500",
+   "rawCensus": "$102,500",
+   "rawSampleOnly": "$102,500",
+   "formula": "Translation + ethics + 15% central team",
+   "sourceRow": 11
+  },
+  {
+   "label": "2. Digital systems & equipment",
+   "hybrid": 49700,
+   "census": 49700,
+   "sampleOnly": 49700,
+   "rawHybrid": "$49,700",
+   "rawCensus": "$49,700",
+   "rawSampleOnly": "$49,700",
+   "formula": "Tablet kits + server/hosting",
+   "sourceRow": 12
+  },
+  {
+   "label": "3. Training & pilot",
+   "hybrid": 107000,
+   "census": 107000,
+   "sampleOnly": 107000,
+   "rawHybrid": "$107,000",
+   "rawCensus": "$107,000",
+   "rawSampleOnly": "$107,000",
+   "formula": "Participant-days + pilot facilities",
+   "sourceRow": 13
+  },
+  {
+   "label": "4. Field data collection",
+   "hybrid": 781011,
+   "census": 1229295,
+   "sampleOnly": 450277,
+   "rawHybrid": "$781,011",
+   "rawCensus": "$1,229,295",
+   "rawSampleOnly": "$450,277",
+   "formula": "Team-days × team day-cost × (1+security)",
+   "sourceRow": 14
+  },
+  {
+   "label": "5. Data management & analysis",
+   "hybrid": 67500,
+   "census": 67500,
+   "sampleOnly": 67500,
+   "rawHybrid": "$67,500",
+   "rawCensus": "$67,500",
+   "rawSampleOnly": "$67,500",
+   "formula": "45% of central team",
+   "sourceRow": 15
+  },
+  {
+   "label": "6. Reporting & dissemination",
+   "hybrid": 82500,
+   "census": 82500,
+   "sampleOnly": 82500,
+   "rawHybrid": "$82,500",
+   "rawCensus": "$82,500",
+   "rawSampleOnly": "$82,500",
+   "formula": "Events + 15% central team",
+   "sourceRow": 16
+  },
+  {
+   "label": "7. QI follow-through (year 1)",
+   "hybrid": 157500,
+   "census": 157500,
+   "sampleOnly": 157500,
+   "rawHybrid": "$157,500",
+   "rawCensus": "$157,500",
+   "rawSampleOnly": "$157,500",
+   "formula": "QI lump + 25% central team",
+   "sourceRow": 17
+  },
+  {
+   "label": "Subtotal",
+   "hybrid": 1347711,
+   "census": 1795995,
+   "sampleOnly": 1016977,
+   "rawHybrid": "$1,347,711",
+   "rawCensus": "$1,795,995",
+   "rawSampleOnly": "$1,016,977",
+   "formula": "Lines 1–7",
+   "sourceRow": 18
+  },
+  {
+   "label": "8. Contingency",
+   "hybrid": 134771,
+   "census": 179600,
+   "sampleOnly": 101698,
+   "rawHybrid": "$134,771",
+   "rawCensus": "$179,600",
+   "rawSampleOnly": "$101,698",
+   "formula": "× contingency %",
+   "sourceRow": 19
+  },
+  {
+   "label": "TOTAL",
+   "hybrid": 1482482,
+   "census": 1975595,
+   "sampleOnly": 1118674,
+   "rawHybrid": "$1,482,482",
+   "rawCensus": "$1,975,595",
+   "rawSampleOnly": "$1,118,674",
+   "formula": "Subtotal + contingency",
+   "sourceRow": 20
+  },
+  {
+   "label": "Cost per facility visited",
+   "hybrid": 2118,
+   "census": 1497,
+   "sampleOnly": 1864,
+   "rawHybrid": "$2,118",
+   "rawCensus": "$1,497",
+   "rawSampleOnly": "$1,864",
+   "formula": "Total ÷ facilities",
+   "sourceRow": 21
+  }
+ ],
+ "phases": [
+  {
+   "label": "1. Preparation & design",
+   "amount": 102500,
+   "share": 0.069,
+   "cumulative": 102500,
+   "sourceRow": 8
+  },
+  {
+   "label": "2. Digital systems & equipment",
+   "amount": 49700,
+   "share": 0.034,
+   "cumulative": 152200,
+   "sourceRow": 9
+  },
+  {
+   "label": "3. Training & pilot",
+   "amount": 107000,
+   "share": 0.07200000000000001,
+   "cumulative": 259200,
+   "sourceRow": 10
+  },
+  {
+   "label": "4. Field data collection",
+   "amount": 781011,
+   "share": 0.527,
+   "cumulative": 1040211,
+   "sourceRow": 11
+  },
+  {
+   "label": "5. Data management & analysis",
+   "amount": 67500,
+   "share": 0.046,
+   "cumulative": 1107711,
+   "sourceRow": 12
+  },
+  {
+   "label": "6. Reporting & dissemination",
+   "amount": 82500,
+   "share": 0.055999999999999994,
+   "cumulative": 1190211,
+   "sourceRow": 13
+  },
+  {
+   "label": "7. QI follow-through (year 1)",
+   "amount": 157500,
+   "share": 0.106,
+   "cumulative": 1347711,
+   "sourceRow": 14
+  },
+  {
+   "label": "8. Contingency",
+   "amount": 134771,
+   "share": 0.091,
+   "cumulative": 1482482,
+   "sourceRow": 15
+  },
+  {
+   "label": "TOTAL",
+   "amount": 1482482,
+   "share": 1,
+   "cumulative": null,
+   "sourceRow": 16
+  },
+  {
+   "label": "Cost per facility visited",
+   "amount": 2118,
+   "share": null,
+   "cumulative": null,
+   "sourceRow": 17
+  }
+ ],
+ "funding": [
+  {
+   "source": "Government of Libya (MoH/PHC budget)",
+   "share": 0.4,
+   "amount": 592993,
+   "sourceRow": 21
+  },
+  {
+   "source": "WHO / EMRO technical cooperation",
+   "share": 0.15,
+   "amount": 222372,
+   "sourceRow": 22
+  },
+  {
+   "source": "World Bank / development banks",
+   "share": 0.25,
+   "amount": 370621,
+   "sourceRow": 23
+  },
+  {
+   "source": "Global Fund / GAVI (eligible components)",
+   "share": 0.1,
+   "amount": 148248,
+   "sourceRow": 24
+  },
+  {
+   "source": "Bilateral & other partners",
+   "share": 0.1,
+   "amount": 148248,
+   "sourceRow": 25
+  },
+  {
+   "source": "Check — shares total",
+   "share": 1,
+   "amount": null,
+   "sourceRow": 26
+  }
+ ],
+ "sensitivity": {
+  "columns": [
+   "−20%",
+   "−10%",
+   "Base",
+   "+20%"
+  ],
+  "rows": [
+   {
+    "driver": "Field data collection (rates, per-diems, fuel, security)",
+    "values": [
+     1326280,
+     1404381,
+     1482482,
+     1638684
+    ],
+    "sourceRow": 5
+   },
+   {
+    "driver": "Training & pilot",
+    "values": [
+     1461082,
+     1471782,
+     1482482,
+     1503882
+    ],
+    "sourceRow": 6
+   },
+   {
+    "driver": "Preparation & design",
+    "values": [
+     1461982,
+     1472232,
+     1482482,
+     1502982
+    ],
+    "sourceRow": 7
+   },
+   {
+    "driver": "Digital systems & equipment",
+    "values": [
+     1472542,
+     1477512,
+     1482482,
+     1492422
+    ],
+    "sourceRow": 8
+   },
+   {
+    "driver": "QI follow-through",
+    "values": [
+     1450982,
+     1466732,
+     1482482,
+     1513982
+    ],
+    "sourceRow": 9
+   }
+  ]
+ },
+ "note": "Every amount is an indicative planning estimate. Replace unit costs with procurement-verified values before any submission. Not an approved budget.",
+ "source": {
+  "fileName": "PHC_Assessment_Budget_Model.xlsx",
+  "sha256": "00fb6aebce363a43036e9f581e78ef68c73adba444eca5f466b1e2749b765d6b",
+  "bytes": 21878,
+  "importedAt": "2026-08-11T23:24:28.328Z",
+  "importerVersion": "1.0.0",
+  "note": "Form definition compiled from the source XLSForm. Contains no submitted data."
+ }
+}

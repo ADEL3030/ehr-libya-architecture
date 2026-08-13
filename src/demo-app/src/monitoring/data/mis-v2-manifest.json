@@ -1,0 +1,21 @@
+{
+ "fileName": "PHC_MIS_Workbook_v2.0_DEMO.xlsx",
+ "sha256": "e6eb3716d36fad511038511c5af8873d4cbdb20966066f302b00c30dc3181383",
+ "bytes": 764438,
+ "importedAt": "2026-08-12T23:50:53.128Z",
+ "importerVersion": "2.0.0",
+ "workbookVersion": "2.0",
+ "counts": {
+  "sheets": 48,
+  "tables": 25,
+  "indicators": 39,
+  "columns": 554,
+  "tableColumns": 583,
+  "columnsWithConstraints": 554,
+  "columnsUndocumented": 29
+ },
+ "policy": "Schema and dictionaries only. All workbook observations are fictitious demo data and are never imported or seeded.",
+ "warnings": [
+  "The supplied workbook is a demo edition; certified MoH master data, targets and approvals are required before operational use."
+ ]
+}

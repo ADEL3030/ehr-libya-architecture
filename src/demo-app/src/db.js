@@ -10,6 +10,71 @@ db.version(1).stores({
   immunizations: 'id, patientId, vaccineKey',
   outbox: '++seq, entity, entityId, status',
 });
+// v2 — Facility Directory (source-imported reference data from the MoH
+// workbook; see src/directory/ and DIRECTORY_IMPORT.md). Existing tables and
+// their data are untouched; Dexie carries them forward unchanged.
+db.version(2).stores({
+  facilities: 'id, sourceFacilityCode, municipalityId, healthZoneId, facilityType, category',
+  municipalities: 'id, healthZoneId, region',
+  healthZones: 'id',
+  populationProfiles: 'id, municipalityId',
+  facilityImportIssues: 'id, kind',
+  directoryMetadata: 'key',
+});
+// v3 — PHC Facility Assessment (I-01 / I-07) and its budget planning model.
+// Existing clinical and directory tables are untouched; Dexie carries them
+// forward. Assessment data is kept strictly separate from the patient record:
+// no assessment field is ever written to `patients`, and exit interviews hold
+// no patient identifier of any kind.
+db.version(3).stores({
+  assessmentDefinitions: 'formId, formVersion',
+  facilityAssessments: 'id, facilityId, formId, status, assessmentDate, [facilityId+status]',
+  exitInterviews: 'id, facilityId, facilityAssessmentId, formId, createdAt',
+  assessmentAuditEvents: '++seq, entityType, entityId, at, action',
+  assessmentBudgetScenarios: 'id, createdAt',
+  assessmentMetadata: 'key',
+});
+// v4 — Monitoring & Improvement (PHC Monitoring Workbook v1.1). Operational
+// monthly/quarterly/corrective-action data, kept as a separate data stream
+// from the v3 I-01/I-07 assessment snapshots. All earlier tables are carried
+// forward untouched. No monitoring table holds any patient identifier.
+db.version(4).stores({
+  monitoringDefinitions: 'key',
+  monitoringFacilityMappings: 'id, facilityId, workbookFacilityId, status',
+  monitoringAssessmentRounds: 'id, facilityId, roundLabel, assessmentDate, status, [facilityId+status]',
+  monitoringDomainResponses: 'id, roundId, facilityId, sheet, status, [roundId+sheet]',
+  monthlyServiceReports: 'id, facilityId, reportingMonth, status, [facilityId+reportingMonth], [facilityId+status]',
+  workforceRecords: 'id, facilityId, roundId, cadre, [facilityId+cadre]',
+  medicineCommodityRecords: 'id, facilityId, roundId, tracerItem, [facilityId+tracerItem]',
+  equipmentDiagnosticRecords: 'id, facilityId, roundId, equipmentItem, [facilityId+equipmentItem]',
+  serviceReadinessRecords: 'id, facilityId, roundId, service, [facilityId+service]',
+  qualityImprovementRecords: 'id, facilityId, quarter, [facilityId+quarter]',
+  correctiveActions: 'id, actionId, facilityId, status, dueDate, [facilityId+status]',
+  supervisionVisits: 'id, facilityId, visitDate, linkedActionId',
+  monitoringBenchmarks: 'configVersion, approvalStatus, effectiveDate',
+  monitoringDataQualityResults: 'id, facilityId, computedAt',
+  monitoringImportBatches: 'id, entity, status, createdAt',
+  monitoringAuditEvents: '++seq, entityType, entityId, at, action',
+  monitoringMetadata: 'key',
+});
+// v5 — MIS v2 workflow extensions. These tables implement the workbook's
+// verified-data boundary, quarterly quality/PDSA cycles, and correction audit
+// trail without changing any v1.1 monitoring records.
+db.version(5).stores({
+  misV2Definitions: 'key',
+  misV2QuarterlyQuality: 'id, facilityId, reportingQuarter, status, [facilityId+reportingQuarter]',
+  misV2AnnualIndicators: 'id, facilityId, year, status, [facilityId+year]',
+  misV2PdsaCycles: 'id, projectId, facilityId, status, linkedIndicatorId',
+  misV2Corrections: 'id, entityType, entityId, at, facilityId',
+  misV2ApprovalEvents: '++seq, entityType, entityId, at, action',
+  misV2Metadata: 'key',
+});
+// v6 — governed facility-location capture. Observations live in their own
+// table and never overwrite a directory record; a coordinate becomes a
+// facility's active position only after a named human review.
+db.version(6).stores({
+  facilityLocationObservations: 'id, facilityId, status, capturedAt, [facilityId+status]',
+});
 
 const uid = () => crypto.randomUUID();
 const daysAgo = n => new Date(Date.now() - n * 86400000).toISOString().slice(0, 10);
