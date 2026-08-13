@@ -25,6 +25,7 @@ export const trainingBuildOptions = () => ({
 
 /** Build and persist a training set, then switch training mode on. */
 export async function loadTrainingData(facilities, opts = {}) {
+  requireActor(PERMISSION.TRAINING_MANAGE, 'loading synthetic training data');
   const built = buildTrainingRecords(facilities, { ...trainingBuildOptions(), ...opts });
   for (const [key, rows] of Object.entries(built.records)) {
     const table = db[TABLE_FOR[key]];

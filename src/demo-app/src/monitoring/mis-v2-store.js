@@ -7,6 +7,8 @@ import {
   RECORD_STATUS, RECORD_STATUS_LABELS, canTransition, requiresCorrection, diffValues,
 } from './mis-v2-rules.js';
 import { makeVerification, readVerification, VERIFICATION } from './verification.js';
+import { requireActor, requireActorReview, currentActorName } from '../actor.js';
+import { PERMISSION } from '../roles.js';
 
 export { v2Schema, v2Manifest };
 export { isCleanMonthlyReport, partitionByCleanliness, isVerifiedValue };
@@ -50,6 +52,7 @@ const PERIODIC = {
 };
 
 async function savePeriodic(entityType, record) {
+  requireActor(PERMISSION.MONITORING_ENTER, 'entering v2 records');
   const spec = PERIODIC[entityType];
   const period = String(record[spec.periodField] ?? '');
   if (!record.facilityId || !spec.pattern.test(period)) throw new Error(spec.message);
@@ -71,6 +74,9 @@ async function savePeriodic(entityType, record) {
     ...record, id: record.id || id(spec.prefix), values: stripUnsafeFields(record.values),
     status: record.status || existing?.status || RECORD_STATUS.DRAFT,
     updatedAt: now(), createdAt: existing?.createdAt || record.createdAt || now(),
+    createdBy: existing?.createdBy ?? currentActorName(),
+    submittedBy: (record.status === RECORD_STATUS.SUBMITTED)
+      ? (existing?.submittedBy ?? currentActorName()) : (existing?.submittedBy ?? null),
   };
   await spec.table().put(next);
   await audit(entityType, next.id, next.status, { [spec.periodField]: period, facilityId: next.facilityId });
@@ -107,6 +113,7 @@ export async function reviewRecord({ entityType, entityId, decision, reviewer, n
   const table = TABLES[entityType]?.(); if (!table) throw new Error(`Unknown record type: ${entityType}`);
   if (!String(reviewer || '').trim()) throw new Error('A named reviewer is required to record a review decision.');
   const record = await table.get(entityId); if (!record) throw new Error('Record not found.');
+  requireActorReview(record);
 
   const target = decision === 'verify' ? RECORD_STATUS.VERIFIED : RECORD_STATUS.RETURNED;
   if (target === RECORD_STATUS.RETURNED && !String(note || '').trim()) {
@@ -128,6 +135,7 @@ export async function reviewRecord({ entityType, entityId, decision, reviewer, n
 }
 
 export async function savePdsaCycle(record) {
+  requireActor(PERMISSION.MONITORING_ENTER, 'entering a PDSA cycle');
   if (!record.facilityId || !String(record.problemStatement || '').trim() || !String(record.changeIdea || '').trim()) throw new Error('Facility, problem statement and change idea are required.');
   const existing = record.id ? await db.misV2PdsaCycles.get(record.id) : null;
   const next = { ...record, id: record.id || id('pdsa'), projectId: record.projectId || existing?.projectId || id('PDSA'), values: stripUnsafeFields(record.values), status: record.status || 'draft', updatedAt: now(), createdAt: existing?.createdAt || record.createdAt || now() };
@@ -137,6 +145,7 @@ export async function savePdsaCycle(record) {
 export async function verifyMonthlyReport(reportId, reviewer) {
   if (!String(reviewer || '').trim()) throw new Error('District reviewer name is required to verify a report.');
   const report = await db.monthlyServiceReports.get(reportId); if (!report) throw new Error('Monthly report not found.');
+  requireActorReview(report);
   const verification = makeVerification({ state: VERIFICATION.VERIFIED, by: reviewer, method: 'district_review' });
   await db.monthlyServiceReports.update(reportId, {
     status: 'verified', verification,
@@ -159,6 +168,7 @@ export async function logCorrection({ entityType, entityId, facilityId, field, p
  * change without the matching "who, why and who approved it" record.
  */
 export async function applyCorrection({ entityType, entityId, nextValues, reason, correctedBy, approvedBy }) {
+  requireActor(PERMISSION.CORRECTION_APPROVE, 'approving a correction to verified data');
   const table = TABLES[entityType]?.(); if (!table) throw new Error(`Unknown record type: ${entityType}`);
   if (!String(reason || '').trim() || !String(correctedBy || '').trim() || !String(approvedBy || '').trim()) {
     throw new Error('Reason, correcting officer and approver are required for an auditable correction.');

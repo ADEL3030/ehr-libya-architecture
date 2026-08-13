@@ -3,7 +3,9 @@
 // contract (mis-v2-forms.js), so a workbook change reaches the UI through the
 // importer rather than through hand-edited markup.
 import React, { useEffect, useMemo, useState } from 'react';
-import { EmptyState } from './MonitoringShared.jsx';
+import { EmptyState, RequirePermission, RequireReview, ActorChip } from './MonitoringShared.jsx';
+import { PERMISSION } from '../roles.js';
+import { actorCan } from '../actor.js';
 import {
   V2_SHEET, buildV2FormSpec, validateV2Values, v2Completeness, allFields,
   recentQuarters, recentYears, PDSA_DECISIONS, PDSA_STATUSES, V2_LABELS,
@@ -46,6 +48,7 @@ export default function MisV2Workspace({ t, lang, facilities }) {
       <b>🧭 {t('تكامل MIS 2.0', 'MIS v2.0 integration')}</b><br />
       {t('صُمم من مصنف وزارة الصحة v2.0 كمخطط وبيانات وصفية فقط. بيانات المصنف التجريبية الخيالية غير محمّلة. طبقة النظافة تقبل حصراً التقارير التي تحققت منها المديرية.',
         'Built from the MoH v2.0 workbook as schema and metadata only. Its fictitious demo records are not loaded. The clean layer admits only district-verified reports.')}
+      <div style={{ marginTop: 6 }}><ActorChip t={t} lang={lang} /></div>
       <div className="muted mono" style={{ marginTop: 6 }}>{v2Manifest.fileName} · SHA-256 {v2Manifest.sha256?.slice(0, 16)}… · {v2Schema.counts?.tables} {t('جداول إدخال', 'entry tables')}</div>
     </div>
 
@@ -60,6 +63,8 @@ export default function MisV2Workspace({ t, lang, facilities }) {
       <h3 style={{ marginTop: 0 }}>{t('اعتماد التقرير الشهري → طبقة النظافة', 'Verify monthly report → clean layer')}</h3>
       <div className="muted">{t('لا يدخل التقرير تحليلات MIS v2 إلا بعد اعتماد مراجع مُسمّى. لا يحرر هذا الإجراء السجل الخام.',
         'A report enters MIS v2 analysis only after a named reviewer verifies it. This action never edits the raw record.')}</div>
+      <RequirePermission t={t} lang={lang} permission={PERMISSION.MONITORING_REVIEW}
+        what={{ ar: 'اعتماد التقارير', en: 'verify reports' }}>
       {pending.length === 0
         ? <div className="muted" style={{ marginTop: 10 }}>{t('لا تقارير شهرية بانتظار الاعتماد.', 'No monthly reports are waiting for verification.')}</div>
         : (
@@ -77,6 +82,7 @@ export default function MisV2Workspace({ t, lang, facilities }) {
                 {t('تحقق وأدخل الطبقة النظيفة', 'Verify & admit to clean layer')}</button></div>
           </div>
         )}
+      </RequirePermission>
     </div>
     {error && <div className="mon-err">⚠ {error}</div>}
 
@@ -223,9 +229,11 @@ function PeriodicScreen({ t, lang, facilities, kind }) {
               `${spec.columnCount} columns from sheet ${spec.sheet} — types and ranges come from the workbook data dictionary.`)}
             </div>
           </div>
-          <button className="btn" onClick={() => setEditing({ facilityId: '', [K.periodField]: '', values: {}, status: RECORD_STATUS.DRAFT })}>
-            + {t('سجل جديد', 'New record')}
-          </button>
+          {actorCan(PERMISSION.MONITORING_ENTER) && (
+            <button className="btn" onClick={() => setEditing({ facilityId: '', [K.periodField]: '', values: {}, status: RECORD_STATUS.DRAFT })}>
+              + {t('سجل جديد', 'New record')}
+            </button>
+          )}
         </div>
       </div>
 
@@ -257,7 +265,7 @@ function PeriodicScreen({ t, lang, facilities, kind }) {
                             <button className="btn ghost" style={{ padding: '4px 10px', fontSize: 12.5 }} onClick={() => setEditing(r)}>
                               {requiresCorrection(r) ? t('عرض', 'View') : t('تحرير', 'Edit')}
                             </button>
-                            {requiresCorrection(r) && (
+                            {requiresCorrection(r) && actorCan(PERMISSION.CORRECTION_APPROVE) && (
                               <button className="btn ghost" style={{ padding: '4px 10px', fontSize: 12.5 }} onClick={() => setCorrecting(r)}>
                                 {t('تصحيح', 'Correct')}
                               </button>
@@ -376,6 +384,7 @@ export function PeriodicForm({ t, lang, facilities, K, spec, record, onClose, on
       {record.status === RECORD_STATUS.SUBMITTED && (
         <div className="card">
           <div className="asm-group" style={{ marginTop: 0 }}>{t('قرار مراجعة المديرية', 'District review decision')}</div>
+          <RequireReview record={record} t={t} lang={lang}>
           <div className="grid2">
             <div><label>{t('اسم المراجع', 'Reviewer name')}<span className="asm-req"> *</span></label>
               <input value={reviewer} onChange={e => setReviewer(e.target.value)} /></div>
@@ -389,11 +398,16 @@ export function PeriodicForm({ t, lang, facilities, K, spec, record, onClose, on
             <button className="btn secondary" disabled={busy || !reviewer.trim() || !reviewNote.trim()} onClick={() => review('return')}>
               ↩ {t('إعادة للتصحيح', 'Return for correction')}</button>
           </div>
+          </RequireReview>
         </div>
       )}
 
       <div className="card mon-actions">
-        {!frozen && (
+        {!frozen && !actorCan(PERMISSION.MONITORING_ENTER) && (
+          <span className="asm-blocked">🔒 {t('دورك للاطلاع فقط؛ لا يمكنك حفظ أو إرسال هذا السجل.',
+            'Your role is read-only; you cannot save or submit this record.')}</span>
+        )}
+        {!frozen && actorCan(PERMISSION.MONITORING_ENTER) && (
           <>
             <button className="btn secondary" disabled={busy || !canSave} onClick={() => persist(RECORD_STATUS.DRAFT)}>
               {t('حفظ مسودة', 'Save draft')}</button>
@@ -402,7 +416,7 @@ export function PeriodicForm({ t, lang, facilities, K, spec, record, onClose, on
           </>
         )}
         <button className="btn ghost" disabled={busy} onClick={onClose}>{t('رجوع', 'Back')}</button>
-        {!frozen && !check.valid && <span className="muted">{t(`${check.errors.length} حقل يحتاج تصحيحاً قبل الإرسال`, `${check.errors.length} field(s) need fixing before submission`)}</span>}
+        {!frozen && actorCan(PERMISSION.MONITORING_ENTER) && !check.valid && <span className="muted">{t(`${check.errors.length} حقل يحتاج تصحيحاً قبل الإرسال`, `${check.errors.length} field(s) need fixing before submission`)}</span>}
       </div>
     </>
   );
@@ -433,8 +447,10 @@ function PdsaScreen({ t, lang, facilities }) {
             <div className="muted">{t('خطّط · نفّذ · ادرس · اعمل — دورة اختبار صغيرة قبل تعميم أي تغيير.',
               'Plan · Do · Study · Act — a small test of change before anything is made standard.')}</div>
           </div>
-          <button className="btn" onClick={() => setEditing({ facilityId: '', values: {}, status: 'planned' })}>
-            + {t('دورة جديدة', 'New cycle')}</button>
+          {actorCan(PERMISSION.MONITORING_ENTER) && (
+            <button className="btn" onClick={() => setEditing({ facilityId: '', values: {}, status: 'planned' })}>
+              + {t('دورة جديدة', 'New cycle')}</button>
+          )}
         </div>
       </div>
       <div className="card">
@@ -559,8 +575,10 @@ export function PdsaForm({ t, lang, facilities, spec, record, onClose, onSaved }
       {error && <div className="mon-err">⚠ {error}</div>}
 
       <div className="card mon-actions">
-        <button className="btn" disabled={busy || !facilityId || !values.Problem_Statement || !values.Change_Idea || !check.valid} onClick={save}>
-          {t('حفظ الدورة', 'Save cycle')}</button>
+        {actorCan(PERMISSION.MONITORING_ENTER)
+          ? <button className="btn" disabled={busy || !facilityId || !values.Problem_Statement || !values.Change_Idea || !check.valid} onClick={save}>
+              {t('حفظ الدورة', 'Save cycle')}</button>
+          : <span className="asm-blocked">🔒 {t('دورك للاطلاع فقط.', 'Your role is read-only.')}</span>}
         <button className="btn ghost" disabled={busy} onClick={onClose}>{t('رجوع', 'Back')}</button>
       </div>
     </>

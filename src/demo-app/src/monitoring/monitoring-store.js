@@ -12,6 +12,8 @@ import {
 import { proposeFacilityMapping, MAPPING_STATUS } from './monitoring-data.js';
 import { makeVerification, readVerification, verificationMirror, VERIFICATION } from './verification.js';
 import { cleanFacilityData, cleanCoverage, isCleanRound, summariseExclusions } from './clean-layer.js';
+import { requireActor, requireActorReview, currentActorName } from '../actor.js';
+import { PERMISSION } from '../roles.js';
 import schema from './data/monitoring-schema.json';
 import baseConfig from './data/monitoring-config.json';
 import dictionary from './data/monitoring-dictionary.json';
@@ -123,6 +125,7 @@ export async function saveDraftConfig(base, changes, note) {
 
 /** Promote a draft to active. Requires an approver and a documented reason. */
 export async function approveConfig(configVersion, { approvedBy, reason, effectiveDate }) {
+  requireActor(PERMISSION.CONFIG_APPROVE, 'activating a configuration');
   if (!approvedBy || !String(approvedBy).trim()) throw new Error('An approver name is required to activate a configuration.');
   if (!reason || String(reason).trim().length < 10) throw new Error('A documented reason of at least 10 characters is required.');
   const target = await db.monitoringBenchmarks.get(configVersion);
@@ -217,6 +220,7 @@ function envelope({ id, facility, status = 'draft', dataSource = null, verificat
       enteredIn: 'browser-local demo (IndexedDB) — not a production or national reporting system',
     },
     synthetic: false,
+    createdBy: existing?.createdBy ?? currentActorName(),
     createdAt: existing?.createdAt || now(),
     updatedAt: now(),
     ...extra,
@@ -231,6 +235,7 @@ export const listMonthlyReportsForFacility = fid => db.monthlyServiceReports.whe
 export const getMonthlyReport = id => db.monthlyServiceReports.get(id);
 
 export async function saveMonthlyReport({ id, facility, reportingMonth, values, attestation = {}, status = 'draft' }) {
+  requireActor(PERMISSION.MONITORING_ENTER, 'monthly report entry');
   const { clean, removed } = stripPatientIdentifiers(values || {});
   const existing = id ? await db.monthlyServiceReports.get(id) : null;
   // One canonical verification state; the workbook string is only a mirror.
@@ -247,6 +252,7 @@ export async function saveMonthlyReport({ id, facility, reportingMonth, values, 
     values: { ...clean, Data_Verified: verificationMirror(verification) },
     attestation: stripPatientIdentifiers(attestation).clean,
     submittedDate: status === 'draft' ? (existing?.submittedDate ?? null) : (existing?.submittedDate ?? today()),
+    submittedBy: status === 'draft' ? (existing?.submittedBy ?? null) : (existing?.submittedBy ?? currentActorName()),
   };
   if (removed.length) rec.strippedKeys = removed;
   await db.monthlyServiceReports.put(rec);
@@ -257,6 +263,10 @@ export async function saveMonthlyReport({ id, facility, reportingMonth, values, 
 export async function setReportStatus(id, status, { by = null, reason = null } = {}) {
   const rec = await db.monthlyServiceReports.get(id);
   if (!rec) throw new Error('Report not found');
+  // Verifying and rejecting are review decisions; entry roles may only move
+  // their own drafts forward.
+  if (status === 'verified' || status === 'rejected') requireActorReview(rec);
+  else requireActor(PERMISSION.MONITORING_ENTER, `moving a report to ${status}`);
   if (status === 'submitted') {
     // Supersede any other active report for the same facility-month.
     const siblings = await db.monthlyServiceReports.where('[facilityId+reportingMonth]')
@@ -311,6 +321,7 @@ export async function setRoundStatus(id, status, by = null) {
   if (status === 'verified' && !String(by || '').trim()) {
     throw new Error('A named reviewer is required to verify an assessment round.');
   }
+  if (status === 'verified') requireActorReview(await db.monitoringAssessmentRounds.get(id));
   await db.monitoringAssessmentRounds.update(id, {
     status, updatedAt: now(), ...(status === 'verified' ? { verifiedBy: String(by).trim(), verifiedAt: now() } : {}),
   });
@@ -453,6 +464,7 @@ export const DUPLICATE_POLICY = { SKIP: 'skip', SUPERSEDE: 'supersede' };
  * existing report and insert the new one. Nothing is ever silently merged.
  */
 export async function commitImport({ entity, rows, dryRun, facilities, duplicatePolicy = DUPLICATE_POLICY.SKIP, by }) {
+  requireActor(PERMISSION.IMPORT_COMMIT, 'committing an import');
   if (!String(by ?? '').trim()) throw new Error('Committing an import requires the name of the officer performing it.');
   if (dryRun.rejected > 0) {
     throw new Error(`Cannot commit: ${dryRun.rejected} row(s) still have errors. Resolve them and re-run the dry run.`);
@@ -646,6 +658,7 @@ export async function countSynthetic() {
 
 /** Remove every synthetic training record, leaving operational data intact. */
 export async function resetSyntheticData() {
+  requireActor(PERMISSION.TRAINING_MANAGE, 'clearing synthetic data');
   const tables = [db.monthlyServiceReports, db.monitoringAssessmentRounds, db.workforceRecords,
     db.medicineCommodityRecords, db.equipmentDiagnosticRecords, db.serviceReadinessRecords,
     db.correctiveActions, db.supervisionVisits, db.monitoringDomainResponses];

@@ -259,3 +259,19 @@ Every published figure — dashboard tile, RAG band, gate result, data-quality s
 - What was excluded is always stated. Each scorecard carries a `basis` (verified vs entered counts, round label, date and reviewer) that travels into the CSV export as `basis_*` columns, and the dashboards show a banner breaking exclusions down by reason.
 
 Synthetic training data carries a named reviewer (`Training district reviewer`) so it models a real audit trail. Its reported-only and still-submitted records stay excluded on purpose, so training demonstrates the boundary rather than sailing through it.
+
+## Roles and separation of duties
+
+Sign-in asks for a **name and a role**. The name is written into every record the person creates, submits, verifies or corrects.
+
+| Role | May do |
+| --- | --- |
+| Facility data entry | Create, edit and submit drafts. Export. **Cannot verify.** |
+| District M&E reviewer | Verify or return submitted records; approve coordinates and corrections. **Does not enter data.** |
+| Regional / national read-only | View dashboards and export. Changes nothing. |
+| Administrator | All of the above, plus governed config approval, import commit and training data. |
+| Clerk / nurse / physician | Clinical work only — no M&E authority of any kind. |
+
+**Separation of duties.** A record may not be verified by the person who entered or submitted it. This is enforced in `roles.js` by comparing the reviewer name against the `createdBy` and `submittedBy` written on the record, case- and whitespace-insensitively — so it holds even though the demo has no real authentication. Refusals are explained in place ("you entered this record, so you cannot also verify it") rather than by hiding the control.
+
+**This is not access control.** sijil is browser-local with no server, no login and no session; anyone can switch roles or edit IndexedDB directly. The matrix models the real approval chain and prevents honest mistakes. A production deployment must enforce the same matrix server-side against an authenticated identity.

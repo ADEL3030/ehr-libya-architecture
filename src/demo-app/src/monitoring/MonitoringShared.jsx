@@ -1,3 +1,5 @@
+import { ROLE_BY_ID, REVIEW_REFUSAL } from '../roles.js';
+import { getCurrentActor, actorCan, actorCanReview } from '../actor.js';
 import React from 'react';
 import { NA, isNumeric } from './monitoring-engine.js';
 
@@ -148,5 +150,44 @@ export function EmptyState({ icon = '📭', title, body }) {
       <b>{title}</b>
       {body && <div className="muted">{body}</div>}
     </div>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Permission-aware wrappers. These explain a refusal rather than silently
+// hiding a control: a user who cannot verify should learn that a second
+// person must, not wonder where the button went.
+export function RequirePermission({ permission, what, t, lang, children }) {
+  if (actorCan(permission)) return children;
+  const role = ROLE_BY_ID[getCurrentActor()?.roleId];
+  return (
+    <div className="asm-blocked">
+      🔒 {t(
+        `دورك الحالي (${role ? role.ar : '—'}) لا يسمح بـ${what?.ar ? what.ar : 'هذا الإجراء'}.`,
+        `Your current role (${role ? role.en : 'none'}) cannot ${what?.en || 'perform this action'}.`)}
+    </div>
+  );
+}
+
+/**
+ * The review gate, which also enforces separation of duties — so the reason
+ * shown is specific: not a reviewer, unnamed, or "you entered this yourself".
+ */
+export function RequireReview({ record, t, lang, children }) {
+  const verdict = actorCanReview(record);
+  if (verdict.allowed) return children;
+  const why = REVIEW_REFUSAL[verdict.code];
+  return <div className="asm-blocked">🔒 {why ? (lang === 'ar' ? why.ar : why.en) : ''}</div>;
+}
+
+/** A quiet reminder of who is acting and what that role may do. */
+export function ActorChip({ t, lang }) {
+  const actor = getCurrentActor();
+  if (!actor) return null;
+  const role = ROLE_BY_ID[actor.roleId];
+  return (
+    <span className="tag grey" title={role ? (lang === 'ar' ? role.ar_desc : role.en_desc) : ''}>
+      {actor.name} · {role ? (lang === 'ar' ? role.ar : role.en) : t('بلا دور', 'no role')}
+    </span>
   );
 }
