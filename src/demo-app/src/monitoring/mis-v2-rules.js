@@ -84,18 +84,36 @@ export function diffValues(previous = {}, next = {}) {
   return changes;
 }
 
+/**
+ * Why a record was kept out of the clean layer. The code is stable and
+ * groupable; the prose reason is for a single record's detail line.
+ */
+export const EXCLUSION = {
+  NOT_VERIFIED: 'not_verified',
+  NO_STATE: 'no_verification_state',
+  NOT_AFFIRMATIVE: 'verification_not_affirmative',
+  NO_REVIEWER: 'no_reviewer',
+};
+
+export const EXCLUSION_LABELS = {
+  not_verified: { en: 'Not verified by the district', ar: 'لم تعتمده المديرية' },
+  no_verification_state: { en: 'No verification state recorded', ar: 'لا حالة تحقق مسجلة' },
+  verification_not_affirmative: { en: 'Marked reported-only or not assessed', ar: 'مُبلَّغ عنه فقط أو غير مُقيَّم' },
+  no_reviewer: { en: 'Verified but no reviewer named', ar: 'معتمد دون مراجع مُسمّى' },
+};
+
 /** Split reports into clean and excluded, explaining every exclusion. */
 export function partitionByCleanliness(reports = []) {
   const clean = []; const excluded = [];
   for (const r of reports) {
     if (isCleanMonthlyReport(r)) { clean.push(r); continue; }
     const v = readVerification(r);
-    const reason = r?.status !== 'verified'
-      ? `status is "${r?.status ?? 'missing'}", not verified`
-      : !v.state ? 'no verification state recorded'
-      : !v.isVerified ? `verification state is "${v.state}"`
-      : 'verified but no reviewer recorded';
-    excluded.push({ report: r, reason });
+    const [code, reason] = r?.status !== 'verified'
+      ? [EXCLUSION.NOT_VERIFIED, `status is "${r?.status ?? 'missing'}", not verified`]
+      : !v.state ? [EXCLUSION.NO_STATE, 'no verification state recorded']
+      : !v.isVerified ? [EXCLUSION.NOT_AFFIRMATIVE, `verification state is "${v.state}"`]
+      : [EXCLUSION.NO_REVIEWER, 'verified but no reviewer recorded'];
+    excluded.push({ report: r, code, reason, status: r?.status ?? null });
   }
   return { clean, excluded, cleanCount: clean.length, excludedCount: excluded.length };
 }

@@ -7,6 +7,26 @@
 
 export const TRAINING_LABEL = { en: 'Synthetic training data', ar: 'بيانات تدريب اصطناعية' };
 
+// Training data must model a real audit trail, not just a status word: a
+// record marked verified carries the reviewer who verified it, exactly as an
+// operational record does. Without this the clean layer would — correctly —
+// refuse the whole training set.
+export const TRAINING_REVIEWER = 'Training district reviewer';
+
+/** Canonical verification stamp for a generated record, or null. */
+const trainingVerification = (state, at) => {
+  const canonical = state === 'Verified' ? 'verified'
+    : state === 'Reported only' ? 'reported_only'
+    : state === 'Not assessed' ? 'not_assessed' : null;
+  if (!canonical) return null;
+  return {
+    state: canonical, isVerified: canonical === 'verified',
+    by: canonical === 'verified' ? TRAINING_REVIEWER : null,
+    at: canonical === 'verified' ? at : null,
+    note: null, method: 'training_generator',
+  };
+};
+
 export const SEEDED_ERRORS = [
   { rule: 'R04', where: 'Monthly report — third facility, most recent month', what: { en: 'Referrals completed exceeds referrals made', ar: 'الإحالات المكتملة أكثر من الصادرة' } },
   { rule: 'R08', where: 'Monthly reports — second facility', what: { en: 'Two active reports for the same month', ar: 'تقريران نشطان لنفس الشهر' } },
@@ -140,11 +160,14 @@ export function buildTrainingRecords(facilities, {
         Reports_Submitted_On_Time: 1, Reports_Expected: 1,
         Data_Verified: r() < 0.85 ? 'Verified' : 'Reported only',
       };
+      const repVerification = trainingVerification(values.Data_Verified, `${month}-08T00:00:00.000Z`);
       out.reports.push(stamp(f, {
         id: uid('rep'), reportingMonth: month, values, attestation: {},
         status: mi === monthList.length - 1 ? 'submitted' : 'verified',
         submittedDate: `${month}-05`, dataSource: 'training_generator',
         verificationStatus: values.Data_Verified,
+        verification: repVerification,
+        verifiedBy: repVerification?.by ?? null, verifiedAt: repVerification?.at ?? null,
       }));
 
       // SEEDED R08: a duplicate active facility-month on the second facility.
@@ -165,6 +188,8 @@ export function buildTrainingRecords(facilities, {
       id: roundId, roundLabel: `Training round ${end}`, assessmentDate,
       status: 'verified', assessor: 'training', moduleStream: 'monitoring',
       dataSource: 'training_generator', verificationStatus: 'Verified',
+      verifiedBy: TRAINING_REVIEWER, verifiedAt: `${assessmentDate}T00:00:00.000Z`,
+      verification: trainingVerification('Verified', `${assessmentDate}T00:00:00.000Z`),
     }));
 
     for (const sheet of domainSheets) {

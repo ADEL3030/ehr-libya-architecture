@@ -11,6 +11,7 @@ import {
 } from './monitoring-engine.js';
 import { proposeFacilityMapping, MAPPING_STATUS } from './monitoring-data.js';
 import { makeVerification, readVerification, verificationMirror, VERIFICATION } from './verification.js';
+import { cleanFacilityData, cleanCoverage, isCleanRound, summariseExclusions } from './clean-layer.js';
 import schema from './data/monitoring-schema.json';
 import baseConfig from './data/monitoring-config.json';
 import dictionary from './data/monitoring-dictionary.json';
@@ -305,8 +306,13 @@ export async function createRound({ facility, roundLabel, assessmentDate, assess
   return rec;
 }
 export async function setRoundStatus(id, status, by = null) {
+  // A round with no named verifier is not auditable, and the clean layer will
+  // refuse it anyway — so reject it here rather than store a dead record.
+  if (status === 'verified' && !String(by || '').trim()) {
+    throw new Error('A named reviewer is required to verify an assessment round.');
+  }
   await db.monitoringAssessmentRounds.update(id, {
-    status, updatedAt: now(), ...(status === 'verified' ? { verifiedBy: by, verifiedAt: now() } : {}),
+    status, updatedAt: now(), ...(status === 'verified' ? { verifiedBy: String(by).trim(), verifiedAt: now() } : {}),
   });
   await audit('monitoringRound', id, status, { by });
   return db.monitoringAssessmentRounds.get(id);
@@ -543,9 +549,13 @@ export async function buildFacilityDataset(facility, { allFacilities = [] } = {}
     db.correctiveActions.where('facilityId').equals(fid).toArray(),
     db.supervisionVisits.where('facilityId').equals(fid).toArray(),
   ]);
-  // Latest non-draft round wins; fall back to the newest round of any status.
+  // A published score may only be built from district-verified data. Drafts,
+  // submitted-but-unreviewed and reported-only records are excluded here, and
+  // the count of what was excluded travels with the dataset so no screen can
+  // present a reduced picture as a complete one.
   const ordered = rounds.sort((a, b) => String(b.assessmentDate).localeCompare(String(a.assessmentDate)));
-  const round = ordered.find(r => r.status === 'verified') || ordered.find(r => r.status === 'submitted') || ordered[0];
+  const cleaned = cleanFacilityData({ reports, rounds: ordered });
+  const round = cleaned.round;
   const responses = round ? await db.monitoringDomainResponses.where('roundId').equals(round.id).toArray() : [];
   const domainRecords = {};
   for (const r of responses) domainRecords[r.sheet] = { ...r.answers, Assessment_Date: r.assessmentDate, assessmentRoundId: r.roundId };
@@ -565,7 +575,8 @@ export async function buildFacilityDataset(facility, { allFacilities = [] } = {}
     round,
     rounds: ordered,
     domainRecords,
-    monthlyReports: reports.map(r => ({ ...r })),
+    monthlyReports: cleaned.reports.map(r => ({ ...r })),
+    provenance: cleaned.provenance,
     workforce: flat(workforce), medicines: flat(medicines),
     equipment: flat(equipment), readiness: flat(readiness),
     actions, supervisionVisits: visits,
@@ -590,8 +601,27 @@ export async function computeAndStoreScorecard(facility, opts = {}) {
     violations: scorecard.dataQuality.violations,
     rules: scorecard.dataQuality.rules.map(r => ({ id: r.id, passed: r.passed, violations: r.violations })),
   });
-  return { scorecard, dataset, config };
+  return { scorecard, dataset, config, provenance: dataset.provenance };
 }
+
+/**
+ * How much of the entered data is actually publishable, across a set of
+ * facilities. Drives the dashboard banner: a reader must be able to see how
+ * much was withheld, not just what survived.
+ */
+export async function getCleanDataCoverage(facilities = []) {
+  const [allReports, allRounds] = await Promise.all([
+    db.monthlyServiceReports.toArray(), db.monitoringAssessmentRounds.toArray(),
+  ]);
+  const entries = facilities.map(facility => {
+    const reports = allReports.filter(r => r.facilityId === facility.id);
+    const rounds = allRounds.filter(r => r.facilityId === facility.id);
+    return { facility, provenance: cleanFacilityData({ reports, rounds }).provenance };
+  });
+  return cleanCoverage(entries);
+}
+
+export { isCleanRound, summariseExclusions };
 
 /** Has any operational monitoring record been entered at all? */
 export async function hasAnyMonitoringData() {

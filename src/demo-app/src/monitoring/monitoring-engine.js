@@ -598,6 +598,14 @@ export function computeFacilityScorecard(dataset, config, domainQuestions) {
     domainScores, overall, gateResult, rag, dataQuality: dq,
     latestReportingMonth: latestMonth?.reportingMonth ?? null,
     monthlyIndicators: monthly,
+    // What this score was computed from. Travels with the scorecard so the
+    // CSV and the printed card state their basis, not just the screen.
+    basis: {
+      ...(dataset.provenance || {}),
+      roundLabel: dataset.round?.roundLabel ?? null,
+      roundDate: dataset.round?.assessmentDate ?? null,
+      roundVerifiedBy: dataset.round?.verifiedBy ?? null,
+    },
     configVersion: config.configVersion,
     calculatedAt: new Date().toISOString(),
   };

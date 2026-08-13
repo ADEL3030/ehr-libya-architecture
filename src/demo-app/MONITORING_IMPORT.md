@@ -248,3 +248,14 @@ by facility (+ month). Suggested progression:
 **Never rename a column or a stored answer value.** Formulas, Power Query,
 DHIS2 mappings and this app all depend on them; the Arabic glossary exists to
 translate for display only.
+
+## Verified-data boundary (dashboards)
+
+Every published figure — dashboard tile, RAG band, gate result, data-quality score, printed scorecard and scorecard CSV — is computed from district-verified records only. `buildFacilityDataset` filters through `clean-layer.js` before the engine sees anything, so no screen can compute on a draft by accident.
+
+- A monthly report qualifies only if its status is `verified` and its canonical verification state is `verified` with a named reviewer. This is the same predicate the MIS v2 clean layer uses, so the two cannot diverge.
+- An assessment round qualifies under the same rule. Round selection no longer falls back to a submitted or draft round; `setRoundStatus` now refuses to mark a round verified without a named reviewer.
+- A facility with data but nothing verified is **withheld**: it is counted in the denominator and listed as awaiting verification, and it gets no score — not a zero, not an average of an empty set.
+- What was excluded is always stated. Each scorecard carries a `basis` (verified vs entered counts, round label, date and reviewer) that travels into the CSV export as `basis_*` columns, and the dashboards show a banner breaking exclusions down by reason.
+
+Synthetic training data carries a named reviewer (`Training district reviewer`) so it models a real audit trail. Its reported-only and still-submitted records stay excluded on purpose, so training demonstrates the boundary rather than sailing through it.

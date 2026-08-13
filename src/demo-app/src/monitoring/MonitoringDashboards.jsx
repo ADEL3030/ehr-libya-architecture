@@ -5,7 +5,7 @@ import { RagBadge, Score, GateTable, DqBadge, CriticalBanner, EmptyState, Synthe
 import { scorecardToCsvRow, toCsv } from './monitoring-data.js';
 import {
   computeAndStoreScorecard, listActions, listMonthlyReports, listVisits,
-  monitoringManifest, monitoringDictionary, downloadCsv, today,
+  monitoringManifest, monitoringDictionary, downloadCsv, today, getCleanDataCoverage,
 } from './monitoring-store.js';
 
 // Four dashboards mirroring the workbook's information architecture:
@@ -30,6 +30,7 @@ export default function MonitoringDashboards({ t, lang, facilities, config, leve
   const [cards, setCards] = useState([]);
   const [actions, setActions] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [coverage, setCoverage] = useState(null);
   const [sel, setSel] = useState({ region: '', district: '', facilityId: '' });
 
   useEffect(() => {
@@ -41,14 +42,18 @@ export default function MonitoringDashboards({ t, lang, facilities, config, leve
         db.medicineCommodityRecords, db.equipmentDiagnosticRecords, db.serviceReadinessRecords]) {
         for (const r of await t2.toArray()) withData.add(r.facilityId);
       }
+      // A facility is scored only if some of its data survived the clean
+      // layer. One whose records are all unverified is withheld, not zeroed.
       const out = [];
       for (const fid of withData) {
         const f = facilities.find(x => x.id === fid);
         if (!f) continue;
-        const { scorecard, dataset } = await computeAndStoreScorecard(f, { allFacilities: facilities });
-        out.push({ facility: f, scorecard, dataset });
+        const { scorecard, dataset, provenance } = await computeAndStoreScorecard(f, { allFacilities: facilities });
+        if (!provenance?.scorable) continue;
+        out.push({ facility: f, scorecard, dataset, provenance });
       }
       setCards(out);
+      setCoverage(await getCleanDataCoverage(facilities));
       setActions(await listActions());
       setLoading(false);
     })();
@@ -62,15 +67,28 @@ export default function MonitoringDashboards({ t, lang, facilities, config, leve
   if (loading) return <div className="card muted">{t('… جارٍ الحساب', 'Calculating…')}</div>;
 
   if (!cards.length) {
+    const awaiting = coverage?.facilitiesWithData > 0;
     return (
       <div className="card">
         <h2>📊 {t('لوحات المتابعة', 'Monitoring dashboards')}</h2>
-        <EmptyState
-          title={t('لا توجد بيانات متابعة تشغيلية مُدخلة.', 'No operational monitoring data has been entered.')}
-          body={t(
-            'لا تعرض هذه اللوحات أي رقم قبل إدخال تقرير شهري أو جولة تقييم فعلية. لا تُولَّد نتائج ولا تُستورد بيانات المصنف التجريبي تلقائياً.',
-            'These dashboards show no figure until a real monthly report or assessment round is entered. No results are generated and the demo workbook is never auto-imported.',
-          )} />
+        {awaiting ? (
+          <>
+            <EmptyState icon="🔎"
+              title={t('البيانات مُدخلة لكن لم تُعتمد بعد.', 'Data has been entered, but none of it is verified yet.')}
+              body={t(
+                'تُحسب كل الدرجات من البيانات المعتمدة من المديرية فقط. لا تُعرض درجة مبنية على مسودة أو تقرير لم يُراجَع.',
+                'Every score is computed from district-verified data only. No score is shown on the strength of a draft or an unreviewed report.',
+              )} />
+            <CleanLayerBanner t={t} lang={lang} coverage={coverage} />
+          </>
+        ) : (
+          <EmptyState
+            title={t('لا توجد بيانات متابعة تشغيلية مُدخلة.', 'No operational monitoring data has been entered.')}
+            body={t(
+              'لا تعرض هذه اللوحات أي رقم قبل إدخال تقرير شهري أو جولة تقييم فعلية. لا تُولَّد نتائج ولا تُستورد بيانات المصنف التجريبي تلقائياً.',
+              'These dashboards show no figure until a real monthly report or assessment round is entered. No results are generated and the demo workbook is never auto-imported.',
+            )} />
+        )}
       </div>
     );
   }
@@ -100,13 +118,52 @@ export default function MonitoringDashboards({ t, lang, facilities, config, leve
       {level === 'facility'
         ? <FacilityScorecard t={t} lang={lang} cards={cards} config={config} sel={sel} setSel={setSel} actions={actions} />
         : <Aggregate t={t} lang={lang} level={level} cards={scoped} allCards={cards} config={config}
-            regions={regions} districts={districts} sel={sel} setSel={setSel} actions={actions} />}
+            regions={regions} districts={districts} sel={sel} setSel={setSel} actions={actions}
+            coverage={coverage} />}
     </>
   );
 }
 
 // ---------------------------------------------------------------------------
-export function Aggregate({ t, level, cards, allCards, config, regions, districts, sel, setSel, actions }) {
+// What the dashboard is NOT showing. Excluded data is never silently dropped:
+// the volume and the reason are stated wherever a score is published.
+export function CleanLayerBanner({ t, lang, coverage }) {
+  if (!coverage || coverage.reportsTotal + coverage.roundsTotal === 0) return null;
+  const withheld = coverage.reportsExcluded > 0 || coverage.facilitiesWithheld > 0;
+  if (!withheld) {
+    return (
+      <div className="mon-commit-ok" style={{ marginTop: 10 }}>
+        ✔ {t(`كل السجلات المُدخلة (${coverage.reportsTotal}) معتمدة ومحتسبة.`,
+          `All ${coverage.reportsTotal} entered records are verified and included.`)}
+      </div>
+    );
+  }
+  return (
+    <div className="mon-warn" style={{ marginTop: 10, padding: '10px 12px', background: 'var(--amber-100)', borderRadius: 10 }}>
+      <b>{t('ما لا تعرضه هذه الأرقام', 'What these figures leave out')}</b>
+      <div style={{ marginTop: 4, fontWeight: 400 }}>
+        {t(
+          `تُحسب الدرجات من البيانات المعتمدة فقط: ${coverage.reportsClean} من ${coverage.reportsTotal} تقرير (${coverage.percentClean}%).`,
+          `Scores use verified data only: ${coverage.reportsClean} of ${coverage.reportsTotal} reports (${coverage.percentClean}%).`)}
+        {coverage.facilitiesWithheld > 0 && ' ' + t(
+          `${coverage.facilitiesWithheld} مرفقاً لديه بيانات لكن لا درجة له، لعدم اعتماد أي منها.`,
+          `${coverage.facilitiesWithheld} facilit${coverage.facilitiesWithheld === 1 ? 'y has' : 'ies have'} data but no score, because none of it is verified.`)}
+      </div>
+      {coverage.byReason.length > 0 && (
+        <div className="chips" style={{ marginTop: 8 }}>
+          {coverage.byReason.map(r => (
+            <span key={r.code} className="tag amber">
+              {r.count} · {lang === 'ar' ? r.labels.ar : r.labels.en}
+            </span>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------------------
+export function Aggregate({ t, lang, level, cards, allCards, config, regions, districts, sel, setSel, actions, coverage }) {
   const scores = cards.map(c => c.scorecard.overall.score).filter(isNumeric);
   const critical = cards.filter(c => c.scorecard.rag.override);
   const bandCount = b => cards.filter(c => c.scorecard.rag.band === b).length;
@@ -143,7 +200,8 @@ export function Aggregate({ t, level, cards, allCards, config, regions, district
           </div>
         )}
         <div className="grid4" style={{ marginTop: 10 }}>
-          <KpiTile t={t} label={t('مرافق بها بيانات', 'Facilities with data')} value={cards.length} denom={allCards.length} />
+          <KpiTile t={t} label={t('مرافق مُصنَّفة', 'Facilities scored')} value={cards.length}
+            denom={coverage ? `${coverage.facilitiesWithData} ${t('بها بيانات', 'with data')}` : allCards.length} />
           <KpiTile t={t} label={t('متوسط الدرجة', 'Mean overall score')} value={mean(scores)} denom={`${scores.length} ${t('مُصنَّف', 'scored')}`} />
           <KpiTile t={t} label={t('مرافق حرِجة', 'CRITICAL facilities')} value={critical.length} denom={cards.length} danger />
           <KpiTile t={t} label={t('متوسط جودة البيانات', 'Mean data quality')} value={mean(dqScores)} suffix="%" denom={dqScores.length} />
@@ -155,9 +213,10 @@ export function Aggregate({ t, level, cards, allCards, config, regions, district
           <KpiTile t={t} label={t('إجراءات متأخرة', 'Overdue actions')} value={overdue.length} danger />
         </div>
         <div className="muted" style={{ marginTop: 8 }}>
-          {t('كل الأرقام محسوبة من السجلات المُدخلة محلياً فقط، بمقام ظاهر. ليست أرقاماً وطنية.',
-            'All figures are computed from locally entered records only, with visible denominators. They are not national statistics.')}
+          {t('كل الأرقام محسوبة من السجلات المُدخلة محلياً والمعتمدة من المديرية فقط، بمقام ظاهر. ليست أرقاماً وطنية.',
+            'All figures are computed from locally entered, district-verified records only, with visible denominators. They are not national statistics.')}
         </div>
+        <CleanLayerBanner t={t} lang={lang} coverage={coverage} />
       </div>
 
       <div className="card">
@@ -241,8 +300,32 @@ export function Aggregate({ t, level, cards, allCards, config, regions, district
           toCsv(cards.map(c => scorecardToCsvRow(c.scorecard, c.facility))))}>
           ⬇ {t('تصدير البطاقات CSV', 'Export scorecards CSV')} ({cards.length})
         </button>
+        <span className="muted">{t('يحتوي التصدير على البطاقات المبنية على بيانات معتمدة فقط، مع عمودَي الأساس.',
+          'The export contains only scorecards built on verified data, with their basis columns.')}</span>
       </div>
     </>
+  );
+}
+
+// The one line every published score owes the reader: what it was built from.
+export function ScoreBasis({ t, lang, basis }) {
+  if (!basis) return null;
+  const m = basis.monthly || { total: 0, clean: 0 };
+  const withheld = Math.max(0, (m.total ?? 0) - (m.clean ?? 0));
+  return (
+    <div className="mon-src-note asm-hint" style={{ marginTop: 6 }}>
+      📐 {t(
+        `أساس الحساب: ${m.clean} تقرير معتمد من أصل ${m.total}.`,
+        `Computed from ${m.clean} verified report${m.clean === 1 ? '' : 's'} of ${m.total} entered.`)}
+      {basis.roundDate && ' ' + t(
+        `جولة ${basis.roundLabel || ''} بتاريخ ${basis.roundDate}، اعتمدها ${basis.roundVerifiedBy || '—'}.`,
+        `Round ${basis.roundLabel || ''} of ${basis.roundDate}, verified by ${basis.roundVerifiedBy || '—'}.`)}
+      {withheld > 0 && (
+        <span className="tag amber" style={{ marginInlineStart: 6 }}>
+          {t(`${withheld} مستبعد`, `${withheld} withheld`)}
+        </span>
+      )}
+    </div>
   );
 }
 
@@ -282,6 +365,7 @@ export function FacilityScorecard({ t, lang, cards, config, sel, setSel, actions
           {facility.dataQuality?.status && facility.dataQuality.status !== 'verified' &&
             <span className="tag amber" style={{ marginInlineStart: 6 }}>{facility.dataQuality.status}</span>}
         </div>
+        <ScoreBasis t={t} lang={lang} basis={scorecard.basis} />
         <div className="grid4" style={{ marginTop: 12 }}>
           <div className="tile"><div className="num"><Score value={scorecard.overall.score} t={t} /></div>
             <div className="lbl">{t('الدرجة الكلية', 'Overall score')}<br />

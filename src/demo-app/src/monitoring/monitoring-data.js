@@ -282,6 +282,12 @@ export function scorecardToCsvRow(sc, facility) {
     dq_band: sc.dataQuality.band ?? '',
     config_version: sc.configVersion,
     calculated_at: sc.calculatedAt,
+    // Verified-only basis, so a row can never be read as covering everything.
+    basis_reports_verified: sc.basis?.monthly?.clean ?? '',
+    basis_reports_entered: sc.basis?.monthly?.total ?? '',
+    basis_round_label: sc.basis?.roundLabel ?? '',
+    basis_round_date: sc.basis?.roundDate ?? '',
+    basis_round_verified_by: sc.basis?.roundVerifiedBy ?? '',
   };
   for (const g of sc.gateResult.gates) row[`${g.id}_status`] = g.status;
   for (const d of sc.domainScores) row[`domain_${d.id}`] = cell(d.score);
