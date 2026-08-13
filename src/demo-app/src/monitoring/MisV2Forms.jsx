@@ -8,12 +8,83 @@ import {
   V2_SHEET, buildV2FormSpec, validateV2Values, v2Completeness, allFields,
   recentQuarters, recentYears, PDSA_DECISIONS, PDSA_STATUSES, V2_LABELS,
 } from './mis-v2-forms.js';
+import { db } from '../db.js';
 import {
-  v2Schema, saveQuarterlyQuality, saveAnnualIndicators, savePdsaCycle,
+  v2Schema, v2Manifest, seedMisV2IfNeeded, saveQuarterlyQuality, saveAnnualIndicators, savePdsaCycle,
   listQuarterlyQuality, listAnnualIndicators, listPdsaCycles, listCorrections,
+  getCleanMonthlyReports, verifyMonthlyReport,
   reviewRecord, applyCorrection, RECORD_STATUS, RECORD_STATUS_LABELS, requiresCorrection,
 } from './mis-v2-store.js';
 
+// MIS v2 implementation surface: retains the v1.1 entry system while adding
+// the design document's verified clean layer, quarterly quality, PDSA and an
+// immutable correction log. The v2 workbook is schema-only: no demo row is
+// presented as operational data.
+export default function MisV2Workspace({ t, lang, facilities }) {
+  const [counts, setCounts] = useState(null);
+  const [reports, setReports] = useState([]);
+  const [reviewer, setReviewer] = useState('');
+  const [reportId, setReportId] = useState('');
+  const [error, setError] = useState(null);
+
+  const refresh = async () => {
+    try {
+      await seedMisV2IfNeeded();
+      const [clean, pdsaRows, qtr, annual, corrections, all] = await Promise.all([
+        getCleanMonthlyReports(), listPdsaCycles(), listQuarterlyQuality(),
+        listAnnualIndicators(), listCorrections(), db.monthlyServiceReports.toArray(),
+      ]);
+      setCounts({ clean: clean.length, pdsa: pdsaRows.length, qtr: qtr.length, annual: annual.length, corrections: corrections.length });
+      setReports(all);
+    } catch (e) { setError(e.message); }
+  };
+  useEffect(() => { refresh(); }, []);
+
+  const pending = reports.filter(r => r.status !== 'verified');
+  return <>
+    <div className="card mon-demo-note">
+      <b>🧭 {t('تكامل MIS 2.0', 'MIS v2.0 integration')}</b><br />
+      {t('صُمم من مصنف وزارة الصحة v2.0 كمخطط وبيانات وصفية فقط. بيانات المصنف التجريبية الخيالية غير محمّلة. طبقة النظافة تقبل حصراً التقارير التي تحققت منها المديرية.',
+        'Built from the MoH v2.0 workbook as schema and metadata only. Its fictitious demo records are not loaded. The clean layer admits only district-verified reports.')}
+      <div className="muted mono" style={{ marginTop: 6 }}>{v2Manifest.fileName} · SHA-256 {v2Manifest.sha256?.slice(0, 16)}… · {v2Schema.counts?.tables} {t('جداول إدخال', 'entry tables')}</div>
+    </div>
+
+    <div className="grid4" style={{ marginBottom: 12 }}>
+      <div className="tile"><div className="num">{counts ? counts.clean : '—'}</div><div className="lbl">{t('صفوف الطبقة النظيفة', 'Clean-layer rows')}</div></div>
+      <div className="tile"><div className="num">{counts ? counts.qtr : '—'}</div><div className="lbl">{t('سجلات الجودة الفصلية', 'Quarterly quality records')}</div></div>
+      <div className="tile"><div className="num">{counts ? counts.annual : '—'}</div><div className="lbl">{t('سجلات سنوية', 'Annual records')}</div></div>
+      <div className="tile"><div className="num">{counts ? counts.pdsa : '—'}</div><div className="lbl">{t('دورات PDSA', 'PDSA cycles')}</div></div>
+    </div>
+
+    <div className="card">
+      <h3 style={{ marginTop: 0 }}>{t('اعتماد التقرير الشهري → طبقة النظافة', 'Verify monthly report → clean layer')}</h3>
+      <div className="muted">{t('لا يدخل التقرير تحليلات MIS v2 إلا بعد اعتماد مراجع مُسمّى. لا يحرر هذا الإجراء السجل الخام.',
+        'A report enters MIS v2 analysis only after a named reviewer verifies it. This action never edits the raw record.')}</div>
+      {pending.length === 0
+        ? <div className="muted" style={{ marginTop: 10 }}>{t('لا تقارير شهرية بانتظار الاعتماد.', 'No monthly reports are waiting for verification.')}</div>
+        : (
+          <div className="grid4" style={{ marginTop: 10 }}>
+            <div><label>{t('التقرير', 'Report')}</label>
+              <select value={reportId} onChange={e => setReportId(e.target.value)}>
+                <option value="">{t('اختر', 'Select')}</option>
+                {pending.map(r => <option value={r.id} key={r.id}>{r.reportingMonth} · {facilities.find(f => f.id === r.facilityId)?.nameAr || r.facilityId}</option>)}
+              </select></div>
+            <div><label>{t('مراجع المديرية', 'District reviewer')}</label>
+              <input value={reviewer} onChange={e => setReviewer(e.target.value)} /></div>
+            <div style={{ alignSelf: 'end' }}>
+              <button className="btn" disabled={!reportId || !reviewer.trim()}
+                onClick={async () => { try { setError(null); await verifyMonthlyReport(reportId, reviewer); setReportId(''); await refresh(); } catch (e) { setError(e.message); } }}>
+                {t('تحقق وأدخل الطبقة النظيفة', 'Verify & admit to clean layer')}</button></div>
+          </div>
+        )}
+    </div>
+    {error && <div className="mon-err">⚠ {error}</div>}
+
+    <MisV2Forms t={t} lang={lang} facilities={facilities} />
+  </>;
+}
+
+// ---------------------------------------------------------------------------
 const SUB_TABS = [
   ['quarterly', '🔬', 'الجودة الفصلية', 'Quarterly quality'],
   ['annual', '📆', 'المؤشرات السنوية', 'Annual indicators'],
@@ -26,7 +97,7 @@ const facilityName = (facilities, id) => {
   return f ? (f.nameAr || f.nameEn || id) : id;
 };
 
-export default function MisV2Forms({ t, lang, facilities }) {
+export function MisV2Forms({ t, lang, facilities }) {
   const [sub, setSub] = useState('quarterly');
   return (
     <>

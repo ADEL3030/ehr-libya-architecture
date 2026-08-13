@@ -1,16 +1,19 @@
-import React, { useEffect, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { db, seedIfEmpty } from './db.js';
 import Registration from './Registration.jsx';
 import PatientView from './PatientView.jsx';
 import Dashboard from './Dashboard.jsx';
-import FacilityDirectory from './directory/FacilityDirectory.jsx';
 import FacilitySelector from './directory/FacilitySelector.jsx';
 import { seedDirectoryIfNeeded, getSelectedFacility } from './directory/directory-store.js';
-import AssessmentWorkspace from './assessment/AssessmentWorkspace.jsx';
-import { seedAssessmentDefinitionsIfNeeded } from './assessment/assessment-store.js';
-import MonitoringWorkspace from './monitoring/MonitoringWorkspace.jsx';
-import { seedMonitoringIfNeeded } from './monitoring/monitoring-store.js';
-import { seedMisV2IfNeeded } from './monitoring/mis-v2-store.js';
+
+// The three workspaces are loaded on first use. Each carries its own compiled
+// workbook schema — the MIS v2 one alone is 372 kB — which has no business
+// being downloaded before a clinic user has opened anything but the patient
+// list. Each module also seeds itself, so its definitions stay out of the
+// startup path too.
+const FacilityDirectory = lazy(() => import('./directory/FacilityDirectory.jsx'));
+const AssessmentWorkspace = lazy(() => import('./assessment/AssessmentWorkspace.jsx'));
+const MonitoringWorkspace = lazy(() => import('./monitoring/MonitoringWorkspace.jsx'));
 
 const ROLES = [
   { id: 'clerk', ar: 'موظف تسجيل', en: 'Registration clerk' },
@@ -32,9 +35,6 @@ export default function App() {
     (async () => {
       await seedIfEmpty();
       await seedDirectoryIfNeeded();
-      await seedAssessmentDefinitionsIfNeeded();
-      await seedMonitoringIfNeeded();
-      await seedMisV2IfNeeded();
       await refreshFacility();
       setReady(true);
     })();
@@ -107,9 +107,11 @@ export default function App() {
       <div className="page">
         {view === 'dashboard' && <Dashboard t={t} openPatient={openPatient} />}
         {view === 'registration' && <Registration t={t} openPatient={openPatient} />}
-        {view === 'directory' && <FacilityDirectory t={t} onFacilityContextChanged={refreshFacility} />}
-        {view === 'assessments' && <AssessmentWorkspace t={t} lang={lang} currentFacility={facility} />}
-        {view === 'monitoring' && <MonitoringWorkspace t={t} lang={lang} currentFacility={facility} />}
+        <Suspense fallback={<div className="card muted">{t('… جارٍ تحميل الوحدة', 'Loading module…')}</div>}>
+          {view === 'directory' && <FacilityDirectory t={t} onFacilityContextChanged={refreshFacility} />}
+          {view === 'assessments' && <AssessmentWorkspace t={t} lang={lang} currentFacility={facility} />}
+          {view === 'monitoring' && <MonitoringWorkspace t={t} lang={lang} currentFacility={facility} />}
+        </Suspense>
         {view === 'patient' && patientId && <PatientView t={t} patientId={patientId} user={user} />}
       </div>
       {showFacilityPicker && (

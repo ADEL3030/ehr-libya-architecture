@@ -9,6 +9,7 @@ import BudgetPage from './BudgetPage.jsx';
 import { validateForm, completeness } from './xlsform.js';
 import { SCORING_CONFIG } from './scoring-config.js';
 import {
+  seedAssessmentDefinitionsIfNeeded,
   assessmentManifest, getForm, saveAssessment, completeAssessment, deleteAssessment,
   listAssessmentsForFacility, saveExitInterview, listExitInterviewsForFacility,
   deriveAssessment,
@@ -323,6 +324,7 @@ export default function AssessmentWorkspace({ t, lang, currentFacility }) {
 
   useEffect(() => {
     (async () => {
+      await seedAssessmentDefinitionsIfNeeded();
       const idx = await loadIndexedFacilities();
       setFacilities(idx);
       const [i01, i07] = await Promise.all([getForm('phc_i01_manager_core'), getForm('phc_i07_exit_interview')]);
